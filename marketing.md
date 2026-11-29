@@ -1,6 +1,6 @@
 # Event Stories — Marketing Plan (living doc)
 
-Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-11-27
+Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-11-29
 
 ## 1. What this is & how it's updated
 
@@ -215,7 +215,6 @@ patterns, not dates: never state a date or a statistic for them in a post.
 | Oct 19 | 2 | Carousel | Checklist / timeline | "Halloween party checklist: two weeks out to the doorbell." | — | — | published 2026-10-15 6ad00941d7b6ea002b02 (text-heavy, superseded) |
 | Oct 15 | 1 | Carousel | Co-planner sharing (wedding) | "120 guests. 14 vendors. 3 months." (photo-led rebuild) | 7 photos + 2 text | — | published 2026-10-15 6ad0c101c6029493303d, IG p/Deg7gp2Cdfd |
 | Nov 30 | 4 | Carousel | Checklist / timeline | "NYE party: 4 weeks, 2 weeks, 2 hours before midnight." | black and gold, sequins, macro shots | built 2026-11-26 6b0796b4e78a460f26eb |
-| Nov 30 | 5 | Reel | PDF export | "Office party: the venue manager wants the run of show — send one PDF." | back-of-house corridor, catering trolleys, fluorescent-to-warm | built 2026-11-27 6b08ebfec329e6f06516 |
 | Dec 7 | 1 | Reel | Guest list + budget | "NYE party: who's bringing what, and what it costs." | living room cleared for a party, disco ball light flecks | queued |
 | Dec 7 | 2 | Carousel | Budget tracking | "NYE party budget: drinks, food, decorations, slide by slide." | champagne coupes and receipts, deep navy, overhead | queued |
 | Dec 7 | 3 | Reel | Seating planner | "Christmas dinner for 16: kids' table or not?" | long table with crackers and greenery, warm firelight | queued |
