@@ -10,7 +10,7 @@ relatedSlugs:
   - "how-to-cut-wedding-guest-list"
   - "wedding-planning-checklist"
   - "save-the-date-vs-wedding-invitation"
-  - "dinner-party-timeline"
+  - "wedding-planning-spreadsheet"
   - "baby-shower-planning-guide"
 cover: "/blog/rsvp-no-shows-cover.webp"
 coverAlt: "A closed laptop, a stack of blank envelopes, a ribbon-tied notebook, and a cup of coffee on a kitchen table beside an empty chair"

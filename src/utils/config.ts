@@ -278,6 +278,16 @@ const templateConfig: TemplateConfig = {
         "Tips and guides for planning memorable events.",
 posts: [
         {
+          slug: "wedding-planning-spreadsheet",
+          title: "Wedding Planning Spreadsheet: When It Works, When It Fails",
+          description:
+            "Set up a wedding planning spreadsheet that holds up, see where it breaks, and compare it fairly with a paper planner and the free planning apps.",
+          date: "2026-12-02",
+          tags: ["wedding planning spreadsheet", "wedding planning", "guest list", "wedding budget", "seating chart"],
+          readingTime: 9,
+          author: "Robert Jensen",
+        },
+        {
           slug: "plan-a-birthday-dinner",
           title: "Plan a Birthday Dinner: Who Pays, What to Budget",
           description:

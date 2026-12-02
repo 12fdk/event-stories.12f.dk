@@ -31,7 +31,7 @@ faq:
 
 relatedSlugs:
   - "wedding-planning-checklist"
-  - "dinner-party-timeline"
+  - "wedding-planning-spreadsheet"
   - "baby-shower-planning-guide"
   - "wedding-cost-per-guest"
   - "surprise-30th-birthday-party"
