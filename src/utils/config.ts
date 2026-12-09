@@ -278,6 +278,16 @@ const templateConfig: TemplateConfig = {
         "Tips and guides for planning memorable events.",
 posts: [
         {
+          slug: "wedding-rsvp-deadline",
+          title: "When Should a Wedding RSVP Deadline Be?",
+          description:
+            "Set your wedding RSVP deadline 3 to 4 weeks before the big day, a week before the caterer's final count. How to pick the date, print it, and chase replies.",
+          date: "2026-12-09",
+          tags: ["wedding rsvp deadline", "wedding invitations", "guest list", "RSVP reminders", "wedding planning"],
+          readingTime: 9,
+          author: "Robert Jensen",
+        },
+        {
           slug: "wedding-planning-spreadsheet",
           title: "Wedding Planning Spreadsheet: When It Works, When It Fails",
           description:

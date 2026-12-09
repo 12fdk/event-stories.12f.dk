@@ -31,6 +31,7 @@ relatedSlugs:
   - "rsvp-no-shows"
   - "wedding-planning-checklist"
   - "how-to-cut-wedding-guest-list"
+  - "wedding-rsvp-deadline"
 ---
 
 ## Two pieces of paper, two different jobs

@@ -10,6 +10,7 @@ relatedSlugs:
   - "how-to-cut-wedding-guest-list"
   - "wedding-planning-checklist"
   - "save-the-date-vs-wedding-invitation"
+  - "wedding-rsvp-deadline"
   - "wedding-planning-spreadsheet"
   - "baby-shower-planning-guide"
 cover: "/blog/rsvp-no-shows-cover.webp"
