@@ -94,8 +94,8 @@ Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 
   FB, so 5 is the top of the measured sweet spot on IG and enough on FB.
 - **How it is enforced:** `marketing-post` refuses a 6th feed post in any 7 days
   (rolling, not a calendar week), and the nightly job only takes a row whose week has
-  started. Weeks already planned with 4 rows: the next §7 review adds a 5th row to each
-  week from Dec 14 on, and new weeks get 5.
+  started. Every planned week holds that many rows (§6); the plan was filled to
+  it on 2026-12-09.
 
 - Shared-pipeline owner decision 2026-10-14 (Buffer ~2M-post study, Hootsuite,
   SocialCal).
