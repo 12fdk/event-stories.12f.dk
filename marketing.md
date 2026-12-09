@@ -83,6 +83,20 @@ Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 
 
 ## 4. Cadence
 
+- **Feed posts per week: 5** — Robert, 2026-12-09: the steady rate from the week of
+  Dec 14, 3 reels + 2 carousels. The ramp below sets lower weeks, never higher.
+- **Why 5** (research 2026-12-09, spark#255): Buffer's study of 2.1M Instagram feed
+  posts from 102K accounts, each account compared with itself: 3–5 posts/week is the
+  sweet spot — reach per post +12% and follower growth 2.2x against 1–2/week. 6–9/week
+  adds less per step (+18% reach) and asks for a new look every night, which §3/§5 make
+  the costly part. Facebook's "1–2 a day" advice is not measured; Socialinsider's FB data
+  has Reels leading engagement and link posts near zero. Every post goes to both IG and
+  FB, so 5 is the top of the measured sweet spot on IG and enough on FB.
+- **How it is enforced:** `marketing-post` refuses a 6th feed post in any 7 days
+  (rolling, not a calendar week), and the nightly job only takes a row whose week has
+  started. Weeks already planned with 4 rows: the next §7 review adds a 5th row to each
+  week from Dec 14 on, and new weeks get 5.
+
 - Shared-pipeline owner decision 2026-10-14 (Buffer ~2M-post study, Hootsuite,
   SocialCal).
 - Ramp:
@@ -91,15 +105,15 @@ Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 
   |---|---|
   | Oct 19 | 2 |
   | Oct 26 | 3–4 |
-  | From Nov 2 | steady 4–5/week (2–3 reels + 1–2 carousels) |
+  | Nov 2 – Dec 7 | 4–5/week (2–3 reels + 1–2 carousels) |
+  | From Dec 14 | steady 5/week (3 reels + 2 carousels) |
 
 - Floor: never below 3/week at steady state. Consistency beats bursts: if a
   week can't be filled, spread posts out instead of batching.
 - Per-platform targets: Instagram 5–7/week Reels-led; Facebook 3–5/week
   Reels-priority. The shared pipeline posts every post to both, so the
-  pipeline count is what each platform gets; 4–5 fits under the 20h gap (~8/
-  week max) and avoids FB link posts. Instagram at 4–5/week sits below its
-  5–7 target; accepted until the ramp is done.
+  pipeline count is what each platform gets; 5 fits under the 20h gap (~8/
+  week max) and avoids FB link posts.
 
 ## 5. Format playbook
 
