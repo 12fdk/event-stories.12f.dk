@@ -146,7 +146,7 @@ actually google.
 5. **Wedding under $10k** — a line-by-line budget · *"how to plan a wedding under 10k"* · (budget charts) *(used: 2026-08-19, wedding-under-10k)*
 6. **Food & drink per person** — the host's cheat sheet · *"how much food per person for a party"* · (guest count → quantities) *(used: 2026-10-07, how-much-food-per-person-for-a-party)*
 7. **Cutting the guest list** — without a family feud · *"how to cut wedding guest list politely"* · (guest list) *(used: 2026-10-08, how-to-cut-wedding-guest-list)*
-8. **RSVP deadline** — when to set it and how · *"when should wedding RSVP deadline be"* · (RSVP + timeline)
+8. **RSVP deadline** — when to set it and how · *"when should wedding RSVP deadline be"* · (RSVP + timeline) *(used: 2026-12-09, wedding-rsvp-deadline)*
 9. **Baby shower budget** — how much to actually spend · *"how much to budget for a baby shower"* · (budget + guest list)
 10. **Host a baby shower** — step-by-step for first-timers · *"how to host a baby shower checklist"* · (checklist + guest list + registry) *(used: 2026-08-05, baby-shower-planning-guide)*
 11. **Dinner party timeline** — cook everything and still sit down · *"dinner party timeline"* · (schedule / run of show) *(used: 2026-07-29, dinner-party-timeline)*
