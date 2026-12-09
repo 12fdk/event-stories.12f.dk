@@ -231,14 +231,17 @@ patterns, not dates: never state a date or a statistic for them in a post.
 | Nov 30 | 4 | Carousel | Checklist / timeline | "NYE party: 4 weeks, 2 weeks, 2 hours before midnight." | black and gold, sequins, macro shots | built 2026-11-26 6b0796b4e78a460f26eb |
 | Dec 14 | 3 | Reel | Budget tracking (payments) | "Summer wedding: the venue deposit is due in January — what's paid, what's pending?" | wedding-venue office, ledger and pen, cool winter light | built 2026-12-08 postiz:cmxf3iz9k000wuw7rxltgpohr |
 | Dec 14 | 4 | Carousel | Checklist / timeline | "NYE house party: the 2-week checklist." | hallway with coat rack and party hats, warm yellow | built 2026-12-09 postiz:cmxfifork001buw7r4ot03x5d |
+| Dec 14 | 5 | Reel | Photos & docs | "Christmas dinner for 12: the menu's on the fridge, the seating's on an envelope, the shopping list is gone." | fridge door with magnets and a scribbled envelope, kitchen at dusk, tungsten against a blue window | queued |
 | Dec 21 | 1 | Reel | Guest list / RSVPs | "NYE in 10 days: 25 invited, 9 replied." | snowy street at night, lit windows from outside | queued |
 | Dec 21 | 2 | Carousel | Guest list (wedding) | "Engaged at Christmas? Before you book anything: decide the guest count." | two mugs and a guest list on paper, fireplace glow | queued |
 | Dec 21 | 3 | Reel | Several events | "Christmas Eve, Boxing Day brunch, NYE — three parties, three plans." | three table settings in sequence, morning → noon → night light | queued |
 | Dec 21 | 4 | Carousel | Schedule / timeline | "NYE: the last 24 hours, hour by hour." | clock faces and confetti, high contrast black/silver | queued |
+| Dec 21 | 5 | Reel | Vendors | "NYE party: the DJ, the caterer and the ice delivery — three numbers in three apps." | back door of a bar with ice bags and crates, frosty breath, sodium streetlight at dusk | queued |
 | Dec 28 | 1 | Reel | Offline planning | "NYE rooftop party, network jammed at midnight — your guest list still opens." | rooftop in the cold, fireworks bokeh, phone in pocket | queued |
 | Dec 28 | 2 | Carousel | Several events | "2027: a 40th, a wedding, a baby shower. Where do the plans live?" | fresh paper calendar, pens, crisp January white | queued |
 | Dec 28 | 3 | Reel | Budget tracking (wedding) | "Wedding in 2027, budget not set: start with the cost per guest." | quiet winter café, notebook, muted teal | queued |
 | Dec 28 | 4 | Carousel | Checklist / timeline | "New Year's Day brunch for 10, the morning after your NYE party." | pancakes and juice, low sun, sleepy pastels | queued |
+| Dec 28 | 5 | Reel | Seating planner | "NYE dinner for 12 before the countdown: who sits next to whom?" | loft with a long trestle table, candles in bottles, city lights through industrial windows, blue hour | queued |
 | Jan 4 | 1 | Reel | Co-planner sharing | "Just engaged: two phones, two notes apps, one wedding." | apartment kitchen table at night, warm lamp pool | queued |
 | Jan 4 | 2 | Carousel | Checklist (wedding) | "Wedding in 12 months: the month-by-month checklist." | planner flat-lay, dried flowers, linen, overhead daylight | queued |
 | Jan 4 | 3 | Reel | Vendors (compare quotes) | "Photographer, florist, band: whose quote was cheaper again?" | three vendor studios in quick cuts, each its own palette | queued |
@@ -253,10 +256,12 @@ patterns, not dates: never state a date or a statistic for them in a post.
 | Jan 18 | 2 | Carousel | Checklist / timeline | "Galentine's brunch for 8: the plan in 7 slides." | pink and terracotta brunch table, flowers, bright midday | queued |
 | Jan 18 | 3 | Reel | Offline planning | "Venue tour at a countryside manor, no signal — your vendor notes are still there." | gravel drive and stone manor, overcast, muted greens | queued |
 | Jan 18 | 4 | Carousel | Budget tracking (wedding) | "Wedding under $10k: where the money goes." | backyard wedding set-up in winter sun, mason jars, honey tones | queued |
+| Jan 18 | 5 | Reel | Wish list / registry (engagement) | "Engagement party next month, and everyone asks: what do you two need?" | newly shared flat, half-unpacked boxes and plants, soft grey Sunday light | queued |
 | Jan 25 | 1 | Reel | Guest list / RSVPs | "Super Bowl watch party on Feb 14: 20 invited — who's actually coming?" | den with big screen glow (no screen content), team-colour cushions | queued |
 | Jan 25 | 2 | Carousel | Checklist (food per person) | "Super Bowl party for 20: how much food per person?" | wings, dips and chips from above, bold saturated colour | queued |
 | Jan 25 | 3 | Reel | Several events | "Valentine's Day and the Super Bowl on the same Sunday: plan both." | split scene: candlelit table vs snack table, red vs green | queued |
 | Jan 25 | 4 | Carousel | Schedule / timeline | "Kids' birthday at home: 2 hours, 12 kids, minute by minute." | living room with craft table, confetti, bright flat light | queued |
+| Jan 25 | 5 | Reel | Tasks / checklist | "Lunar New Year in 12 days: order the fish, buy the oranges, clean the house — each with a reminder." | market stall with mandarins and red packets, hands only, bright overcast daylight | queued |
 | Feb 1 | 1 | Reel | Schedule / timeline | "Super Bowl Sunday: food out before kickoff, dessert at halftime." | kitchen island with timers, evening tungsten, fast cuts | queued |
 | Feb 1 | 2 | Carousel | Checklist / timeline | "Valentine's dinner party for 4 couples: menu to candles." | deep red and brass, candle clusters, low-key | queued |
 | Feb 1 | 3 | Reel | Co-planner sharing | "Baby shower with two co-hosts: who ordered the cake?" | bakery counter, pastel boxes, morning light | queued |
@@ -266,14 +271,17 @@ patterns, not dates: never state a date or a statistic for them in a post.
 | Feb 8 | 2 | Carousel | Checklist (wedding) | "Spring wedding in 10 weeks: what must be booked by now." | greenhouse with early blooms, fresh green, misty light | queued |
 | Feb 8 | 3 | Reel | Guest list / RSVPs (wedding) | "Save-the-dates are out: 120 guests, every RSVP in one list." | post box and envelope stack, winter street, cool blue | queued |
 | Feb 8 | 4 | Carousel | Vendors | "Hiring a caterer for a 60th? 8 questions before you sign." | catering kitchen pass, stainless steel, warm heat lamps | queued |
+| Feb 8 | 5 | Reel | Schedule / timeline | "Galentine's Saturday: brunch at 11, pottery at 2, dinner at 7 — three places, one plan." | pottery studio, clay-dusted wheels and pink glazes, north-window light | queued |
 | Feb 15 | 1 | Reel | Co-planner sharing | "Mothering Sunday lunch on March 7: three siblings, one plan." | country pub dining room, daffodils, soft spring light | queued |
 | Feb 15 | 2 | Carousel | Checklist / timeline | "Gender reveal in 3 weeks: guests, cake, the reveal moment." | backyard with balloons, pastel smoke, late-afternoon | queued |
 | Feb 15 | 3 | Reel | Guest list / RSVPs | "Easter lunch for 14 on March 28: who's hosting this year?" | spring garden table, eggs and tulips, fresh morning | queued |
 | Feb 15 | 4 | Carousel | Budget tracking | "30th birthday at a restaurant: deposit, set menu, cake — the budget." | restaurant private room, dark green walls, candlelight | queued |
+| Feb 15 | 5 | Reel | Vendors (baby shower) | "Baby shower in April: bakery, balloon arch, venue — which quote included delivery?" | balloon workshop with a half-built arch, sage and cream, bright skylight | queued |
 | Feb 22 | 1 | Reel | Vendors | "Graduation party in May: book the backyard tent now." | empty backyard, tent poles stacked, bright cold sun | queued |
 | Feb 22 | 2 | Carousel | Checklist / timeline | "Easter brunch for 12 on March 28: the 4-week checklist." | pastel brunch spread, linen napkins, high-key light | queued |
 | Feb 22 | 3 | Reel | Photos & docs | "Wedding contracts in four inboxes: keep every one with the event." | paper contracts on a rainy-window desk, moody grey | queued |
 | Feb 22 | 4 | Carousel | Checklist / timeline | "Bridal shower in April: the 8-week plan." | tea-party table, florals, soft peach daylight | queued |
+| Feb 22 | 5 | Reel | Budget tracking (graduation) | "Graduation party in May: food truck, photo booth, cake — set the budget before the quotes land." | food truck parked on a quiet street, chalkboard menu, crisp late-winter sun | queued |
 
 Plan totals (by week-of month): 82 posts — Oct 6 (2 built/posted + 4 queued),
 Nov 24, Dec 17, Jan 18, Feb 17. Reels 45, carousels 37.
@@ -289,10 +297,14 @@ Nov 24, Dec 17, Jan 18, Feb 17. Reels 45, carousels 37.
 - The nightly job may swap a row only per a §7 verdict, and must log it in §8.
 - **Status** (spark#136): `queued` → `built <date> <postId>` (created, scheduled)
   → `posted <date> <postId>`. The nightly job builds the first `queued` row whose
-  week starts within 7 days, one row per night, and writes its status here.
+  week has started (Week of <= today), one row per night, within §4's `Feed posts
+  per week` over any 7 days (spark#255), and writes its status here.
 - Extend the plan by ~4 weeks when fewer than 4 weeks of `queued` rows remain
   (next: Mar 2027 — Mothering Sunday, Easter, spring showers, graduation,
   US Mother's Day May 9), using the calendar hooks table; log it in §8.
+- Every planned week holds §4's `Feed posts per week` rows (fewer only where
+  §4's ramp sets a lower week), in §4's format mix; extend with that many rows
+  per week.
 
 ## 7. 7-day review procedure
 
