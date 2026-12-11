@@ -1,9 +1,10 @@
 ---
-title: "How to Make Wedding Table Programs That Look Effortless"
-description: "A calm, step-by-step guide to making wedding table programs that look effortless — what to include, what to skip, and how to print them without the stress."
-lede: "Table programs are the quiet detail that makes a wedding feel considered — but most couples either skip them or spend a week agonizing over the font. Here's how to make yours in an afternoon, with real examples you can copy."
+title: "Wedding Reception Program: 5–8 Lines, Template & Examples"
+description: "A wedding reception program lists 5–8 moments of the evening in order: cocktails, entrance, first dance, dinner, toasts, cake, send-off. Template, wording and printing tips."
+lede: "Short answer: a wedding reception program is a small card that lists five to eight moments of the evening in the order guests will see them — cocktail hour, entrance, first dance, dinner, toasts, cake, send-off. Times are optional. Here is what to include, what to skip, a layout to copy, and how to print them in an afternoon."
 keyword: "wedding table programs"
 publishDate: 2026-08-26
+updatedDate: 2026-12-11
 author: "Robert Jensen"
 tags: ["wedding reception", "table programs", "reception details", "wedding planning"]
 cover: "/blog/wedding-reception-program-cover.webp"
@@ -17,6 +18,8 @@ tldr:
   - "Print them a week before and lay one per place setting. The five minutes you spend setting them out buys you a reception that flows without you announcing every next step."
 
 faq:
+  - question: "What is a wedding reception program?"
+    answer: "A wedding reception program is a small printed card that tells guests what happens during the reception and in what order: cocktail hour, the couple's entrance, the first dance, dinner, toasts, cake, and the send-off. It is usually five to eight lines long and sits at each place setting. It is sometimes called a table program or reception timeline card."
   - question: "What should a wedding table program include?"
     answer: "The order of your reception evening, written as a guest sees it: cocktail hour, the entrance, the first dance, dinner, toasts, cake, and the send-off. Five to eight lines is the sweet spot. Include times only if the evening is formal or long — for most weddings, a simple top-to-bottom order reads easier than a clock."
   - question: "How many items should be on a wedding table program?"

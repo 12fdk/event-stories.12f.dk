@@ -1,9 +1,10 @@
 ---
-title: "How to Plan a Wedding Under $10k Without Cutting Corners"
-description: "A realistic line-by-line budget for a wedding under 10k — where the money goes, what to trim, and how to host a celebration that still feels like the big day."
-lede: "Planning a wedding under 10k is not about cutting corners. It's about knowing exactly where the money goes, where to trim, and where a little extra actually shows up in the photos."
+title: "Wedding Under $10k: Budget Breakdown for 50–70 Guests"
+description: "A wedding under $10k works out to about $150–200 per guest, so 50–70 people. Line-by-line budget, what to cut first, and a 10% buffer that saves you."
+lede: "Short answer: a wedding under $10k is about $150–200 per guest, which fits roughly 50–70 people. Put the money into venue, food, and music, keep a 10% buffer, and trim the decor and favors nobody remembers. Here is the line-by-line breakdown and what I would cut first."
 keyword: "how to plan a wedding under 10k"
 publishDate: 2026-08-19
+updatedDate: 2026-12-11
 author: "Robert Jensen"
 tags: ["wedding budget", "budget wedding", "wedding under 10k", "wedding planning"]
 cover: "/blog/wedding-under-10k-cover.webp"
