@@ -1,9 +1,10 @@
 ---
-title: "How Much Food Per Person for a Party"
-description: "How much food per person for a party: dinner, grazing, drinks, and kids' portions by guest count, so you buy enough."
-lede: "The panic in the grocery aisle is always the same. Too little food and the party feels thin. Too much and you are eating meatballs until Thursday. How much food per person for a party is a short list of portions multiplied by the people who actually said yes."
+title: "How Much Food Per Person for a Party (Chart for 12–40 Guests)"
+description: "Plan 10 bites per adult for a grazing party, 6 oz cooked protein for a seated dinner, half portions for kids. Per-person chart plus totals for 12, 24 and 40 guests."
+lede: "Short answer: plan about 10 bite-size pieces per adult when grazing is the meal, or 6 ounces of cooked protein (8 ounces raw) plus sides for a seated dinner. Children under 10 eat about half. Multiply by the people who actually said yes, including you. The per-person chart is right below, followed by totals for 12, 24, and 40 guests."
 keyword: "how much food per person for a party"
 publishDate: 2026-10-07
+updatedDate: 2026-12-11
 author: "Robert Jensen"
 tags: ["party food", "hosting", "party planning", "food quantities"]
 cover: "/blog/how-much-food-per-person-for-a-party-cover.webp"
@@ -62,6 +63,29 @@ You have stood in the grocery aisle doing the math on your fingers. Twelve peopl
 How much food per person for a party is a short list of portions, multiplied by the people who actually said yes. Once that headcount is real, the shopping list is just arithmetic. Here is the cheat sheet I use for birthdays, showers, and dinner at home.
 
 ![A home dining table set for a casual party, with roast chicken, a wooden salad bowl, bread, and wine glasses in warm afternoon light](/blog/how-much-food-per-person-for-a-party-cover.webp)
+
+## How much food per person: the quick chart
+
+Per adult, for a party of about two to three hours. Children under 10 eat about half of the savory food, but count them fully for cake and juice.
+
+| Food or drink | Per adult |
+| --- | --- |
+| Bites, when grazing is the meal | 10 pieces (2 of them hearty) |
+| Bites, when dinner follows | 5 pieces |
+| Cheese, on a grazing table | 2 oz |
+| Vegetables or fruit, on a grazing table | 3 oz |
+| Raw boneless meat or poultry, seated dinner | 8 oz (cooks down to about 6 oz) |
+| Raw bone-in chicken, seated dinner | about 10 oz |
+| Cooked starch, as a side | 1/2 cup |
+| Cooked vegetables | 3/4 cup |
+| Salad | 1 cup |
+| Bread | 1 roll, or 2 slices |
+| Dry pasta, as the main | 3–4 oz, with 1/2 cup sauce |
+| Afternoon party | 6 savory bites, 2 sweet bites, 1 slice of cake |
+| Pizza | 2 slices per child, 2–3 per adult |
+| Wine, at a wine-focused dinner | 1/2 bottle |
+| Non-alcoholic drinks | at least 1 |
+| Ice | 1 lb |
 
 ## Count the plates, not the invitations
 

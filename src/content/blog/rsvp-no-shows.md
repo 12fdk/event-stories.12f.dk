@@ -1,9 +1,10 @@
 ---
-title: "RSVP No-Shows: What to Do When Guests Don't Reply"
-description: "RSVP no-shows happen to every host. Here's exactly what to do when guests don't reply, with polite follow-up scripts you can copy and paste."
-lede: "Three weeks have passed since you sent the invitations. The RSVPs are in, but a third of your guests are still 'maybe' or — worse — completely silent. You've sent one reminder already, and you don't want to seem pushy. Here's how to handle it without the anxiety."
+title: "RSVP No-Shows: Follow Up 1 Week Before the Deadline (Scripts)"
+description: "Guests didn't RSVP? Send one nudge a week before the deadline and one after it, then count silence as a no. Copy-and-paste scripts included."
+lede: "Short answer: send one friendly reminder a week before your RSVP deadline and one last message the day after it. If a guest still says nothing, count them as a no for food and seating. Below are the exact scripts to copy, and how to lock in your final numbers without feeling pushy."
 keyword: "RSVP no-shows"
 publishDate: 2026-07-17
+updatedDate: 2026-12-11
 author: "Robert Jensen"
 tags: ["RSVP tracking", "guest list", "event planning"]
 relatedSlugs:

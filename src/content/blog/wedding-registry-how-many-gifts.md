@@ -1,9 +1,10 @@
 ---
-title: "How Many Gifts on a Registry? Size, Prices & Cash"
-description: "How many gifts on a registry? A simple household-based formula, the price points that matter, and the cash etiquette that actually works."
-lede: "You're not going to look greedy for having a big registry. The real mistake is the opposite — a list so short that half your guests can't find something they can actually afford. Here is how to size it, what price points to include, and how to handle the cash question without the awkwardness."
+title: "How Many Gifts on a Registry? 1.5–2× Your Households"
+description: "Put 1.5–2 items per invited household on your registry: about 75–130 items for a 100-guest wedding, with plenty under $50. Price tiers and cash etiquette."
+lede: "Short answer: list 1.5–2 items per invited household, not per guest. A 100-person wedding is about 50–65 households, so aim for roughly 75–130 items, with the biggest tier under $50. A list that is too short is the real mistake, not one that looks too big. Here is how to size it, price it, and handle cash without the awkwardness."
 keyword: "how many gifts on a registry"
 publishDate: 2026-10-14
+updatedDate: 2026-12-11
 author: "Robert Jensen"
 tags: ["wedding registry", "gift etiquette", "wedding planning", "cash gift"]
 cover: "/blog/wedding-registry-how-many-gifts-cover.webp"
