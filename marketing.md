@@ -308,24 +308,25 @@ Nov 24, Dec 17, Jan 18, Feb 17. Reels 45, carousels 37.
 
 ## 7. 7-day review procedure
 
-1. Every Monday, select posts with `status=published` published 7–13 days ago
-   and not yet in §8 (Appwrite `marketing`, appId `event-stories`).
-2. For each post, read the metrics `collect-metrics` wrote into the post doc:
-   reach, likes, comments, saves, shares (IG and FB). Note the doc's
-   last-collected time.
+1. Every night (no longer only Mondays), step 4 of the social job (`social_metrics.py report
+   --app event-stories --mark`) lists the posts whose 7-day Postiz results are
+   not in §8 yet. Judge each once, the night it appears.
+2. For each post, use the Postiz numbers the report gives (lifetime totals at
+   7 days): IG views/reach/likes/comments/saves/shares/reposts, FB
+   plays/reactions, and the post's reach vs the app's median.
 3. Read Umami (site `0df3d4bd-48ba-46d8-b04c-bfee9f848988`) for the 7 days
    after publish: `social-landing` by `src` plus the store click events
    (incl. `playstore-click`) by `src`. Weekly context:
    `python3 /opt/data/scripts/travel_funnel_report.py --app event-stories`.
    Funnel context only — not tied to a single post.
-4. Compute **reach = IG reach + FB reach** and
-   **eng = likes + comments + saves + shares** (summed across both platforms).
+4. Use the report's **reach = IG reach + FB plays/views** and
+   **eng = likes + comments + saves + shares + reposts + reactions** (both platforms).
 5. Verdict:
    - **PASS**: reach ≥ 5, or saves ≥ 1, or shares ≥ 1.
    - **FAIL**: reach ≤ 1 and eng = 0.
    - **HOLD**: anything else.
-   - **NO-DATA**: metrics missing, or last-collected time > 24h old. Rerun
-     next week; do not judge the post.
+   - **NO-DATA**: the report shows no data for the post (missing in Postiz).
+     Do not judge the post.
 6. Actions:
    - PASS: keep the format + message; add one more similar post (same feature,
      new event type) to §6 within 2 weeks.
@@ -341,8 +342,11 @@ Nov 24, Dec 17, Jan 18, Feb 17. Reels 45, carousels 37.
 8. Append one row per post to §8, using this template:
 
    ```
-   | YYYY-MM-DD | <post id> "<hook>" (<format>, <feature>) | IG r/l/c/s/sh · FB r/l/c/s/sh · Umami 7d ig/fb landings, store taps | PASS/HOLD/FAIL/NO-DATA | <change made, or "none"> |
+   | YYYY-MM-DD | <post id> "<hook>" (<format>, <feature>) | reach/eng/saves/shares, x median · IG reach · FB plays · Umami 7d ig/fb landings, store taps | PASS/HOLD/FAIL/NO-DATA | <change made, or "none"> |
    ```
+
+   Once a week Claude writes a dated "What works" block at the top of §8
+   (`<!-- what-works: DATE -->`); never edit or remove it by hand.
 
 ## 8. Learnings log
 
