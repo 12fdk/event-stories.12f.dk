@@ -1,6 +1,6 @@
 # Event Stories — Marketing Plan (living doc)
 
-Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-11 (no post due — next allowed slot 2026-12-12T23:00Z, week of Dec 21 not started; §7 review: 5 in-window posts NO-DATA, collect-metrics stale)
+Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-12 (no post due — next allowed slot 2026-12-12T23:00Z, week of Dec 21 not started, 9 days out, beyond the 7-day due window; §7: 0 posts in the 7–13d window (Postiz); plan_prune removed Dec 14 #3 + #4 (published); Dec 14 #5 publishes today 04:00 CET)
 
 ## 1. What this is & how it's updated
 
@@ -229,8 +229,6 @@ patterns, not dates: never state a date or a statistic for them in a post.
 | Oct 19 | 2 | Carousel | Checklist / timeline | "Halloween party checklist: two weeks out to the doorbell." | — | — | published 2026-10-15 6ad00941d7b6ea002b02 (text-heavy, superseded) |
 | Oct 15 | 1 | Carousel | Co-planner sharing (wedding) | "120 guests. 14 vendors. 3 months." (photo-led rebuild) | 7 photos + 2 text | — | published 2026-10-15 6ad0c101c6029493303d, IG p/Deg7gp2Cdfd |
 | Nov 30 | 4 | Carousel | Checklist / timeline | "NYE party: 4 weeks, 2 weeks, 2 hours before midnight." | black and gold, sequins, macro shots | built 2026-11-26 6b0796b4e78a460f26eb |
-| Dec 14 | 3 | Reel | Budget tracking (payments) | "Summer wedding: the venue deposit is due in January — what's paid, what's pending?" | wedding-venue office, ledger and pen, cool winter light | built 2026-12-08 postiz:cmxf3iz9k000wuw7rxltgpohr |
-| Dec 14 | 4 | Carousel | Checklist / timeline | "NYE house party: the 2-week checklist." | hallway with coat rack and party hats, warm yellow | built 2026-12-09 postiz:cmxfifork001buw7r4ot03x5d |
 | Dec 14 | 5 | Reel | Photos & docs | "Christmas dinner for 12: the menu's on the fridge, the seating's on an envelope, the shopping list is gone." | fridge door with magnets and a scribbled envelope, kitchen at dusk, tungsten against a blue window | built 2026-12-10 postiz:cmxgyzh67001ouw7re8y5xwpp |
 | Dec 21 | 1 | Reel | Guest list / RSVPs | "NYE in 10 days: 25 invited, 9 replied." | snowy street at night, lit windows from outside | queued |
 | Dec 21 | 2 | Carousel | Guest list (wedding) | "Engaged at Christmas? Before you book anything: decide the guest count." | two mugs and a guest list on paper, fireplace glow | queued |
