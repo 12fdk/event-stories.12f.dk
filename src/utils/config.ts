@@ -215,6 +215,17 @@ const templateConfig: TemplateConfig = {
         },
       ],
     },
+    demo: {
+      id: "demo",
+      title: "See it in action",
+      subtitle:
+        "Three short tours of the real app: set up your event and guests, keep track of the spending, and plan the day itself.",
+      videos: [
+        { src: "/videos/demo-1.mp4", poster: "/videos/poster-1.webp", label: "Event & guests" },
+        { src: "/videos/demo-2.mp4", poster: "/videos/poster-2.webp", label: "Budget" },
+        { src: "/videos/demo-3.mp4", poster: "/videos/poster-3.webp", label: "The day" },
+      ],
+    },
     gallery: {
       id: "gallery",
       title: "A Closer Look",

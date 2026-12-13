@@ -123,6 +123,12 @@ const copy: HomeCopy = {
       },
     ],
   },
+  demo: {
+    title: "So sieht es aus",
+    subtitle:
+      "Drei kurze Rundgänge durch die echte App: Event und Gäste anlegen, die Ausgaben im Blick behalten und den großen Tag planen.",
+    labels: ["Event & Gäste", "Budget", "Der große Tag"],
+  },
   gallery: {
     title: "Ein Blick in die App",
     subtitle: "Eine Tour durch Event Stories, von der Event-Übersicht bis zum fertigen PDF.",

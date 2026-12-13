@@ -9,6 +9,7 @@ import Header from "./_components/header";
 import Features from "./_components/features";
 import UseCases from "./_components/useCases";
 import Gallery from "./_components/gallery";
+import VideoDemo from "./_components/videoDemo";
 import Faq from "./_components/faq";
 import HowItWorks from "./_components/howItWorks";
 import Testimonials from "./_components/testimonials";
@@ -33,6 +34,7 @@ function Home({ config, posts = [] }: Props) {
         <UseCases />
         <SectionCta text={ui.home.ctaReady} variant="minimal" ctaId="home-cta-1-inline" />
         <HowItWorks />
+        <VideoDemo />
         <Gallery />
         <SectionCta text={ui.home.ctaJoin} variant="minimal" ctaId="home-cta-2-inline" />
         <Testimonials />
