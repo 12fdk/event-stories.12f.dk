@@ -148,7 +148,7 @@ const webApp = {
     body="Event Stories keeps the guest count, the caterer's quote and the day-of schedule on your iPhone."
   />
 
-  <section id="calculator" class="mt-10 grid gap-8 lg:mx-[calc(50%_-_min(36rem,_50vw_-_2rem))] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start" aria-label="Calculator">
+  <section id="calculator" class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 lg:mx-[calc(50%_-_min(36rem,_50vw_-_2rem))] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start" aria-label="Calculator">
     <form id="tray-form" class="grid gap-5 rounded-box border border-base-300 bg-base-100 p-5 sm:p-6" novalidate>
       <div class="grid grid-cols-2 gap-4">
         <label class="form-control">
@@ -188,7 +188,7 @@ const webApp = {
       </fieldset>
     </form>
 
-    <div class="grid gap-6">
+    <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6">
     <div id="tray-result-box" class="rounded-box border border-base-300 bg-base-200/50 p-5 sm:p-6" aria-live="polite">
       <h2 class="font-display text-2xl font-bold tracking-tight">Trays to order</h2>
       <p id="tray-summary" class="mb-4 text-sm text-base-content/70">{traySummary(result)}</p>
