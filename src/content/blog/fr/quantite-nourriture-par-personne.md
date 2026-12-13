@@ -246,7 +246,7 @@ Mettez les 10 % sur les plats qui partent toujours en premier, les brochettes et
 
 ## Transformer les portions en liste de courses
 
-Si vous n'êtes ni 12, ni 24, ni 40, le [calculateur de nourriture pour fête](/tools/party-food-calculator/) (en anglais) applique les mêmes règles à n'importe quel nombre d'adultes et d'enfants.
+Si vous n'êtes ni 12, ni 24, ni 40, le [calculateur de nourriture pour fête](/fr/tools/calcul-quantite-nourriture-par-personne/) applique les mêmes règles à n'importe quel nombre d'adultes et d'enfants.
 
 Écrivez la liste dans l'ordre du magasin, avec la quantité sur la même ligne que l'article.
 

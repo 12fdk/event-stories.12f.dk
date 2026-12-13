@@ -257,7 +257,7 @@ Use os 10% nos pratos que sempre acabam primeiro, a coxinha e a carne, não em t
 
 ## Transforme as porções numa lista de compras
 
-Se o seu número não é 12, 24 nem 40, a [calculadora de comida para festa](/tools/party-food-calculator/) (em inglês) aplica estas mesmas regras para qualquer número de adultos e crianças.
+Se o seu número não é 12, 24 nem 40, a [calculadora de comida para festa](/pt-br/tools/calculadora-de-comida-para-festa/) aplica estas mesmas regras para qualquer número de adultos e crianças.
 
 Escreva a lista na ordem do mercado, com a quantidade na mesma linha do item.
 

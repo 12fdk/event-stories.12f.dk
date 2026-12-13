@@ -252,7 +252,7 @@ Setz die 10 Prozent auf die Gerichte, die immer zuerst weg sind, die Spieße und
 
 ## Aus Portionen wird eine Einkaufsliste
 
-Ist deine Gästezahl nicht 12, 24 oder 40, rechnet der [Party-Essen-Rechner](/tools/party-food-calculator/) (auf Englisch) dieselben Regeln für jede Zahl von Erwachsenen und Kindern.
+Ist deine Gästezahl nicht 12, 24 oder 40, rechnet der [Party-Essen-Rechner](/de/tools/essen-pro-person-rechner/) dieselben Regeln für jede Zahl von Erwachsenen und Kindern.
 
 Schreib die Liste in der Reihenfolge des Ladens, mit der Menge in derselben Zeile wie den Artikel.
 

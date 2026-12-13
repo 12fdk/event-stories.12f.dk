@@ -113,7 +113,8 @@ const graph: any[] = [
     url: siteURL,
     description: seo.description,
     publisher: { "@id": `${siteURL}#organization` },
-    inLanguage: "en",
+    // The site as a whole serves every locale; the page node carries its own.
+    inLanguage: Object.values(LOCALE_META).map((m) => m.hreflang),
   },
   {
     "@type": "WebPage",
