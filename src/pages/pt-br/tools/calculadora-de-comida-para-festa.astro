@@ -1,0 +1,254 @@
+---
+/**
+ * pt-BR version of /tools/party-food-calculator/ (issue #83). Same engine,
+ * metric quantities and Brazilian copy from src/utils/tools/portionsLocale.mjs.
+ * Pair registered in PAGE_TRANSLATIONS["tools/party-food-calculator"].
+ */
+import ToolLayout from "../../../layouts/ToolLayout.astro";
+import ToolCTA from "../../../components/tools/ToolCTA.astro";
+import FoodCalculator from "../../../components/tools/food/FoodCalculator.astro";
+import { calculateFoodFor, fmtFor, itemOf, quickFacts } from "../../../utils/tools/portionsLocale.mjs";
+import { t } from "../../../i18n";
+
+const LOCALE = "pt-br";
+const SLUG = "pt-br/tools/calculadora-de-comida-para-festa";
+const path = "/pt-br/tools/calculadora-de-comida-para-festa/";
+const pageUrl = new URL(path, Astro.site).href;
+const modifiedTime = "2026-12-13T00:00:00.000Z";
+const ui = t(LOCALE);
+const f = (n: number) => fmtFor(n, LOCALE);
+
+const q20 = quickFacts(20, LOCALE);
+const q50 = quickFacts(50, LOCALE);
+const quick = [20, 30, 50, 100].map((n) => quickFacts(n, LOCALE));
+
+// Exemplo: aniversário de 4 horas, bufê, 26 adultos + 4 crianças.
+const ex = calculateFoodFor({ adults: 26, kids: 4, style: "buffet", hours: 4, time: "meal", alcohol: true, starters: true }, LOCALE);
+const exv = (id: string) => itemOf(ex, id)!;
+
+const faq = [
+  {
+    question: "Qual a quantidade de comida por pessoa numa festa?",
+    answer: `Num bufê, conte por adulto 200 g de carne crua sem osso (cerca de 150 g pronta), 60 g de arroz ou macarrão cru, 150 g de legumes, salada, um pãozinho e uma fatia de bolo. Dá uns 650 g de comida pronta por pessoa, fora os salgadinhos. Crianças até 10 anos comem metade dos salgados e da comida, mas contam inteiras no bolo e na bebida.`,
+  },
+  {
+    question: "Quantos salgadinhos por pessoa?",
+    answer:
+      "Quando os salgados são a refeição, conte 10 por adulto numa festa de até 3 horas e mais 2 por adulto a cada hora a mais. Se depois vem almoço ou jantar, 5 por adulto bastam. Entre as refeições, 6 salgados e 2 docinhos por pessoa. Criança até 10 anos come mais ou menos a metade.",
+  },
+  {
+    question: "Quanto de carne por pessoa?",
+    answer:
+      "Num bufê com acompanhamentos, 200 g de carne ou frango crus sem osso por adulto. Com osso, 300 g. Se forem duas carnes, divida os 200 g entre elas. Churrasco é outra conta: lá a carne é o prato principal e se calcula de 400 a 500 g por adulto.",
+  },
+  {
+    question: "Quanto de bolo por pessoa?",
+    answer:
+      "Cerca de 100 g por pessoa, ou seja, um bolo de 1 kg serve 10 fatias. Para 30 convidados, um bolo de 3 kg. Aqui as crianças contam inteiras.",
+  },
+  {
+    question: "Quanta comida para 50 pessoas?",
+    answer: `Para um bufê com 50 adultos: ${f(q50.meat)} kg de carne crua sem osso (já com 10% de margem), ${f(q50.starch)} kg de arroz ou macarrão cru, ${f(q50.veg)} kg de legumes, ${q50.lettuce} pés de alface, 50 pãezinhos e ${q50.cake}. Se a festa for só de salgadinhos, conte ${f(q50.bites)} unidades.`,
+  },
+  {
+    question: "Criança conta como meia pessoa?",
+    answer:
+      "Na comida salgada, sim: criança até 10 anos come mais ou menos metade de um adulto. No bolo, no suco, no gelo e nos pratos e copos, conte a criança inteira.",
+  },
+  {
+    question: "Quanto gelo comprar para uma festa?",
+    answer:
+      "Meio quilo por convidado, comprado no dia. Se a festa for no calor e as bebidas ficarem no isopor o tempo todo, compre 1 kg por pessoa.",
+  },
+];
+
+const webApp = {
+  "@type": "WebApplication",
+  "@id": `${pageUrl}#app`,
+  name: "Calculadora de comida para festa",
+  url: pageUrl,
+  description:
+    "Calcula quanto comprar de salgadinhos, carne, acompanhamentos, bolo, bebida, gelo e descartáveis para uma festa, a partir do número de adultos e crianças, do tipo de festa e da duração.",
+  applicationCategory: "LifestyleApplication",
+  operatingSystem: "Any",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+  publisher: { "@type": "Organization", name: "12f", url: "https://www.12f.dk" },
+};
+---
+
+<ToolLayout
+  title="Calculadora de Festa: Quantidade de Comida por Pessoa"
+  description="Quantos salgadinhos, quanto de carne, bolo, bebida e gelo por pessoa? Coloque adultos, crianças e o tipo de festa e receba as quantidades e a lista de compras."
+  crumbs={[
+    { name: ui.tool.breadcrumb, href: "/tools/" },
+    { name: "Calculadora de comida para festa", href: path },
+  ]}
+  faq={faq}
+  schemaNodes={[webApp]}
+  modifiedTime={modifiedTime}
+>
+  <header class="mb-8">
+    <h1 class="font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+      Calculadora de comida para festa
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-base-content/85 md:text-xl" data-speakable>
+      Para 20 adultos, conte uns {f(q20.bites)} salgadinhos se eles forem a refeição, ou {f(q20.meat)} kg
+      de carne crua e os acompanhamentos para um bufê. Para 50 convidados, são {f(q50.bites)} salgados
+      ou {f(q50.meat)} kg de carne. Coloque o seu número de convidados abaixo e veja cada prato, bebida e
+      saco de gelo.
+    </p>
+  </header>
+
+  <ToolCTA
+    slug={SLUG}
+    placement="top"
+    compact
+    heading="Organizando a festa inteira?"
+    body="O Event Stories guarda a lista de convidados, as confirmações, as tarefas e o roteiro do dia no seu iPhone."
+  />
+
+  <FoodCalculator>
+    A <span class="text-primary">margem</span> são os 10% a mais nos pratos que acabam primeiro num bufê
+    ou numa mesa de salgados. Jantar servido à mesa não tem margem.
+    <a href="#de-onde-vem-as-contas" class="text-primary hover:underline">De onde vêm as contas</a>
+  </FoodCalculator>
+
+  <div class="mt-10">
+    <ToolCTA
+      slug={SLUG}
+      placement="result"
+      heading="A lista está pronta. Agora é a festa."
+      body="Coloque cada prato como tarefa no Event Stories, anote quem leva o quê, acompanhe quem confirmou e monte o roteiro do dia, para o forno, o gelo e o parabéns terem hora certa."
+    />
+  </div>
+
+  <article class="prose prose-lg mt-14 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-h2:text-3xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+    <h2 id="respostas-rapidas">Quantidade de comida para 20, 30, 50 ou 100 pessoas</h2>
+    <p>
+      Só adultos, festa de três horas, com bebida alcoólica. A primeira coluna vale quando os salgadinhos
+      são a refeição. O resto é para um bufê, com os 10% de margem já somados na carne e no arroz.
+    </p>
+  </article>
+  <div class="not-prose mt-4 overflow-x-auto rounded-box border border-base-300">
+    <table class="table table-sm min-w-[44rem] tabular-nums">
+      <thead>
+        <tr class="text-base-content/70">
+          <th scope="col">Convidados</th>
+          <th scope="col">Salgadinhos</th>
+          <th scope="col">Carne crua, bufê</th>
+          <th scope="col">Arroz ou macarrão cru</th>
+          <th scope="col">Legumes</th>
+          <th scope="col">Alface</th>
+          <th scope="col">Bolo</th>
+          <th scope="col">Bebidas</th>
+          <th scope="col">Gelo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          quick.map((q) => (
+            <tr>
+              <th scope="row" class="font-display text-base">{q.n}</th>
+              <td>{f(q.bites)}</td>
+              <td>{f(q.meat)} kg</td>
+              <td>{f(q.starch)} kg</td>
+              <td>{f(q.veg)} kg</td>
+              <td>{q.lettuce} pés</td>
+              <td class="whitespace-nowrap">{q.cake.replace(/^um bolo de /, "")}</td>
+              <td>{q.alcohol} doses ou {q.wine} garrafas de vinho</td>
+              <td>{f(q.ice)} kg</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <article class="prose prose-lg mt-12 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-h2:text-3xl prose-h3:text-xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+    <h2 id="de-onde-vem-as-contas">De onde vêm as contas</h2>
+    <img
+      src="/blog/how-much-food-per-person-for-a-party-img1.webp"
+      alt="Uma tábua de frios com queijos, uvas, azeitonas, pão e legumes numa bancada de cozinha"
+      width="1024"
+      height="768"
+      loading="lazy"
+      decoding="async"
+      class="rounded-xl"
+    />
+    <p>A calculadora usa regras por pessoa, todas em gramas e litros:</p>
+    <ul>
+      <li><strong>Salgadinhos como refeição:</strong> 10 por adulto, 2 deles mais reforçados (espetinho, mini-hambúrguer), com 60 g de queijo, 90 g de legumes crus ou frutas e 60 ml de patê.</li>
+      <li><strong>Salgadinhos antes da comida:</strong> 5 por adulto. Quem enche de coxinha não janta.</li>
+      <li><strong>Entre as refeições:</strong> 6 salgados, 2 docinhos e uma fatia de bolo. O pessoal já comeu.</li>
+      <li><strong>Bufê ou jantar servido:</strong> 200 g de carne crua sem osso por adulto (cerca de 150 g pronta), 60 g de arroz ou macarrão cru (ou 200 g de batata), 150 g de legumes, um pé de alface para cada 6 adultos, um pãozinho e uma sobremesa.</li>
+      <li><strong>Crianças até 10 anos:</strong> metade da comida salgada, bolo e bebida inteiros.</li>
+      <li><strong>Bebidas:</strong> 2 bebidas alcoólicas por adulto em até três horas e mais uma por hora a mais. Uma garrafa de vinho para cada dois adultos. Pelo menos uma bebida sem álcool por pessoa e meio quilo de gelo por convidado.</li>
+      <li><strong>Bolo:</strong> por peso, como se encomenda no Brasil: 1 kg para cada 10 convidados.</li>
+      <li><strong>Festa longa:</strong> as porções cobrem umas três horas. A cada hora a mais, a calculadora soma 2 salgados por adulto.</li>
+    </ul>
+    <p>
+      Muita festa infantil no Brasil conta 12 a 15 salgados por pessoa. Esse número supõe que só tem
+      salgado e que a festa dura a tarde toda. Coloque 4 ou 5 horas na duração e a calculadora chega lá
+      sozinha.
+    </p>
+
+    <h2>Os 10% de margem</h2>
+    <p>
+      Num bufê ou numa mesa de salgados, cada um se serve, e os preferidos acabam primeiro. Por isso a
+      calculadora soma uns 10% só nesses pratos: a carne, o arroz ou macarrão, os salgados reforçados e o
+      patê. Ela não aumenta tudo. Jantar servido à mesa não tem margem, porque cada prato já sai
+      porcionado.
+    </p>
+    <p>
+      Compre para quem confirmou, contando você. Um "talvez" não é um prato. Se as confirmações ainda
+      estão chegando, cobre os convidados uma semana antes e refaça a conta.
+    </p>
+
+    <h2>Um exemplo: 30 pessoas, bufê, quatro horas</h2>
+    <p>
+      Um aniversário no quintal, das 16h às 20h. 26 adultos confirmaram, contando os dois anfitriões, mais
+      4 crianças até 10 anos. Salgadinhos na chegada, depois bufê, com cerveja e vinho. As crianças contam
+      como dois adultos na comida salgada, então a conta da comida roda com {f(ex.adultEq)} pessoas, e a do
+      bolo e do gelo com 30.
+    </p>
+    <ul>
+      <li><strong>Salgadinhos:</strong> {f(exv("starters").qty)} unidades (5 por adulto) e {f(exv("cheese").qty)} kg de queijo.</li>
+      <li><strong>Carne:</strong> {f(exv("protein").qty)} kg crua sem osso, mais {f(exv("protein").extra)} kg de margem. Se for frango com osso, use o número "com osso" do resultado.</li>
+      <li><strong>Acompanhamentos:</strong> {f(exv("starch").qty + exv("starch").extra)} kg de arroz ou macarrão cru, {f(exv("veg").qty)} kg de legumes, {exv("salad").qty} pés de alface e {exv("rolls").qty} pãezinhos.</li>
+      <li><strong>Sobremesa:</strong> {exv("dessert").note}, para 30.</li>
+      <li><strong>Bebidas:</strong> quatro horas é uma hora além das três, então 3 bebidas por adulto: {exv("alcohol").qty} latas ou taças, ou {exv("wine").qty} garrafas se fosse tudo vinho. Mais {exv("na").qty} bebidas sem álcool, {f(exv("juice").qty)} litros de suco para as crianças e {f(exv("ice").qty)} kg de gelo.</li>
+    </ul>
+    <p>
+      Depois, o horário. Carne e verduras na véspera, pão e gelo na manhã da festa. O bolo, encomende com
+      alguns dias de antecedência.
+    </p>
+  </article>
+
+  <figure class="not-prose mt-12 grid items-center gap-6 rounded-box border border-base-300 bg-base-200/60 p-6 sm:grid-cols-[180px_1fr] sm:p-8">
+    <img
+      src="/screenshots/schedule.webp"
+      alt="A tela de roteiro do Event Stories no iPhone, com o dia da festa planejado em ordem"
+      width="1206"
+      height="2622"
+      loading="lazy"
+      decoding="async"
+      class="mx-auto w-40 rounded-xl border border-base-300 shadow-sm sm:w-full"
+    />
+    <figcaption class="leading-relaxed text-base-content/80">
+      <span class="block font-display text-xl font-bold tracking-tight text-base-content">A comida também tem horário</span>
+      Buscar o gelo às 15h, ligar o forno às 16h30, temperar a salada às 17h45. No Event Stories você coloca
+      cada um no roteiro do dia e as compras como tarefas, e quem está ajudando vê o que vem depois.
+    </figcaption>
+  </figure>
+
+  <div slot="after" class="mt-14">
+    <ToolCTA
+      slug={SLUG}
+      placement="end"
+      compact
+      heading="Lista de convidados e lista de comida juntas"
+      body="Acompanhe as confirmações e as restrições alimentares de cada convidado e vá riscando a lista de compras."
+    />
+  </div>
+</ToolLayout>

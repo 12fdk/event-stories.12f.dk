@@ -19,6 +19,12 @@ import { DEFAULT_LOCALE, LOCALES, LOCALE_META, entryBaseSlug, entryLocale, isLoc
  */
 export const PAGE_TRANSLATIONS = {
   home: { en: "/", "pt-br": "/pt-br/", fr: "/fr/", de: "/de/" },
+  "tools/party-food-calculator": {
+    en: "/tools/party-food-calculator/",
+    "pt-br": "/pt-br/tools/calculadora-de-comida-para-festa/",
+    fr: "/fr/tools/calcul-quantite-nourriture-par-personne/",
+    de: "/de/tools/essen-pro-person-rechner/",
+  },
 };
 
 /** URL path of a blog entry: `slug` → `/blog/slug/`, `fr/slug` → `/fr/blog/slug/`. */

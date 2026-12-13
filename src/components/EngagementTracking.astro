@@ -7,6 +7,8 @@
 // - [data-track-field="<name>"] (+ data-track-kind="count") marks the inputs
 //   whose values go into tool-result. For radios, put it on every radio;
 //   the checked one is read.
+// - [data-locale] on the [data-tool] element (translated pages) adds a
+//   `locale` prop to tool-use and tool-result.
 // - [data-cta-id] marks App Store CTA boxes (ToolCTA, blog CTAs).
 // - Buttons send tool-action through Umami's own data-umami-event attrs.
 //
@@ -35,6 +37,9 @@
   // Calculators: tool-use on first input, tool-result when the inputs settle.
   document.querySelectorAll<HTMLElement>("[data-tool]").forEach((root) => {
     const tool = root.dataset.tool ?? "";
+    // Translated calculators carry data-locale; English sends no locale prop.
+    const locale = root.dataset.locale;
+    const withLocale = (data: Record<string, string>) => (locale ? { ...data, locale } : data);
     let used = false;
     let results = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -62,12 +67,12 @@
     const onChange = () => {
       if (!used) {
         used = true;
-        send("tool-use", { tool });
+        send("tool-use", withLocale({ tool }));
       }
       if (results >= MAX_RESULTS) return;
       clearTimeout(timer);
       timer = setTimeout(() => {
-        const data = resultPayload(tool, readFields());
+        const data = withLocale(resultPayload(tool, readFields()));
         const key = JSON.stringify(data);
         if (key === lastSent) return;
         lastSent = key;

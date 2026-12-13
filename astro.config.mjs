@@ -3,6 +3,7 @@ import react from "@astrojs/react";
 import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 import { rehypeInlineCta } from "./src/plugins/rehype-inline-cta.mjs";
+import cleanHtml from "./src/plugins/clean-html.mjs";
 import { readBlogEntries } from "./src/i18n/contentScan.mjs";
 import { blogPostPath, buildTranslationIndex, hreflangLinks } from "./src/i18n/translations.mjs";
 import { DEFAULT_LOCALE, LOCALES, localizePath } from "./src/i18n/locales.mjs";
@@ -119,5 +120,8 @@ export default defineConfig({
         return item;
       },
     }),
+    // Last: strip React's stray NUL bytes from dist/**/*.html and fail the
+    // build on any other corrupted HTML (issue #86).
+    cleanHtml(),
   ],
 });
