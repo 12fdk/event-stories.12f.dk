@@ -5,6 +5,8 @@ import { ConfigContext } from "../../utils/configContext";
 interface Props {
   text?: string;
   variant?: "default" | "minimal";
+  /** data-cta-id for the cta-view event; must end in -inline/-end. */
+  ctaId?: string;
 }
 
 function AppleGlyph({ className }: { className?: string }) {
@@ -15,14 +17,14 @@ function AppleGlyph({ className }: { className?: string }) {
   );
 }
 
-function SectionCta({ text = "Ready to plan your event?", variant = "default" }: Props) {
+function SectionCta({ text = "Ready to plan your event?", variant = "default", ctaId }: Props) {
   const { appStoreLink } = useContext(ConfigContext)!;
 
   if (!appStoreLink) return null;
 
   if (variant === "minimal") {
     return (
-      <div className="mx-auto max-w-screen-lg px-4">
+      <div className="mx-auto max-w-screen-lg px-4" data-cta-id={ctaId ?? "section-cta-inline"}>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -51,6 +53,7 @@ function SectionCta({ text = "Ready to plan your event?", variant = "default" }:
 
   return (
     <motion.div
+      data-cta-id={ctaId ?? "section-cta-end"}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}

@@ -125,15 +125,15 @@ const faq = [
     />
   </div>
 
-  <section id="tool" class="turnout-tool rounded-box border border-base-300 bg-base-100 p-5 sm:p-8" aria-label="RSVP turnout calculator">
+  <section id="tool" data-tool="rsvp-turnout-calculator" class="turnout-tool rounded-box border border-base-300 bg-base-100 p-5 sm:p-8" aria-label="RSVP turnout calculator">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <label class="form-control w-full max-w-sm">
         <span class="label-text mb-1.5 font-semibold">What are you hosting?</span>
-        <select id="t-type" class="select select-bordered w-full">
+        <select id="t-type" data-track-field="event" class="select select-bordered w-full">
           {EVENT_TYPES.map((t) => <option value={t.id} selected={t.id === type.id}>{t.label}</option>)}
         </select>
       </label>
-      <button type="button" id="t-print" class="no-print btn btn-ghost btn-sm" hidden>Print the forecast</button>
+      <button type="button" id="t-print" data-umami-event="tool-action" data-umami-event-tool="rsvp-turnout-calculator" data-umami-event-action="print" class="no-print btn btn-ghost btn-sm" hidden>Print the forecast</button>
     </div>
 
     <!-- Mode A -->
@@ -145,7 +145,7 @@ const faq = [
         <div>
           <label class="form-control">
             <span class="label-text mb-1.5">People you plan to invite</span>
-            <input id="a-invited" type="number" inputmode="numeric" min="0" max="5000" value={DEFAULTS.invited} class="input input-bordered w-full" />
+            <input id="a-invited" data-track-field="invited" data-track-kind="count" type="number" inputmode="numeric" min="0" max="5000" value={DEFAULTS.invited} class="input input-bordered w-full" />
           </label>
           <p class="mt-4 text-base leading-relaxed" aria-live="polite">
             Expect <strong class="text-2xl font-display" data-a="likely">{before.likely}</strong> guests,
@@ -166,7 +166,7 @@ const faq = [
         <div class="rounded-box bg-base-200/60 p-4 sm:p-5">
           <label class="form-control">
             <span class="label-text mb-1.5">Or start from the room: it fits</span>
-            <input id="a-capacity" type="number" inputmode="numeric" min="0" max="5000" value={DEFAULTS.capacity} class="input input-bordered w-full" />
+            <input id="a-capacity" data-track-field="capacity" data-track-kind="count" type="number" inputmode="numeric" min="0" max="5000" value={DEFAULTS.capacity} class="input input-bordered w-full" />
           </label>
           <p class="mt-4 leading-relaxed" aria-live="polite">
             Invite up to <strong class="text-2xl font-display" data-a="safe">{fit.safe}</strong> to be safe:
@@ -202,7 +202,7 @@ const faq = [
               <tr class="border-t border-base-300">
                 <th scope="row" class="py-2.5 pr-2 font-semibold leading-tight">{l.label}</th>
                 <td class="py-2.5 pr-2">
-                  <input type="number" inputmode="numeric" min="0" max="5000" value={l.count} data-count={l.bucket}
+                  <input type="number" inputmode="numeric" min="0" max="5000" value={l.count} data-count={l.bucket} data-track-field={`replies-${l.bucket}`} data-track-kind="count"
                     aria-label={`${l.label}: people`} class="input input-bordered h-11 w-16 px-2 sm:w-20" />
                 </td>
                 <td class="py-2.5 pr-2">
@@ -230,8 +230,8 @@ const faq = [
       </div>
 
       <div class="mt-4 flex flex-wrap gap-2 no-print">
-        <button type="button" id="b-deadline" class="btn btn-outline btn-sm">Deadline passed: count silence as no</button>
-        <button type="button" id="b-reset" class="btn btn-ghost btn-sm">Reset rates</button>
+        <button type="button" id="b-deadline" data-umami-event="tool-action" data-umami-event-tool="rsvp-turnout-calculator" data-umami-event-action="deadline-passed" class="btn btn-outline btn-sm">Deadline passed: count silence as no</button>
+        <button type="button" id="b-reset" data-umami-event="tool-action" data-umami-event-tool="rsvp-turnout-calculator" data-umami-event-action="reset-rates" class="btn btn-ghost btn-sm">Reset rates</button>
       </div>
 
       <div class="result mt-6 rounded-box bg-base-200/60 p-5" aria-live="polite">

@@ -22,7 +22,7 @@ export function renderDishRow(dish, i, service) {
   <li class="dish-row rounded-box border border-base-300 bg-base-100 p-3" data-row="${i}">
     <div class="mb-1.5 flex items-center justify-between gap-2">
       <span class="text-xs font-semibold" id="dish-${i}-label">Dish ${i + 1}</span>
-      <button type="button" class="btn btn-ghost btn-xs -mr-1 text-base-content/70 underline" data-remove="${i}" aria-label="Remove dish ${i + 1}">Remove</button>
+      <button type="button" class="btn btn-ghost btn-xs -mr-1 text-base-content/70 underline" data-remove="${i}" data-umami-event="tool-action" data-umami-event-tool="catering-tray-calculator" data-umami-event-action="remove-dish" aria-label="Remove dish ${i + 1}">Remove</button>
     </div>
     <div class="grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,1fr)_6rem_7.5rem] sm:items-end">
       <select name="type" aria-labelledby="dish-${i}-label" class="select select-bordered sm:select-sm col-span-2 w-full sm:col-span-1">${options}</select>

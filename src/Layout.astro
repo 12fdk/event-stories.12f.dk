@@ -2,6 +2,7 @@
 import "@styles/styles.scss";
 import type { TemplateConfig } from "utils/configType";
 import SourceAttribution from "./components/SourceAttribution.astro";
+import EngagementTracking from "./components/EngagementTracking.astro";
 
 const { backgroundGrid, seo, logo, theme, forceTheme, appStoreLink, name, home, appStore } =
   Astro.props as TemplateConfig;
@@ -376,5 +377,6 @@ const jsonLd = {
     {backgroundGrid && <div class="backgroundGrid" />}
     <slot />
         <SourceAttribution />
+        <EngagementTracking />
     </body>
 </html>

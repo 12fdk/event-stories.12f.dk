@@ -13,6 +13,7 @@ function AppBanner() {
   return (
     <motion.section
       id={appBanner.id}
+      data-cta-id="app-banner-end"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
