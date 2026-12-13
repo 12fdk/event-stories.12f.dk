@@ -1,0 +1,465 @@
+---
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import ToolCTA from "../../components/tools/ToolCTA.astro";
+import {
+  calculateFood,
+  DEFAULT_FOOD_INPUT,
+  STYLES,
+  TIMES,
+  fmt,
+  cakeFor,
+} from "../../utils/tools/portions.mjs";
+import { renderCourses, renderShopping, summaryLine } from "../../components/tools/food/foodView.js";
+
+const SLUG = "tools/party-food-calculator";
+const path = "/tools/party-food-calculator/";
+const pageUrl = new URL(path, Astro.site).href;
+const modifiedTime = "2026-12-13T00:00:00.000Z";
+
+const result = calculateFood(DEFAULT_FOOD_INPUT);
+const val = (r: ReturnType<typeof calculateFood>, id: string) =>
+  r.groups.flatMap((g) => g.items).find((i) => i.id === id);
+
+// Lede numbers come from the engine, so the copy can't drift from the tool.
+const graze = (n: number) => calculateFood({ adults: n, style: "heavy", hours: 3, alcohol: true });
+const buffet = (n: number) =>
+  calculateFood({ adults: n, style: "buffet", hours: 3, alcohol: true, starters: false });
+const b20 = buffet(20);
+const b50 = buffet(50);
+
+// Quick answers: adults only, 3 hours, drinks with alcohol.
+const quick = [20, 30, 50, 100].map((n) => {
+  const g = graze(n);
+  const b = buffet(n);
+  const total = (r: typeof b, id: string) => {
+    const it = val(r, id);
+    return it ? it.qty + (it.extra || 0) : 0;
+  };
+  return {
+    n,
+    bites: val(g, "bites")!.qty,
+    meat: total(b, "protein"),
+    starch: total(b, "starch"),
+    veg: val(b, "veg")!.qty,
+    saladBags: Math.ceil(val(b, "salad")!.qty / 6),
+    rolls: val(b, "rolls")!.qty,
+    cake: cakeFor(n),
+    alcohol: val(b, "alcohol")!.qty,
+    wine: val(b, "wine")!.qty,
+    ice: val(b, "ice")!.qty,
+  };
+});
+
+// Worked example: a 4-hour backyard birthday, buffet, 26 adults + 4 kids.
+const ex = calculateFood({ adults: 26, kids: 4, style: "buffet", hours: 4, time: "meal", alcohol: true, starters: true });
+const exv = (id: string) => val(ex, id)!;
+
+const faq = [
+  {
+    question: "How much food do I need for 50 people?",
+    answer: `For a buffet dinner for 50 adults, buy about ${fmt(val(b50, "protein")!.qty)} pounds of raw boneless meat or poultry (8 ounces each), plus ${fmt(val(b50, "protein")!.extra)} pounds as the buffet's 10 percent extra. Add ${fmt(val(b50, "starch")!.qty)} cups of cooked starch, ${fmt(val(b50, "veg")!.qty)} cups of vegetables, ${fmt(val(b50, "salad")!.qty)} cups of salad, 50 rolls and dessert for 50. If appetizers are the whole meal, plan 500 bite-size pieces.`,
+  },
+  {
+    question: "How many appetizers per person?",
+    answer:
+      "Plan 10 bite-size pieces per adult when appetizers are the meal, and 5 per adult when a real meal follows. At an afternoon party between meals, 6 savory bites and 2 sweet bites is enough. Children under 10 eat about half.",
+  },
+  {
+    question: "How much food do I need for a party of 20?",
+    answer: `For 20 adults grazing, buy about 200 bites, 2.5 pounds of cheese and 4 pounds of vegetables. For a buffet dinner for 20, buy ${fmt(val(b20, "protein")!.qty)} pounds of raw boneless meat plus ${fmt(val(b20, "protein")!.extra)} pound extra, ${fmt(val(b20, "starch")!.qty)} cups of cooked starch, 20 rolls, salad and a quarter-sheet cake. Count yourself in the 20.`,
+  },
+  {
+    question: "How much should I budget for food for a party of 20?",
+    answer:
+      "A party you cook yourself often lands around $12 to $25 per person for food and drink, so about $240 to $500 for 20 guests. Picked-up catering trays are often $40 to $75 per person before tax and tip. Snacks-only parties sit at the low end.",
+  },
+  {
+    question: "How much meat per person for a party?",
+    answer:
+      "Buy 8 ounces of raw boneless meat or poultry per adult. It cooks down to about 6 ounces. Bone-in chicken needs about 10 ounces raw. With two proteins, split the 8 ounces between them, and add 10 percent if it is a buffet.",
+  },
+  {
+    question: "Do kids count as half a person for food?",
+    answer:
+      "For savory food, yes: children under 10 eat about half an adult portion. Count them fully for cake, juice and ice, and count them fully for plates and cups.",
+  },
+  {
+    question: "How much ice do I need for a party?",
+    answer:
+      "Plan one pound of ice per guest when drinks sit in ice, bought the morning of. For a cool evening where only water and beer are iced, three-quarters of a pound each is enough.",
+  },
+];
+
+const webApp = {
+  "@type": "WebApplication",
+  "@id": `${pageUrl}#app`,
+  name: "Party Food Calculator",
+  url: pageUrl,
+  description:
+    "Calculates how much food, drink, ice and paper goods to buy for a party from the number of adults and kids, the party style and its length.",
+  applicationCategory: "LifestyleApplication",
+  operatingSystem: "Any",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  publisher: { "@type": "Organization", name: "12f", url: "https://www.12f.dk" },
+};
+
+const styleHelp: Record<string, string> = {
+  appetizers: "Finger food, no meal",
+  heavy: "Enough bites to be dinner",
+  buffet: "Guests serve themselves",
+  seated: "Plated or family-style",
+};
+---
+
+<ToolLayout
+  title="Party Food Calculator: How Much Food for 20, 30 or 50 People"
+  description="Enter adults, kids and party style. Get appetizers, meat, sides, dessert, drinks and ice for any headcount, plus a printable shopping list."
+  crumbs={[
+    { name: "Tools", href: "/tools/" },
+    { name: "Party Food Calculator", href: path },
+  ]}
+  faq={faq}
+  schemaNodes={[webApp]}
+  modifiedTime={modifiedTime}
+>
+  <header class="mb-8">
+    <h1 class="font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+      Party food calculator
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-base-content/85 md:text-xl" data-speakable>
+      For 20 adults, plan about {fmt(val(graze(20), "bites")!.qty)} bite-size appetizers if they are the
+      meal, or {fmt(val(b20, "protein")!.qty)} pounds of raw meat plus sides for a buffet dinner. For 50
+      guests, it is {fmt(val(graze(50), "bites")!.qty)} bites or {fmt(val(b50, "protein")!.qty)} pounds.
+      Enter your own headcount below for every dish, drink and bag of ice.
+    </p>
+  </header>
+
+  <ToolCTA
+    slug={SLUG}
+    placement="top"
+    compact
+    heading="Planning the whole party?"
+    body="Event Stories keeps the guest list, RSVPs, tasks and the day-of schedule on your iPhone."
+  />
+
+  <section id="calculator" class="mt-10 grid gap-8 lg:mx-[calc(50%_-_min(36rem,_50vw_-_2rem))] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start" aria-label="Calculator">
+    <form id="food-form" class="grid gap-6 lg:sticky lg:top-24 rounded-box border border-base-300 bg-base-100 p-5 sm:p-6" novalidate>
+      <div class="grid grid-cols-2 gap-4">
+        <label class="form-control">
+          <span class="label-text mb-1.5 font-semibold">Adults</span>
+          <input name="adults" type="number" inputmode="numeric" min="0" max="1000" value={DEFAULT_FOOD_INPUT.adults} class="input input-bordered w-full text-lg" />
+          <span class="mt-1 text-xs text-base-content/60">Include yourself</span>
+        </label>
+        <label class="form-control">
+          <span class="label-text mb-1.5 font-semibold">Kids under 10</span>
+          <input name="kids" type="number" inputmode="numeric" min="0" max="1000" value={DEFAULT_FOOD_INPUT.kids} class="input input-bordered w-full text-lg" />
+          <span class="mt-1 text-xs text-base-content/60">Eat about half</span>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend class="mb-2 font-semibold">Party style</legend>
+        <div class="grid gap-2 sm:grid-cols-2">
+          {
+            Object.entries(STYLES).map(([k, label]) => (
+              <label class="flex cursor-pointer flex-col rounded-box border border-base-300 px-3 py-2.5 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                <span class="flex items-center gap-2">
+                  <input type="radio" name="style" value={k} checked={k === DEFAULT_FOOD_INPUT.style} class="radio radio-primary radio-sm" />
+                  <span class="text-sm font-semibold leading-tight">{label}</span>
+                </span>
+                <span class="mt-1 pl-6 text-xs text-base-content/60">{styleHelp[k]}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="grid gap-4 2xs:grid-cols-2">
+        <label class="form-control">
+          <span class="label-text mb-1.5 font-semibold">Hours</span>
+          <select name="hours" class="select select-bordered w-full">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((h) => (
+              <option value={h} selected={h === DEFAULT_FOOD_INPUT.hours}>{h} {h === 1 ? "hour" : "hours"}</option>
+            ))}
+          </select>
+        </label>
+        <label class="form-control">
+          <span class="label-text mb-1.5 font-semibold">Time of day</span>
+          <select name="time" class="select select-bordered w-full">
+            {Object.entries(TIMES).map(([k, label]) => (
+              <option value={k} selected={k === DEFAULT_FOOD_INPUT.time}>{label}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div class="grid gap-3">
+        <label class="flex cursor-pointer items-center gap-3">
+          <input type="checkbox" name="alcohol" checked={DEFAULT_FOOD_INPUT.alcohol} class="checkbox checkbox-primary checkbox-sm" />
+          <span>Serving alcohol</span>
+        </label>
+        <label class="flex cursor-pointer items-center gap-3" data-starters>
+          <input type="checkbox" name="starters" checked={DEFAULT_FOOD_INPUT.starters} class="checkbox checkbox-primary checkbox-sm" />
+          <span>Appetizers before the meal</span>
+        </label>
+      </div>
+    </form>
+
+    <div id="print-area" class="rounded-box border border-base-300 bg-base-200/50 p-5 sm:p-6" aria-live="polite">
+      <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl font-bold tracking-tight">What to buy</h2>
+          <p id="food-summary" class="text-sm text-base-content/70">{summaryLine(result)}</p>
+        </div>
+        <button type="button" id="food-print" class="btn btn-ghost btn-sm no-print">Print</button>
+      </div>
+      <div role="tablist" class="tabs tabs-boxed no-print mb-5 inline-flex bg-base-300/50">
+        <button type="button" role="tab" class="tab tab-active" aria-selected="true" aria-controls="food-courses" data-tab="courses">By course</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="food-shopping" data-tab="shopping">Shopping list</button>
+      </div>
+      <div id="food-courses" role="tabpanel" set:html={renderCourses(result)} />
+      <div id="food-shopping" role="tabpanel" hidden set:html={renderShopping(result)} />
+      <p class="mt-6 border-t border-base-300 pt-4 text-sm leading-relaxed text-base-content/70">
+        The <span class="text-primary">buffer</span> is the 10 percent extra on the dishes that
+        vanish first on a buffet or grazing table. A seated dinner gets none.
+        <a href="/blog/how-much-food-per-person-for-a-party/" class="text-primary hover:underline">Why these numbers</a>
+      </p>
+    </div>
+  </section>
+
+  <div class="mt-10">
+    <ToolCTA
+      slug={SLUG}
+      placement="result"
+      heading="The list is done. Now the party."
+      body="Add each dish as a task in Event Stories, note who is bringing what, track who replied, and build the day-of schedule so the oven, the ice run and the toast all have a time."
+    />
+  </div>
+
+  <article class="prose prose-lg mt-14 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-h2:text-3xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+    <h2 id="quick-answers">How much food for 20, 30, 50 or 100 people</h2>
+    <p>
+      Adults only, a three-hour party with alcohol. The first column is for appetizers as the meal.
+      The rest is a buffet dinner, with the 10 percent buffer already added to the meat and the
+      starch.
+    </p>
+  </article>
+  <div class="not-prose mt-4 overflow-x-auto rounded-box border border-base-300">
+    <table class="table table-sm min-w-[44rem] tabular-nums">
+      <thead>
+        <tr class="text-base-content/70">
+          <th scope="col">Guests</th>
+          <th scope="col">Bites, as the meal</th>
+          <th scope="col">Raw meat, buffet</th>
+          <th scope="col">Cooked starch</th>
+          <th scope="col">Vegetables</th>
+          <th scope="col">Salad</th>
+          <th scope="col">Rolls</th>
+          <th scope="col">Dessert</th>
+          <th scope="col">Drinks</th>
+          <th scope="col">Ice</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          quick.map((q) => (
+            <tr>
+              <th scope="row" class="font-display text-base">{q.n}</th>
+              <td>{fmt(q.bites)}</td>
+              <td>{fmt(q.meat)} lb</td>
+              <td>{fmt(q.starch)} cups</td>
+              <td>{fmt(q.veg)} cups</td>
+              <td>{q.saladBags} bags</td>
+              <td>{q.rolls}</td>
+              <td>{q.cake}</td>
+              <td>{q.alcohol} drinks or {q.wine} bottles of wine</td>
+              <td>{q.ice} lb</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <article class="prose prose-lg mt-12 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-h2:text-3xl prose-h3:text-xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+    <h2>Where the numbers come from</h2>
+    <img
+      src="/blog/how-much-food-per-person-for-a-party-img1.webp"
+      alt="A grazing board of cheese, grapes, olives, bread and vegetables on a butcher-block kitchen island"
+      width="1024"
+      height="768"
+      loading="lazy"
+      decoding="async"
+      class="rounded-xl"
+    />
+    <p>
+      The calculator uses the same per-person rules as our guide
+      <a href="/blog/how-much-food-per-person-for-a-party/">How Much Food Per Person for a Party</a>,
+      which has the full chart and the reasoning behind each line. In short:
+    </p>
+    <ul>
+      <li><strong>Appetizers as the meal:</strong> 10 bite-size pieces per adult, 2 of them hearty, with 2 oz of cheese, 3 oz of vegetables or fruit and about 1/4 cup of dip.</li>
+      <li><strong>Appetizers before a meal:</strong> 5 pieces per adult. People fill up on crostini, then skip dinner.</li>
+      <li><strong>Between meals:</strong> 6 savory bites, 2 sweet bites and a slice of cake. Guests have eaten.</li>
+      <li><strong>Buffet or seated dinner:</strong> 8 oz of raw boneless meat per adult (about 6 oz cooked), 1/2 cup cooked starch, 3/4 cup vegetables, 1 cup salad, 1 roll and 1 dessert.</li>
+      <li><strong>Kids under 10:</strong> half the savory food, full dessert and drinks.</li>
+      <li><strong>Drinks:</strong> 2 alcoholic drinks per adult for up to three hours, one more for each extra hour. One bottle of wine for every two adults. At least one non-alcoholic drink each, and a pound of ice per guest.</li>
+      <li><strong>Longer parties:</strong> the portions cover about three hours. For each hour past that, the calculator adds 2 bites per adult on a grazing table.</li>
+    </ul>
+    <p>
+      Appetizers at dinnertime count as dinner, whatever the invitation says. Pick "appetizers only"
+      with "at a mealtime" and the calculator gives you the full 10 bites.
+    </p>
+
+    <h2>The 10 percent buffer</h2>
+    <p>
+      On a buffet or a grazing table, guests serve themselves, and the favorites go first. So the
+      calculator adds about 10 percent to those dishes only: the meat, the potatoes or rice, the hearty
+      bites and the dip. It does not pad every bowl. A seated dinner gets no buffer, because each plate
+      is already portioned. Extra steaks "just in case" are Thursday's lunch.
+    </p>
+    <p>
+      Shop for the people who said yes, including you. A maybe is not a plate. If replies are still
+      coming in, <a href="/blog/rsvp-no-shows/">chase them a week before</a> and run the calculator again.
+    </p>
+
+    <h2>A worked example: 30 people, buffet, four hours</h2>
+    <p>
+      A backyard birthday from 4 to 8 pm. 26 adults said yes, counting the two hosts, plus 4 kids under
+      10. Appetizers when people arrive, then a buffet, with beer and wine. The kids count as two adults
+      for the savory food, so the food math runs on {fmt(ex.adultEq)} people and the cake and ice on 30.
+    </p>
+    <ul>
+      <li><strong>Appetizers:</strong> {fmt(exv("starters").qty)} pieces (5 each) and {fmt(exv("cheese").qty)} lb of cheese.</li>
+      <li><strong>Meat:</strong> {fmt(exv("protein").qty)} lb raw boneless, plus {fmt(exv("protein").extra)} lb buffer. If it is bone-in chicken, use the bone-in figure in the result.</li>
+      <li><strong>Sides:</strong> {fmt(exv("starch").qty + exv("starch").extra)} cups of cooked potatoes or rice, {fmt(exv("veg").qty)} cups of vegetables, {fmt(exv("salad").qty)} cups of salad, {fmt(exv("rolls").qty)} rolls.</li>
+      <li><strong>Dessert:</strong> {exv("dessert").note}, for 30.</li>
+      <li><strong>Drinks:</strong> four hours is one hour past three, so 3 drinks per adult: {fmt(exv("alcohol").qty)} drinks, or {fmt(exv("wine").qty)} bottles if it were all wine. Plus {fmt(exv("na").qty)} non-alcoholic drinks, {fmt(exv("juice").qty)} cups of juice and {fmt(exv("ice").qty)} lb of ice.</li>
+    </ul>
+    <p>
+      Then the timing. Meat and greens the day before, bread and ice the morning of. The
+      <a href="/blog/dinner-party-timeline/">dinner party timeline</a> works backward from the time you
+      want to sit down. If the food money needs its own line, the
+      <a href="/blog/ultimate-event-budget-guide/">event budget guide</a> shows how to split it from
+      decorations and the rest.
+    </p>
+
+    <h2>Hiring a caterer instead?</h2>
+    <p>
+      Caterers sell by the tray, not by the pound. The
+      <a href="/tools/catering-tray-calculator/">catering tray calculator</a> turns your headcount into
+      half and full trays per dish, and explains how many people a half tray really feeds.
+    </p>
+  </article>
+
+  <figure class="not-prose mt-12 grid items-center gap-6 rounded-box border border-base-300 bg-base-200/60 p-6 sm:grid-cols-[180px_1fr] sm:p-8">
+    <img
+      src="/screenshots/schedule.webp"
+      alt="The Event Stories schedule screen on iPhone, showing an event day planned in order"
+      width="1206"
+      height="2622"
+      loading="lazy"
+      decoding="async"
+      class="mx-auto w-40 rounded-xl border border-base-300 shadow-sm sm:w-full"
+    />
+    <figcaption class="leading-relaxed text-base-content/80">
+      <span class="block font-display text-xl font-bold tracking-tight text-base-content">The food has a schedule too</span>
+      Ice pickup at 3, oven on at 4:30, salad dressed at 5:45. In Event Stories you put each of those on the
+      day-of schedule and add the shop as tasks, so whoever is helping can see what is next.
+    </figcaption>
+  </figure>
+
+  <div slot="after" class="mt-14">
+    <ToolCTA
+      slug={SLUG}
+      placement="end"
+      compact
+      heading="Keep the headcount and the food list together"
+      body="Track RSVPs and dietary notes next to each guest, and tick off the shopping list as you go."
+    />
+  </div>
+</ToolLayout>
+
+<style is:global>
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    #print-area,
+    #print-area * {
+      visibility: visible;
+    }
+    #print-area {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      border: 0;
+      background: white;
+      color: black;
+    }
+    #print-area .no-print {
+      display: none !important;
+    }
+    #print-area [role="tabpanel"][hidden] {
+      display: block !important;
+      margin-top: 2rem;
+    }
+  }
+</style>
+
+<script>
+  import { calculateFood } from "../../utils/tools/portions.mjs";
+  import { renderCourses, renderShopping, summaryLine } from "../../components/tools/food/foodView.js";
+
+  const form = document.getElementById("food-form") as HTMLFormElement | null;
+  const courses = document.getElementById("food-courses");
+  const shopping = document.getElementById("food-shopping");
+  const summary = document.getElementById("food-summary");
+  const starters = form?.querySelector<HTMLElement>("[data-starters]");
+
+  function read() {
+    const fd = new FormData(form!);
+    return {
+      adults: fd.get("adults"),
+      kids: fd.get("kids"),
+      style: fd.get("style"),
+      hours: fd.get("hours"),
+      time: fd.get("time"),
+      alcohol: fd.get("alcohol") === "on",
+      starters: fd.get("starters") === "on",
+    };
+  }
+
+  function update() {
+    if (!form || !courses || !shopping || !summary) return;
+    const r = calculateFood(read());
+    courses.innerHTML = renderCourses(r);
+    shopping.innerHTML = renderShopping(r);
+    summary.textContent = summaryLine(r);
+    if (starters) {
+      const meal = r.input.style === "buffet" || r.input.style === "seated";
+      starters.classList.toggle("opacity-50", !meal);
+      starters.querySelector("input")!.disabled = !meal;
+    }
+  }
+
+  form?.addEventListener("input", update);
+  form?.addEventListener("change", update);
+  form?.addEventListener("submit", (e) => e.preventDefault());
+
+  document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const which = tab.dataset.tab;
+      document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle("tab-active", on);
+        t.setAttribute("aria-selected", String(on));
+      });
+      if (courses) courses.hidden = which !== "courses";
+      if (shopping) shopping.hidden = which !== "shopping";
+    });
+  });
+
+  document.getElementById("food-print")?.addEventListener("click", () => window.print());
+</script>

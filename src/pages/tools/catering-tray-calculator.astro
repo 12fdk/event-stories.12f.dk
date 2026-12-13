@@ -1,0 +1,461 @@
+---
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import ToolCTA from "../../components/tools/ToolCTA.astro";
+import {
+  calculateTrays,
+  DEFAULT_TRAY_INPUT,
+  DISHES,
+  SERVICE,
+  halfTrayRange,
+} from "../../utils/tools/portions.mjs";
+import { renderDishRows, renderTrayResult, traySummary } from "../../components/tools/trays/trayView.js";
+
+const SLUG = "tools/catering-tray-calculator";
+const path = "/tools/catering-tray-calculator/";
+const pageUrl = new URL(path, Astro.site).href;
+const modifiedTime = "2026-12-13T00:00:00.000Z";
+
+const result = calculateTrays(DEFAULT_TRAY_INPUT);
+
+const range = (n: number, type: keyof typeof DISHES, role: "main" | "side") => {
+  const [a, b] = halfTrayRange(n, type, role);
+  return a === b ? `${a}` : `${a} to ${b}`;
+};
+
+// Dish chart rows: half and full tray, main and side.
+const chart = Object.entries(DISHES).map(([k, d]) => ({
+  key: k,
+  label: d.label,
+  main: d.main,
+  side: d.side,
+}));
+const r2 = (r: [number, number] | null, f = 1) => (r ? `${r[0] * f}–${r[1] * f}` : "—");
+
+// Worked example: 75-guest graduation open house, buffet.
+const ex = calculateTrays({
+  guests: 70,
+  kids: 10,
+  service: "buffet",
+  dishes: [
+    { type: "protein", role: "main" },
+    { type: "pasta", role: "side" },
+    { type: "veg", role: "side" },
+    { type: "salad", role: "side" },
+  ],
+});
+
+const sources = [
+  {
+    name: "WebstaurantStore: full-size 2 1/2 in steam table pan (20 3/4 x 12 3/4 in, 8.3 qt)",
+    href: "https://www.webstaurantstore.com/choice-full-size-standard-weight-anti-jam-stainless-steel-steam-table-hotel-pan-2-1-2-deep/4070029.html",
+  },
+  {
+    name: "WebstaurantStore: half-size 2 1/2 in steam table pan (12 3/4 x 10 1/2 in, 4.3 qt)",
+    href: "https://www.webstaurantstore.com/choice-1-2-size-standard-weight-anti-jam-stainless-steel-steam-table-hotel-pan-2-1-2-deep/4070229.html",
+  },
+  {
+    name: "WebstaurantStore: full-size 4 in steam table pan (14 qt)",
+    href: "https://www.webstaurantstore.com/choice-full-size-standard-weight-anti-jam-stainless-steel-steam-table-hotel-pan-4-deep/4070049.html",
+  },
+  {
+    name: "Keif's Catering: catering tray serving sizes (half pan main 8–12, side 10–15)",
+    href: "https://keifscatering.com/catering-tray-serving-size/",
+  },
+  {
+    name: "Patrizia's catering FAQ (half tray 5–7 people, full tray 12–15)",
+    href: "https://www.patrizias.com/catering-faq/",
+  },
+];
+
+const faq = [
+  {
+    question: "How many people does a half tray feed?",
+    answer:
+      "A standard half tray (about 12 3/4 by 10 3/8 inches) feeds about 8 to 12 people as a main dish and 10 to 15 as a side. Use the low end for a buffet, where guests serve themselves, and the high end when staff plate the food. Lasagna and other cut dishes feed fewer: about 6 to 9.",
+  },
+  {
+    question: "How many half trays do I need for 50 people?",
+    answer: `For 50 adults with one main dish, order ${range(50, "protein", "main")} half trays of the main and ${range(50, "starch", "side")} half trays of each side. With two mains, guests take some of each, so each main needs about half that: ${range(25, "protein", "main")} half trays.`,
+  },
+  {
+    question: "What is the difference between a full tray and a half tray?",
+    answer:
+      "A full tray is about 20 3/4 by 12 3/4 inches and holds twice what a half tray holds. Two half trays fit in the same chafing dish as one full tray. Half trays let you offer more dishes, keep food hotter and swap a tray without carrying a heavy full one.",
+  },
+  {
+    question: "How many people does a full tray feed?",
+    answer:
+      "About 16 to 24 people as a main and 20 to 30 as a side, twice a half tray. Some caterers fill a smaller tray: Patrizia's lists its full tray at 12 to 15 people. Ask yours.",
+  },
+  {
+    question: "How many people does a half tray of pasta feed?",
+    answer:
+      "A half tray of baked pasta, ziti or mac and cheese feeds about 8 to 12 people as the main dish and 12 to 18 as a side. Lasagna is cut into pieces, so a half tray feeds about 6 to 9 as a main.",
+  },
+  {
+    question: "How many wings are in a half tray?",
+    answer:
+      "Caterers sell wings by count, so ask. This calculator assumes about 40 wings per half tray. At 6 to 8 wings each that feeds 5 to 7 people as a main, and at 4 to 6 each it feeds 7 to 10 as an appetizer.",
+  },
+  {
+    question: "How many trays do I need for 100 people?",
+    answer: `For 100 adults at a buffet with one main and two sides, plan about ${range(100, "protein", "main")} half trays of the main and ${range(100, "starch", "side")} of each side. That is roughly ${Math.ceil(halfTrayRange(100, "protein", "main")[1] / 2)} full trays of the main.`,
+  },
+];
+
+const webApp = {
+  "@type": "WebApplication",
+  "@id": `${pageUrl}#app`,
+  name: "Catering Tray Calculator",
+  url: pageUrl,
+  description:
+    "Calculates how many half and full catering trays to order per dish from the guest count, the dishes and the serving style.",
+  applicationCategory: "LifestyleApplication",
+  operatingSystem: "Any",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  publisher: { "@type": "Organization", name: "12f", url: "https://www.12f.dk" },
+};
+---
+
+<ToolLayout
+  title="How Many People Does a Half Tray Feed? Tray Calculator"
+  description="A half tray feeds about 8–12 people as a main and 10–15 as a side. Enter your guests and dishes to see how many half or full trays to order."
+  crumbs={[
+    { name: "Tools", href: "/tools/" },
+    { name: "Catering Tray Calculator", href: path },
+  ]}
+  faq={faq}
+  schemaNodes={[webApp]}
+  modifiedTime={modifiedTime}
+>
+  <header class="mb-8">
+    <h1 class="font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+      Catering tray calculator
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-base-content/85 md:text-xl" data-speakable>
+      A standard half tray feeds about 8 to 12 people as a main dish and 10 to 15 as a side. A full
+      tray feeds twice that. For 50 guests, order {range(50, "protein", "main")} half trays of the main
+      and {range(50, "starch", "side")} of each side.
+    </p>
+  </header>
+
+  <ToolCTA
+    slug={SLUG}
+    placement="top"
+    compact
+    heading="Ordering for a crowd?"
+    body="Event Stories keeps the guest count, the caterer's quote and the day-of schedule on your iPhone."
+  />
+
+  <section id="calculator" class="mt-10 grid gap-8 lg:mx-[calc(50%_-_min(36rem,_50vw_-_2rem))] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start" aria-label="Calculator">
+    <form id="tray-form" class="grid gap-5 rounded-box border border-base-300 bg-base-100 p-5 sm:p-6" novalidate>
+      <div class="grid grid-cols-2 gap-4">
+        <label class="form-control">
+          <span class="label-text mb-1.5 font-semibold">Adults</span>
+          <input name="guests" type="number" inputmode="numeric" min="0" max="2000" value={DEFAULT_TRAY_INPUT.guests} class="input input-bordered w-full text-lg" />
+        </label>
+        <label class="form-control">
+          <span class="label-text mb-1.5 font-semibold">Kids under 10</span>
+          <input name="kids" type="number" inputmode="numeric" min="0" max="2000" value={DEFAULT_TRAY_INPUT.kids} class="input input-bordered w-full text-lg" />
+          <span class="mt-1 text-xs text-base-content/60">Count as half</span>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend class="mb-2 font-semibold">Serving style</legend>
+        <div class="grid gap-2 sm:grid-cols-2">
+          {
+            Object.entries(SERVICE).map(([k, label]) => (
+              <label class="flex cursor-pointer items-center gap-2 rounded-box border border-base-300 px-3 py-2.5 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                <input type="radio" name="service" value={k} checked={k === DEFAULT_TRAY_INPUT.service} class="radio radio-primary radio-sm" />
+                <span class="text-sm font-semibold leading-tight">{label}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="mb-2 font-semibold">Dishes</legend>
+        <ul id="dish-list" class="grid gap-2" set:html={renderDishRows(result.input.dishes, result.input.service)} />
+        <button type="button" id="add-dish" class="btn btn-outline btn-sm mt-3">Add a dish</button>
+        <p class="mt-3 text-sm leading-relaxed text-base-content/70">
+          Ask your caterer what their half tray serves and type it in "Half tray serves". Left empty,
+          the calculator uses the figure shown in grey: the low end of the range for a buffet, the high
+          end for plated service.
+        </p>
+      </fieldset>
+    </form>
+
+    <div class="grid gap-6">
+    <div id="tray-result-box" class="rounded-box border border-base-300 bg-base-200/50 p-5 sm:p-6" aria-live="polite">
+      <h2 class="font-display text-2xl font-bold tracking-tight">Trays to order</h2>
+      <p id="tray-summary" class="mb-4 text-sm text-base-content/70">{traySummary(result)}</p>
+      <div id="tray-result" set:html={renderTrayResult(result)} />
+      <p class="mt-5 border-t border-base-300 pt-4 text-sm leading-relaxed text-base-content/70">
+        Two mains split the plates between them. Every side is counted for every guest. Two half trays
+        fit where one full tray goes.
+      </p>
+    </div>
+    <ToolCTA
+      slug={SLUG}
+      placement="result"
+      heading="The order is done. Now the party."
+      body="In Event Stories, add the caterer's order and pickup time as tasks, note who is bringing the extra dishes, track who replied, and put the delivery, the setup and the toast on the day-of schedule."
+    />
+    </div>
+  </section>
+
+  <article class="prose prose-lg mt-14 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-h2:text-3xl prose-h3:text-xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+    <h2>Half tray and full tray sizes</h2>
+    <p>
+      Catering trays are the US steam-table pan sizes, the ones that drop into a chafing dish. The
+      aluminum foil trays caterers send home are made to the same openings. The depth matters as much
+      as the footprint: a 4-inch deep tray holds about two-thirds more than a 2 1/2-inch one, so ask
+      which one your quote means.
+    </p>
+  </article>
+  <div class="not-prose mt-4 overflow-x-auto rounded-box border border-base-300">
+    <table class="table table-sm min-w-[36rem] tabular-nums">
+      <thead>
+        <tr class="text-base-content/70">
+          <th scope="col">Tray</th>
+          <th scope="col">Outside size</th>
+          <th scope="col">2 1/2 in deep</th>
+          <th scope="col">4 in deep</th>
+          <th scope="col">Feeds, main</th>
+          <th scope="col">Feeds, side</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" class="font-display text-base">Half tray</th>
+          <td>about 12 3/4 x 10 3/8 in</td>
+          <td>about 4 qt</td>
+          <td>about 7 qt</td>
+          <td>8–12</td>
+          <td>10–15</td>
+        </tr>
+        <tr>
+          <th scope="row" class="font-display text-base">Full tray</th>
+          <td>about 20 3/4 x 12 3/4 in</td>
+          <td>about 8 qt</td>
+          <td>about 14 qt</td>
+          <td>16–24</td>
+          <td>20–30</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-3 text-sm text-base-content/60">
+    Quarts are filled to the brim, from restaurant-supply specs. Caterers fill below the rim.
+  </p>
+
+  <article class="prose prose-lg mt-12 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-h2:text-3xl prose-h3:text-xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+    <h2>How many people a tray feeds, by dish</h2>
+    <p>
+      People per tray. The calculator uses the low end for a buffet and the high end for plated
+      service.
+    </p>
+  </article>
+  <div class="not-prose mt-4 overflow-x-auto rounded-box border border-base-300">
+    <table class="table table-sm min-w-[36rem] tabular-nums">
+      <thead>
+        <tr class="text-base-content/70">
+          <th scope="col">Dish</th>
+          <th scope="col">Half tray, main</th>
+          <th scope="col">Half tray, side</th>
+          <th scope="col">Full tray, main</th>
+          <th scope="col">Full tray, side</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          chart.map((c) => (
+            <tr>
+              <th scope="row" class="font-semibold">{c.label}</th>
+              <td>{r2(c.main)}</td>
+              <td>{r2(c.side)}</td>
+              <td>{r2(c.main, 2)}</td>
+              <td>{r2(c.side, 2)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <article class="prose prose-lg mt-12 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-h2:text-3xl prose-h3:text-xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+    <h2>Why caterers give different answers</h2>
+    <p>
+      Search "how many people does a half tray feed" and you get answers from 5 to 25. They are all
+      somebody's real tray. Three things move the number:
+    </p>
+    <ul>
+      <li>
+        <strong>How full the tray is.</strong> A 2 1/2-inch half tray holds about 17 cups filled to the
+        brim. That is over 30 half-cup scoops of rice. No caterer fills it that way, and none promise
+        that many.
+      </li>
+      <li>
+        <strong>Who holds the spoon.</strong> When staff plate the food, a tray goes further. On a
+        buffet, the first guests take generous scoops and the last ones find the corner of the tray.
+      </li>
+      <li>
+        <strong>What else is on the table.</strong> A main with three sides and an appetizer hour
+        stretches. A main on its own does not.
+      </li>
+    </ul>
+    <p>
+      The ranges here follow what caterers publish. Keif's Catering lists a half pan as 8 to 12
+      servings of a main and 10 to 15 of a side. Patrizia's says its half tray feeds
+      5 to 7 and its full tray 12 to 15. So the most useful thing you can do is ask your caterer what
+      their half tray serves and type that in. The calculator does the rest.
+    </p>
+
+    <h2>Full tray or half tray?</h2>
+    <p>
+      The food costs about the same either way, so order the shape that suits the table.
+    </p>
+    <ul>
+      <li><strong>Half trays</strong> let you put out more dishes, keep a fresh tray warm in the oven, and swap an empty one in seconds. They are easier to carry and to fit in a home oven.</li>
+      <li><strong>Full trays</strong> make sense for the one dish everybody eats, at a party of 40 or more, with a full-size chafing dish to hold it.</li>
+    </ul>
+    <p>
+      A good habit for a buffet: order the main as half trays, put one out, and keep the rest warm.
+      The table looks generous for the whole party instead of picked over by 7 pm.
+    </p>
+
+    <h2>A worked example: graduation open house for 80</h2>
+    <p>
+      70 adults and 10 kids under 10, buffet. One main (chicken), baked ziti as a side, green beans and
+      a salad. The kids count as half, so the food is for {ex.eaters} people.
+    </p>
+    <ul>
+      {ex.rows.map((r) => (
+        <li>
+          <strong>{r.label}, {r.role}:</strong> {r.servings} servings at {r.serves} per half tray ={" "}
+          {r.halfTrays} half trays ({r.mix}).
+        </li>
+      ))}
+    </ul>
+    <p>
+      That is {ex.totalHalf} half trays in total. If the caterer says their chicken half tray serves 10,
+      type 10 in and the chicken drops to {Math.ceil(ex.eaters / 10)} half trays.
+    </p>
+
+    <h2>Cooking some of it yourself?</h2>
+    <p>
+      Trays are only half the question. The
+      <a href="/tools/party-food-calculator/">party food calculator</a> gives you pounds, cups and
+      pieces for the food you make, plus drinks, ice and plates. The per-person rules behind both are in
+      <a href="/blog/how-much-food-per-person-for-a-party/">How Much Food Per Person for a Party</a>.
+      If you are still waiting on replies,
+      <a href="/tools/rsvp-turnout-calculator/">estimate how many will come</a> before you order.
+    </p>
+
+    <h2>Sources</h2>
+    <ul>
+      {sources.map((s) => (
+        <li><a href={s.href} rel="noopener" target="_blank">{s.name}</a></li>
+      ))}
+    </ul>
+  </article>
+
+  <figure class="not-prose mt-12 grid items-center gap-6 rounded-box border border-base-300 bg-base-200/60 p-6 sm:grid-cols-[180px_1fr] sm:p-8">
+    <img
+      src="/screenshots/projects-list.webp"
+      alt="The Event Stories events list on iPhone, with each planned event on its own card"
+      width="1206"
+      height="2622"
+      loading="lazy"
+      decoding="async"
+      class="mx-auto w-40 rounded-xl border border-base-300 shadow-sm sm:w-full"
+    />
+    <figcaption class="leading-relaxed text-base-content/80">
+      <span class="block font-display text-xl font-bold tracking-tight text-base-content">One place for the whole event</span>
+      The tray count is one line of the plan. Event Stories keeps the guest list, the tasks, the
+      caterer's details in notes and documents, and the schedule for the day, each event on its own.
+    </figcaption>
+  </figure>
+
+  <div slot="after" class="mt-14">
+    <ToolCTA
+      slug={SLUG}
+      placement="end"
+      compact
+      heading="Keep the caterer, the guests and the day in one plan"
+      body="Store the quote and the menu, track RSVPs, and give every delivery and setup step a time."
+    />
+  </div>
+</ToolLayout>
+
+<script>
+  import { calculateTrays, normalizeTrayInput } from "../../utils/tools/portions.mjs";
+  import { renderDishRows, renderTrayResult, traySummary } from "../../components/tools/trays/trayView.js";
+
+  const form = document.getElementById("tray-form") as HTMLFormElement | null;
+  const list = document.getElementById("dish-list");
+  const out = document.getElementById("tray-result");
+  const summary = document.getElementById("tray-summary");
+
+  function readDishes() {
+    return [...(list?.querySelectorAll<HTMLElement>(".dish-row") ?? [])].map((row) => ({
+      type: row.querySelector<HTMLSelectElement>("[name=type]")!.value,
+      role: row.querySelector<HTMLSelectElement>("[name=role]")!.value,
+      custom: row.querySelector<HTMLInputElement>("[name=custom]")!.value,
+    }));
+  }
+
+  function read(dishes = readDishes()) {
+    const fd = new FormData(form!);
+    return normalizeTrayInput({
+      guests: fd.get("guests"),
+      kids: fd.get("kids"),
+      service: fd.get("service"),
+      dishes,
+    });
+  }
+
+  function update({ rerenderRows = false, dishes }: { rerenderRows?: boolean; dishes?: unknown[] } = {}) {
+    if (!form || !list || !out || !summary) return;
+    const input = read(dishes as never);
+    if (rerenderRows) {
+      const active = document.activeElement as HTMLElement | null;
+      const rowIdx = active?.closest<HTMLElement>(".dish-row")?.dataset.row;
+      const field = active?.getAttribute("name");
+      list.innerHTML = renderDishRows(input.dishes, input.service);
+      if (rowIdx && field) {
+        list.querySelector<HTMLElement>(`[data-row="${rowIdx}"] [name="${field}"]`)?.focus();
+      }
+    }
+    const r = calculateTrays(input);
+    out.innerHTML = renderTrayResult(r);
+    summary.textContent = traySummary(r);
+  }
+
+  form?.addEventListener("input", (e) => {
+    const t = e.target as HTMLElement;
+    // Type/role/service changes alter the role options and the grey default.
+    const structural = t.matches("select, [name=service]");
+    update({ rerenderRows: structural });
+  });
+  form?.addEventListener("submit", (e) => e.preventDefault());
+
+  list?.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-remove]");
+    if (!btn) return;
+    const i = Number(btn.dataset.remove);
+    const dishes = readDishes().filter((_, j) => j !== i);
+    update({ rerenderRows: true, dishes });
+  });
+
+  document.getElementById("add-dish")?.addEventListener("click", () => {
+    const dishes = readDishes();
+    if (dishes.length >= 12) return;
+    dishes.push({ type: "veg", role: "side", custom: "" });
+    update({ rerenderRows: true, dishes });
+    list?.querySelector<HTMLElement>(".dish-row:last-child select")?.focus();
+  });
+</script>
