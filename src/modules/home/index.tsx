@@ -29,10 +29,10 @@ function Home({ config, posts = [] }: Props) {
         <Header />
         <Features />
         <UseCases />
-        <SectionCta text="Ready to plan your perfect event?" variant="minimal" />
+        <SectionCta text="Ready to plan your perfect event?" variant="minimal" ctaId="home-cta-1-inline" />
         <HowItWorks />
         <Gallery />
-        <SectionCta text="Join event planners organizing memorable celebrations" variant="minimal" />
+        <SectionCta text="Join event planners organizing memorable celebrations" variant="minimal" ctaId="home-cta-2-inline" />
         <Testimonials />
         <WritingSection posts={posts} />
         <Faq />

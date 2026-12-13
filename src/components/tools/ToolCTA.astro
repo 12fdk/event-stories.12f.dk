@@ -6,7 +6,9 @@ import { seoCampaignUrl } from "../../utils/appStoreCampaign.mjs";
  *
  * Tracking, per page:
  * - App Store Connect campaign `ct=seo-<slug>` → downloads per page;
- * - Umami event `seo-cta-<slug>` (prop `placement`) → taps per page/slot.
+ * - Umami `appstore-click` (the site-wide store-tap event) with props
+ *   `placement` = seo-<placement> and `page` = <slug> → taps per page/slot;
+ * - `cta-view` when the box scrolls into view (EngagementTracking).
  *
  * The free-tier line is deliberate: free covers 1 event and up to 10 guests,
  * budgets and unlimited guests are Pro. Visitors of a 30-guest calculator
@@ -32,7 +34,7 @@ const {
 } = Astro.props as Props;
 
 const href = seoCampaignUrl(slug);
-const event = `seo-cta-${slug}`.slice(0, 50);
+const ctaId = `seo-cta-${slug.replace(/\//g, "-")}`;
 ---
 
 <aside
@@ -40,7 +42,7 @@ const event = `seo-cta-${slug}`.slice(0, 50);
     "not-prose rounded-box border border-base-300 bg-base-200/60",
     compact ? "p-5" : "p-6 sm:p-8",
   ]}
-  data-cta-id={`${event}-${placement}`}
+  data-cta-id={`${ctaId}-${placement}`}
 >
   <h2 class:list={["mb-2 font-display font-bold tracking-tight", compact ? "text-xl" : "text-2xl"]}>
     {heading}
@@ -50,8 +52,9 @@ const event = `seo-cta-${slug}`.slice(0, 50);
     href={href}
     target="_blank"
     rel="noopener"
-    data-umami-event={event}
-    data-umami-event-placement={placement}
+    data-umami-event="appstore-click"
+    data-umami-event-placement={`seo-${placement}`}
+    data-umami-event-page={slug}
     class="btn btn-primary"
   >
     {buttonText}

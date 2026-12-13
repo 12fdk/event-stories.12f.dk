@@ -148,16 +148,16 @@ const webApp = {
     body="Event Stories keeps the guest count, the caterer's quote and the day-of schedule on your iPhone."
   />
 
-  <section id="calculator" class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 lg:mx-[calc(50%_-_min(36rem,_50vw_-_2rem))] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start" aria-label="Calculator">
+  <section id="calculator" data-tool="catering-tray-calculator" class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 lg:mx-[calc(50%_-_min(36rem,_50vw_-_2rem))] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start" aria-label="Calculator">
     <form id="tray-form" class="grid gap-5 rounded-box border border-base-300 bg-base-100 p-5 sm:p-6" novalidate>
       <div class="grid grid-cols-2 gap-4">
         <label class="form-control">
           <span class="label-text mb-1.5 font-semibold">Adults</span>
-          <input name="guests" type="number" inputmode="numeric" min="0" max="2000" value={DEFAULT_TRAY_INPUT.guests} class="input input-bordered w-full text-lg" />
+          <input name="guests" data-track-field="guests" data-track-kind="count" type="number" inputmode="numeric" min="0" max="2000" value={DEFAULT_TRAY_INPUT.guests} class="input input-bordered w-full text-lg" />
         </label>
         <label class="form-control">
           <span class="label-text mb-1.5 font-semibold">Kids under 10</span>
-          <input name="kids" type="number" inputmode="numeric" min="0" max="2000" value={DEFAULT_TRAY_INPUT.kids} class="input input-bordered w-full text-lg" />
+          <input name="kids" data-track-field="kids" data-track-kind="count" type="number" inputmode="numeric" min="0" max="2000" value={DEFAULT_TRAY_INPUT.kids} class="input input-bordered w-full text-lg" />
           <span class="mt-1 text-xs text-base-content/60">Count as half</span>
         </label>
       </div>
@@ -168,7 +168,7 @@ const webApp = {
           {
             Object.entries(SERVICE).map(([k, label]) => (
               <label class="flex cursor-pointer items-center gap-2 rounded-box border border-base-300 px-3 py-2.5 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
-                <input type="radio" name="service" value={k} checked={k === DEFAULT_TRAY_INPUT.service} class="radio radio-primary radio-sm" />
+                <input type="radio" name="service" data-track-field="service" value={k} checked={k === DEFAULT_TRAY_INPUT.service} class="radio radio-primary radio-sm" />
                 <span class="text-sm font-semibold leading-tight">{label}</span>
               </label>
             ))
@@ -179,7 +179,7 @@ const webApp = {
       <fieldset>
         <legend class="mb-2 font-semibold">Dishes</legend>
         <ul id="dish-list" class="grid gap-2" set:html={renderDishRows(result.input.dishes, result.input.service)} />
-        <button type="button" id="add-dish" class="btn btn-outline btn-sm mt-3">Add a dish</button>
+        <button type="button" id="add-dish" data-umami-event="tool-action" data-umami-event-tool="catering-tray-calculator" data-umami-event-action="add-dish" class="btn btn-outline btn-sm mt-3">Add a dish</button>
         <p class="mt-3 text-sm leading-relaxed text-base-content/70">
           Ask your caterer what their half tray serves and type it in "Half tray serves". Left empty,
           the calculator uses the figure shown in grey: the low end of the range for a buffet, the high

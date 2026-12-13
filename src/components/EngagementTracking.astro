@@ -1,0 +1,148 @@
+---
+// Engagement events (tool use, CTA views, FAQ opens, links to tools).
+// Event names and props are documented in src/utils/engagement.mjs.
+//
+// Markup contract, set by the pages:
+// - [data-tool="<slug>"] wraps a calculator's form and result.
+// - [data-track-field="<name>"] (+ data-track-kind="count") marks the inputs
+//   whose values go into tool-result. For radios, put it on every radio;
+//   the checked one is read.
+// - [data-cta-id] marks App Store CTA boxes (ToolCTA, blog CTAs).
+// - Buttons send tool-action through Umami's own data-umami-event attrs.
+//
+// No markup. One processed <script>. No cookies/storage. Umami only loads on
+// the production hostname (Layout.astro), so dev and preview send nothing.
+---
+<script>
+  import { waitForUmami } from "../utils/sourceAttribution.mjs";
+  import {
+    MAX_RESULTS,
+    RESULT_IDLE_MS,
+    clip,
+    ctaPlacement,
+    linkArea,
+    resultPayload,
+    toolPath,
+  } from "../utils/engagement.mjs";
+
+  const send = (name: string, data: Record<string, string>) => {
+    waitForUmami(window).then((track) => {
+      if (track) track(name, data);
+    });
+  };
+
+  // Calculators: tool-use on first input, tool-result when the inputs settle.
+  document.querySelectorAll<HTMLElement>("[data-tool]").forEach((root) => {
+    const tool = root.dataset.tool ?? "";
+    let used = false;
+    let results = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let lastSent = "";
+
+    const readFields = (): Array<[string, unknown, string]> => {
+      const seen = new Set<string>();
+      const out: Array<[string, unknown, string]> = [];
+      root.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-track-field]").forEach((el) => {
+        const name = el.dataset.trackField ?? "";
+        if (el instanceof HTMLInputElement && (el.type === "radio" || el.type === "checkbox")) {
+          if (el.type === "radio" && !el.checked) return;
+          if (el.type === "checkbox") {
+            out.push([name, el.checked ? "yes" : "no", "text"]);
+            return;
+          }
+        }
+        if (seen.has(name)) return;
+        seen.add(name);
+        out.push([name, el.value, el.dataset.trackKind ?? "text"]);
+      });
+      return out;
+    };
+
+    const onChange = () => {
+      if (!used) {
+        used = true;
+        send("tool-use", { tool });
+      }
+      if (results >= MAX_RESULTS) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const data = resultPayload(tool, readFields());
+        const key = JSON.stringify(data);
+        if (key === lastSent) return;
+        lastSent = key;
+        results += 1;
+        send("tool-result", data);
+      }, RESULT_IDLE_MS);
+    };
+
+    root.addEventListener("input", onChange);
+    root.addEventListener("change", onChange);
+  });
+
+  // CTA boxes: one cta-view per box per page view. React islands (the home
+  // page CTAs) render after this script runs, so new boxes are picked up
+  // from DOM mutations as well.
+  if ("IntersectionObserver" in window) {
+    const watched = new WeakSet<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          // Half the box visible, or (for boxes taller than two screens)
+          // half the screen filled by it.
+          const seen =
+            entry.isIntersecting &&
+            (entry.intersectionRatio >= 0.5 ||
+              entry.intersectionRect.height >= window.innerHeight * 0.5);
+          if (!seen) continue;
+          const id = (entry.target as HTMLElement).dataset.ctaId ?? "";
+          io.unobserve(entry.target);
+          send("cta-view", { cta: clip(id), placement: ctaPlacement(id) });
+        }
+      },
+      { threshold: [0, 0.25, 0.5, 0.75, 1] },
+    );
+    const scan = () =>
+      document.querySelectorAll("[data-cta-id]").forEach((el) => {
+        if (watched.has(el)) return;
+        watched.add(el);
+        io.observe(el);
+      });
+    scan();
+    let pending = false;
+    new MutationObserver(() => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        scan();
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  // FAQ: <details> opened, once per question.
+  const opened = new WeakSet<Element>();
+  document.addEventListener(
+    "toggle",
+    (e) => {
+      const d = e.target;
+      if (!(d instanceof HTMLDetailsElement) || !d.open || opened.has(d)) return;
+      opened.add(d);
+      const q = d.querySelector("summary")?.textContent ?? "";
+      send("faq-open", { page: location.pathname, q: clip(q) });
+    },
+    true,
+  );
+
+  // Links into the tools and use-case pages, from anywhere on the site.
+  document.addEventListener(
+    "click",
+    (e) => {
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a) return;
+      const to = toolPath(a.getAttribute("href") ?? "", location.origin);
+      if (!to || to === location.pathname) return;
+      send("tool-link-click", { to, area: linkArea(a), from: clip(location.pathname) });
+    },
+    true,
+  );
+</script>
