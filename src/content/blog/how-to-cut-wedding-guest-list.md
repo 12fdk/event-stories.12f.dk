@@ -94,6 +94,8 @@ Then merge.
 
 If the A's already overflow the room, a few of them have to become B's in the same sitting. Do not let one A list eat the other person's B's.
 
+Not everyone you invite will come, so the cap and the invitation count are two different numbers. The [RSVP turnout calculator](/tools/rsvp-turnout-calculator/) tells you how many you can invite for the seats you have.
+
 Number the B list. Number 1 is the first seat that opens if someone declines. The last number is the first cut. When a parent asks about a cousin, you can say "they were 14, and we had seats through 9." That is kinder than "we don't really know them."
 
 | Letter | What it means | What you do |

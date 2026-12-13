@@ -47,7 +47,7 @@ preview:
 # Tests (stdlib unittest, no deps) — run before every PR
 test:
 	python3 -m unittest discover -s tools -p 'test_*.py'
-	node --test src/utils/sourceAttribution.test.mjs src/utils/tools/
+	node --test 'src/utils/*.test.mjs' 'src/utils/tools/*.test.mjs'
 
 # Utility
 clean:
