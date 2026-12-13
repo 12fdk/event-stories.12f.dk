@@ -16,7 +16,7 @@ help:
 	@echo "  make preview        Preview production build"
 	@echo ""
 	@echo "Tests:"
-	@echo "  make test           Run the tools/ unit tests (stdlib, no deps)"
+	@echo "  make test           Run the tools/ unit tests and the calculator tests"
 	@echo ""
 	@echo "Utility:"
 	@echo "  make clean          Remove build artifacts and node_modules"
@@ -47,6 +47,7 @@ preview:
 # Tests (stdlib unittest, no deps) — run before every PR
 test:
 	python3 -m unittest discover -s tools -p 'test_*.py'
+	node --test src/utils/sourceAttribution.test.mjs src/utils/tools/
 
 # Utility
 clean:

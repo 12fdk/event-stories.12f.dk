@@ -159,6 +159,8 @@ Keeping the guest list, the budget, the schedule, and this checklist in one plac
 
 ## A calm place to keep the plan
 
+For how the guest list, the cover story timeline and the vendor notes fit together in one app, see the [birthday party planner page](/birthday-party-planner-app/).
+
 I built [Event Stories](https://apps.apple.com/app/id6755695151?ct=blog-surprise-30th-birthday-party&mt=8) around exactly this kind of party. You can keep the guest list with RSVPs and dietary notes, track the budget against each payment, lay out the day as a timeline, work through the checklist with due dates and reminders, share the plan with a co-planner so you can both edit it, and export everything to a PDF for the venue or the caterer.
 
 Free on the App Store · No account required · Works offline.
