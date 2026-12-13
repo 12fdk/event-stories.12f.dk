@@ -1,0 +1,300 @@
+---
+import ToolLayout from "../layouts/ToolLayout.astro";
+import ToolCTA from "../components/tools/ToolCTA.astro";
+
+/**
+ * Use-case landing page: "birthday party planner app" (issue #78).
+ * Covers three birthday shapes (kids' party, surprise party, milestone
+ * dinner) and links to the posts that cover each in depth. App facts come
+ * only from the App Store listing; competitor facts were checked December
+ * 2026 (iTunes lookup API listings plus the services' help pages).
+ */
+
+const slug = "birthday-party-planner-app";
+const title = "Birthday Party Planner App for iPhone — Event Stories";
+const description =
+  "Plan a kids' party, a surprise or a milestone dinner on your iPhone: RSVPs, allergies, tasks and the party schedule. Free for one event with 10 guests.";
+
+const site = Astro.site!.href;
+
+const steps = [
+  {
+    title: "Create the party",
+    body: "Name it, set the date and add a cover photo. On Pro each birthday is its own event, so your daughter's party and your dad's 70th never share a guest list.",
+  },
+  {
+    title: "Add guests and note who's coming",
+    body: "For a kids' party, the guest is the child and the reply usually comes from a parent. Write which parent is staying, which child has a nut or dairy allergy, and who needs a ride home.",
+  },
+  {
+    title: "List the jobs, with dates",
+    body: "Book the bounce house. Order the cake three days out. Buy candles, plates and a lighter. Each one is a task you tick off, instead of a note you lose in your messages.",
+  },
+  {
+    title: "Write the party schedule",
+    body: "Arrival, activity, food, cake, presents, pickup. Kids' parties run on the clock, and so does a surprise. Put a time on each part and, with Pro, send the schedule to your calendar.",
+  },
+  {
+    title: "Keep gift ideas and the venue details together",
+    body: "A wish list holds the gift ideas you pass on when someone asks. The venue's booking, the deposit receipt and the menu go in as notes, documents or photos.",
+  },
+  {
+    title: "Bring in a second planner if you need one",
+    body: "Planning with a partner or a sibling? Pro shares the event over iCloud, so you both edit the same plan on your own iPhones. Pro also exports a PDF to hand to the restaurant.",
+  },
+];
+
+const shots = [
+  { src: "/screenshots/guest-list-mobile.webp", h: 480, alt: "Guest list in Event Stories with each guest's reply status", caption: "Guests and replies" },
+  { src: "/screenshots/schedule-mobile.webp", h: 478, alt: "Party schedule in Event Stories with a time for each part of the day", caption: "The party schedule" },
+  { src: "/screenshots/seating-plan-mobile.webp", h: 478, alt: "Drag-and-drop seating plan in Event Stories with round tables", caption: "Seating for a dinner" },
+  { src: "/screenshots/budget-overview-mobile.webp", h: 480, alt: "Budget overview in Event Stories with a spending chart", caption: "Budget (Pro)" },
+];
+
+const kinds = [
+  {
+    title: "A kids' birthday party",
+    body: "The replies come from parents, and the details that matter are allergies, who is staying and pickup time. Write them in the guest's notes and the schedule. A class party often passes 10 guests, which is where Pro comes in.",
+    link: { href: "/blog/first-birthday-party-checklist/", text: "First birthday party checklist that works around nap time" },
+  },
+  {
+    title: "A surprise party",
+    body: "The plan has to stay away from the guest of honor. Event Stories needs no account, keeps the plan on your iPhone and sends nothing to guests, so nothing turns up in a shared calendar or a group inbox. You still invite guests through a channel the birthday person can't see.",
+    link: { href: "/blog/surprise-30th-birthday-party/", text: "Surprise 30th birthday party: plan it, keep it secret" },
+  },
+  {
+    title: "A milestone birthday dinner",
+    body: "Fewer guests, more details: the restaurant booking, who sits where, who pays, and the toast. Use the seating planner for the table and the budget (Pro) to track the deposit and the bill split.",
+    link: { href: "/blog/plan-a-birthday-dinner/", text: "Plan a birthday dinner: who pays, what to budget" },
+  },
+];
+
+const cols = ["Event Stories", "Partiful", "Evite", "Apple Invites", "Group chat + notes"];
+const rows: { label: string; cells: string[] }[] = [
+  { label: "Sends the invitations", cells: ["No", "Yes, by link", "Yes, by email, text or link", "Yes, by link", "You send them yourself"] },
+  { label: "Guests reply through a link", cells: ["No. You record each reply", "Yes, with a phone number check", "Yes, no account needed", "Yes, in the app or on the web", "They reply in the chat"] },
+  { label: "Allergy and food notes per guest", cells: ["Yes", "Optional guest questionnaire", "Not in its listing", "Not in its listing", "Scattered in messages"] },
+  { label: "Host's task list", cells: ["Yes", "No", "No (guest sign-up lists)", "No (can link a sign-up sheet)", "Your own notes"] },
+  { label: "Party schedule", cells: ["Yes", "No", "No", "No", "Your own notes"] },
+  { label: "Budget tracking", cells: ["Yes (Pro)", "No (guests can chip in by Venmo or Cash App)", "No", "No", "No"] },
+  { label: "Works offline", cells: ["Yes, syncs later", "Needs a connection", "Needs a connection", "Needs a connection", "Notes app: yes"] },
+  { label: "Account to host", cells: ["None", "Phone number sign-in", "Evite account", "Apple Account; iCloud+ to create invites", "Your messaging app"] },
+  {
+    label: "Cost to host",
+    cells: [
+      "Free for 1 event and 10 guests; Pro is a one-time purchase",
+      "Free",
+      "Free designs carry ads; Premium is paid per event",
+      "Free app; creating needs an iCloud+ plan",
+      "Free",
+    ],
+  },
+];
+
+const faq = [
+  {
+    question: "What is the best app to plan a birthday party?",
+    answer:
+      "It depends on the job. To send invitations and collect replies by link, use an invitation app such as Partiful, Evite or Apple Invites. To plan the rest (guests' allergies, tasks, the schedule, gift ideas and the budget), use a planner like Event Stories. Many hosts use one of each.",
+  },
+  {
+    question: "Is there a free birthday party planner app?",
+    answer:
+      "Event Stories is free for one event with up to 10 guests, including tasks, the schedule, notes, documents, photos and wish lists. Pro adds unlimited events and guests, sharing, budgets, contact import and calendar and PDF export. Try Pro free for 7 days, then keep it with a one-time purchase. There is no subscription.",
+  },
+  {
+    question: "Does it work for a surprise party?",
+    answer:
+      "Yes. No account is needed, the plan lives on your iPhone, and the app sends nothing to your guests, so there is nothing for the guest of honor to stumble on. If you plan with someone else, Pro shares the event over iCloud with just the people you add.",
+  },
+  {
+    question: "Can I track allergies for a kids' birthday party?",
+    answer:
+      "Yes. Each guest has room for dietary needs and notes, so you can write down a nut allergy, a dairy-free child or a parent who is staying. Check the list before you order the cake and the snacks.",
+  },
+  {
+    question: "Does Event Stories send birthday invitations?",
+    answer:
+      "No. It doesn't send invitations or host an RSVP page. Send them by text, on paper or with Partiful, Evite, Apple Invites or Paperless Post, then mark each reply in the guest list as it comes in.",
+  },
+  {
+    question: "Is Event Stories on Android?",
+    answer:
+      "No, it's for iPhone with iOS 17 or later. Guests never need the app. If you share the plan with a co-planner (Pro), they need an iPhone too.",
+  },
+];
+
+const appNode = {
+  "@type": "MobileApplication",
+  "@id": `${site}#app`,
+  name: "Event Stories: Party Planner",
+  operatingSystem: "iOS 17.0+",
+  applicationCategory: "LifestyleApplication",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  url: site,
+};
+---
+
+<ToolLayout
+  title={title}
+  description={description}
+  crumbs={[{ name: "Birthday Party Planner App", href: "/birthday-party-planner-app/" }]}
+  faq={faq}
+  schemaNodes={[appNode]}
+  modifiedTime="2026-12-13"
+>
+  <header class="mb-8 max-w-3xl">
+    <h1 class="mb-4 font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+      Birthday party planner app: one plan per party
+    </h1>
+    <p class="text-lg leading-relaxed text-base-content/80 md:text-xl">
+      Event Stories is an iPhone app for the host's side of a birthday: who said yes, who can't eat
+      what, what still needs buying, and when the cake comes out. It's free for one party with up to 10
+      guests, with no account to create.
+    </p>
+  </header>
+
+  <ToolCTA
+    slug={slug}
+    placement="top"
+    compact
+    heading="Plan the next birthday on your iPhone"
+    body="Kids' party, surprise or dinner: start with the guest list and the schedule."
+  />
+
+  <section class="mt-14">
+    <h2 class="mb-6 font-display text-3xl font-bold tracking-tight">
+      How a birthday plan looks in Event Stories
+    </h2>
+    <div class="grid gap-10 lg:grid-cols-[1fr_17rem]">
+      <ol class="space-y-6">
+        {
+          steps.map((s, i) => (
+            <li class="flex gap-4">
+              <span
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-primary font-semibold text-primary"
+                aria-hidden="true"
+              >
+                {i + 1}
+              </span>
+              <div>
+                <h3 class="mb-1 text-xl font-semibold">{s.title}</h3>
+                <p class="leading-relaxed text-base-content/80">{s.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:overflow-visible lg:px-0">
+        <ul class="flex snap-x snap-mandatory gap-4 pb-2 lg:grid lg:grid-cols-2 lg:pb-0">
+          {
+            shots.map((s) => (
+              <li class="w-40 shrink-0 snap-start lg:w-auto">
+                <figure>
+                  <img
+                    src={s.src}
+                    width="220"
+                    height={s.h}
+                    loading="lazy"
+                    decoding="async"
+                    alt={s.alt}
+                    class="w-full rounded-2xl border border-base-300 shadow-sm"
+                  />
+                  <figcaption class="mt-2 text-center text-sm text-base-content/60">{s.caption}</figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-16">
+    <h2 class="mb-6 font-display text-3xl font-bold tracking-tight">Three kinds of birthday, three plans</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        kinds.map((k) => (
+          <article class="flex flex-col rounded-box bg-base-200/60 p-5">
+            <h3 class="mb-2 text-xl font-semibold">{k.title}</h3>
+            <p class="mb-4 flex-1 leading-relaxed text-base-content/80">{k.body}</p>
+            <a class="font-medium text-primary hover:underline" href={k.link.href}>
+              {k.link.text}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mt-16 max-w-3xl">
+    <h2 class="mb-4 font-display text-3xl font-bold tracking-tight">What it doesn't do</h2>
+    <p class="mb-4 leading-relaxed text-base-content/80">
+      Event Stories doesn't send invitations, and it doesn't give guests an RSVP page. Parents reply
+      the way you invited them (a text, a paper card, an invitation app), and you mark the answer in the
+      guest list. If you want a link guests tap to reply, send the invite with Partiful, Evite, Apple
+      Invites or Paperless Post and keep the host's plan in Event Stories.
+    </p>
+    <p class="leading-relaxed text-base-content/80">
+      It's also iPhone only. There is no Android app and no web version, so anyone who edits the plan
+      with you needs an iPhone. Guests need nothing.
+    </p>
+  </section>
+
+  <section class="mt-16">
+    <h2 class="mb-2 font-display text-3xl font-bold tracking-tight">How it compares</h2>
+    <p class="mb-6 max-w-3xl leading-relaxed text-base-content/80">
+      Invitation apps are built around the guest: a pretty invite and a reply button. A planner is
+      built around the host. The table shows where each one stops.
+    </p>
+    <div class="overflow-x-auto rounded-box border border-base-300">
+      <table class="table table-sm min-w-[46rem] text-sm">
+        <caption class="sr-only">Birthday party planning apps compared</caption>
+        <thead>
+          <tr class="bg-base-200 text-base-content">
+            <th scope="col" class="w-44"><span class="sr-only">Feature</span></th>
+            {cols.map((c) => <th scope="col">{c}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((r) => (
+              <tr>
+                <th scope="row" class="font-semibold">{r.label}</th>
+                {r.cells.map((c) => <td class="align-top">{c}</td>)}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-sm text-base-content/60">
+      Checked December 2026, from each app's App Store listing and the services' own help pages.
+      “Not in its listing” means the App Store description doesn't mention it.
+    </p>
+    <p class="mt-6 max-w-3xl leading-relaxed text-base-content/80">
+      For a surprise, one detail matters: on Partiful, guests can see who else is going. That's handy
+      for a regular party. For a surprise, check who is on the guest list before you send the link.
+    </p>
+  </section>
+
+  <div class="mt-12">
+    <ToolCTA
+      slug={slug}
+      placement="result"
+      heading="Get the birthday plan out of your head"
+      body="Free for one party with up to 10 guests. Try Pro free for 7 days for a bigger list, a shared plan or the budget."
+    />
+  </div>
+
+  <section class="mt-16 max-w-3xl">
+    <h2 class="mb-4 font-display text-2xl font-bold tracking-tight">Plan the details</h2>
+    <ul class="list-disc space-y-2 pl-5 text-base-content/80">
+      <li><a class="text-primary hover:underline" href="/tools/party-food-calculator/">Party food calculator</a>: how much food for your guest count</li>
+      <li><a class="text-primary hover:underline" href="/tools/catering-tray-calculator/">Catering tray calculator</a>: how many trays to order</li>
+      <li><a class="text-primary hover:underline" href="/tools/rsvp-turnout-calculator/">RSVP turnout calculator</a>: how many invited guests will show up</li>
+      <li><a class="text-primary hover:underline" href="/baby-shower-planner-app/">Baby shower planner app</a></li>
+      <li><a class="text-primary hover:underline" href="/tools/">All free planning tools</a></li>
+    </ul>
+  </section>
+</ToolLayout>
