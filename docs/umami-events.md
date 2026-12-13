@@ -7,10 +7,8 @@ filter by path instead of looking for per-page event names.
 
 | Event | Fired when | Properties | Source |
 |---|---|---|---|
-| `appstore-click` | any App Store button is tapped | `placement` (`nav`, `hero`, `cta`, `seo-top`, `seo-result`, `seo-end`), `page` (tool/landing slug, seo-* only), `src` (when the visit came via `/go`) | `data-umami-event` attrs; ToolCTA |
+| `appstore-click` | **every** App Store link tap on the site (one event for the whole store-tap funnel) | `placement` (below), `page` (post or tool slug where there is one), `src` (when the visit came via `/go`) | `data-umami-event` attrs; untagged App Store links are caught by EngagementTracking (`placement=link`) |
 | `playstore-click` | Google Play button (hidden today) | `placement` | `data-umami-event` attrs |
-| `blog-inline-cta-<slug>` | mid-article App Store card on a post | `src` | `src/plugins/rehype-inline-cta.mjs` |
-| `blog-cta-end-<slug>` | end-of-post App Store box | `src` | `src/components/blog/InlineCTA.astro` |
 | `social-landing` | the `/go` hop from a social bio link | `src` | `src/pages/go.astro` |
 | `social-landing-home` | a page opened with a valid `?src=` | `src`, `path` | `src/components/SourceAttribution.astro` |
 | `cta-view` | an App Store box is at least half visible (or fills half the screen), once per box per view | `cta` (the box's `data-cta-id`), `placement` (`top`, `result`, `end`, `inline`) | `src/components/EngagementTracking.astro` |
@@ -19,6 +17,22 @@ filter by path instead of looking for per-page event names.
 | `tool-action` | print, result tabs, add/remove dish, "deadline passed", reset rates | `tool`, `action` | `data-umami-event` attrs on the buttons |
 | `faq-open` | an FAQ `<details>` question is opened, once each | `page`, `q` (first 50 chars) | EngagementTracking |
 | `tool-link-click` | a link to `/tools/*` or a `*-planner-app/` page is clicked | `to`, `area` (`content`, `nav`, `footer`, `cta`), `from` | EngagementTracking |
+
+### `appstore-click` placements
+
+| placement | where |
+|---|---|
+| `nav` | navbar "Get the app" (desktop and mobile menu) |
+| `hero` | homepage hero button |
+| `section` | homepage section CTAs |
+| `banner` | app banner at the end of the homepage |
+| `sticky` | sticky download bar (phones) |
+| `404` | the 404 page |
+| `blog-inline` | mid-article App Store card on a post (`page` = post slug) |
+| `blog-text` | a plain App Store link in a post's text (`page` = post slug) |
+| `blog-end` | end-of-post App Store box (`page` = post slug) |
+| `seo-top`, `seo-result`, `seo-end` | tool and use-case pages (`page` = slug) |
+| `link` | any other App Store link without its own tag (safety net; also `area`, `from`) |
 
 ## Useful reads
 

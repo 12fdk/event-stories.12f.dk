@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  isAppStoreUrl,
   bucketCount,
   clip,
   ctaPlacement,
@@ -63,4 +64,13 @@ test("ctaPlacement reads the slot from the CTA id", () => {
   assert.equal(ctaPlacement("blog-cta-end-rsvp-no-shows"), "end");
   assert.equal(ctaPlacement("blog-inline-cta-rsvp-no-shows"), "inline");
   assert.equal(ctaPlacement(undefined), "other");
+});
+
+test("isAppStoreUrl matches only the App Store origins", () => {
+  assert.equal(isAppStoreUrl("https://apps.apple.com/app/id6755695151?ct=x&mt=8"), true);
+  assert.equal(isAppStoreUrl("https://itunes.apple.com/app/id1"), true);
+  assert.equal(isAppStoreUrl("https://apps.apple.com.evil.example/x"), false);
+  assert.equal(isAppStoreUrl("http://apps.apple.com/app/id1"), false);
+  assert.equal(isAppStoreUrl("/tools/"), false);
+  assert.equal(isAppStoreUrl(undefined), false);
 });
