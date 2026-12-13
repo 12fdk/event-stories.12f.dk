@@ -12,8 +12,9 @@ import { TOPICS, planInlineCta, topicFor } from "../utils/blogCta.mjs";
  *   small label · one sentence · "Get the app" button
  *
  * The card and any upgraded prose link carry the blog CTA event name with the
- * post slug (`blog-inline-cta-<slug>`), mirroring the end-of-post box
- * (`blog-cta-end-<slug>`), so Umami reads the two surfaces on separate rows.
+ * Umami `appstore-click` with placement `blog-inline` (the card) or
+ * `blog-text` (plain links in the body) and `page` = the post slug; the
+ * end-of-post box uses placement `blog-end`.
  * This site had no blog CTAs before (the tracker loads with no custom event
  * names in use), so these names introduce the same convention the sister
  * 12f blogs use.
@@ -40,10 +41,16 @@ const isMention = (node) =>
 
 const words = (node) => text(node).split(/\s+/).filter(Boolean).length;
 
-/** Tracking attributes for the card button and upgraded prose links. */
-function track(slug) {
+/**
+ * Tracking attributes for an App Store link on a post. Every store tap on
+ * the site is `appstore-click`; `placement` says which surface it was and
+ * `page` which post (see docs/umami-events.md).
+ */
+function track(slug, placement = "blog-inline") {
   return {
-    dataUmamiEvent: slug ? `blog-inline-cta-${slug}` : "blog-inline-cta",
+    dataUmamiEvent: "appstore-click",
+    dataUmamiEventPlacement: placement,
+    ...(slug ? { dataUmamiEventPage: slug } : {}),
   };
 }
 
@@ -58,6 +65,11 @@ function retagAppStoreLinks(node, slug) {
     node.properties.href = blogCampaignUrl(slug, {
       preservePtFrom: String(node.properties.href),
     });
+    // A plain text link in the post body. Links that become part of the
+    // inline card are re-stamped as blog-inline later (stampLinks).
+    if (!node.properties.dataUmamiEvent) {
+      Object.assign(node.properties, track(slug, "blog-text"));
+    }
   }
   (node.children ?? []).forEach((child) => retagAppStoreLinks(child, slug));
 }

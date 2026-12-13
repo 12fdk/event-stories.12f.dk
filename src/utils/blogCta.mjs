@@ -24,9 +24,9 @@
  *   inlineCtaText: "…"      — custom sentence for an inserted card
  */
 
-/** Umami event name for the mid-article card (carries the post slug). */
+/** Surface id of the mid-article card (its data-cta-id prefix). */
 export const INLINE_SURFACE = "blog-inline-cta";
-/** Umami event name for the end-of-article box. */
+/** Surface id of the end-of-article box (its data-cta-id prefix). */
 export const END_SURFACE = "blog-cta-end";
 
 /**

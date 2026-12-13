@@ -37,7 +37,7 @@ function SectionCta({ text = "Ready to plan your event?", variant = "default", c
               {text}
             </span>
           </p>
-          <a data-umami-event="appstore-click" data-umami-event-placement="cta"
+          <a data-umami-event="appstore-click" data-umami-event-placement="section"
             href={appStoreLink}
             target="_blank"
             rel="noopener noreferrer"
@@ -60,7 +60,7 @@ function SectionCta({ text = "Ready to plan your event?", variant = "default", c
       className="flex flex-col items-center gap-4 px-4 py-12"
     >
       <p className="text-center text-lg text-base-content/70">{text}</p>
-      <a data-umami-event="appstore-click" data-umami-event-placement="cta"
+      <a data-umami-event="appstore-click" data-umami-event-placement="section"
         href={appStoreLink}
         target="_blank"
         rel="noopener noreferrer"

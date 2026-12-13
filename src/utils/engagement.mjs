@@ -89,6 +89,16 @@ export function toolPath(href, origin) {
   }
 }
 
+/** True for links to the App Store (the same origins /go accepts). */
+export function isAppStoreUrl(href) {
+  try {
+    const { protocol, hostname } = new URL(String(href));
+    return protocol === "https:" && (hostname === "apps.apple.com" || hostname === "itunes.apple.com");
+  } catch {
+    return false;
+  }
+}
+
 /** Placement suffix of a data-cta-id ("seo-cta-tools-x-result" → "result"). */
 export function ctaPlacement(ctaId) {
   const id = String(ctaId ?? "");

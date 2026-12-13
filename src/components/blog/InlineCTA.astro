@@ -10,8 +10,9 @@ import { TOPICS, topicFor } from "../../utils/blogCta.mjs";
  * the mid-article card uses the `inline` sentence, so the two never repeat
  * each other.
  *
- * Tracking: `blog-cta-end-<slug>`, mirroring the mid-article card's
- * `blog-inline-cta-<slug>` so Umami reads the two surfaces on separate rows.
+ * Tracking: Umami `appstore-click` with placement `blog-end` and `page` =
+ * the post slug (the mid-article card is `blog-inline`), so every store tap
+ * on the site is one event. `data-cta-id` feeds the `cta-view` event.
  */
 
 interface Props {
@@ -47,7 +48,9 @@ const ctaBody = body ?? topic.end;
     href={appStoreLink}
     target="_blank"
     rel="noopener"
-    data-umami-event={`blog-cta-end-${slug}`}
+    data-umami-event="appstore-click"
+    data-umami-event-placement="blog-end"
+    data-umami-event-page={slug}
     class="btn btn-primary"
   >
     {buttonText}
