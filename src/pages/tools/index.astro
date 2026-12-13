@@ -25,6 +25,12 @@ const tools = [
     answers: "How many of my invited guests will actually come?",
     body: "Forecast the headcount before you send invitations, then update it as yes, no, maybe and silent replies come in.",
   },
+  {
+    href: "/tools/party-timeline-generator/",
+    name: "Party Timeline Generator",
+    answers: "What happens when on the day?",
+    body: "Pick the party, start time and length, add cake, speeches, games or gifts. Get a printable schedule from setup to cleanup.",
+  },
 ];
 
 const useCases = [
@@ -40,10 +46,16 @@ const useCases = [
   },
 ];
 
+const hubs = [
+  { href: "/parties/", name: "Party planning hub", body: "Every guide and tool by party type: birthdays, baby showers, dinners and backyard parties." },
+  { href: "/weddings/", name: "Wedding planning hub", body: "The wedding guides and calculators in planning order, from budget to registry." },
+];
+
 const guides = [
   { href: "/blog/how-much-food-per-person-for-a-party/", name: "How much food per person for a party" },
   { href: "/blog/rsvp-no-shows/", name: "RSVP no-shows: when and how to follow up" },
   { href: "/blog/wedding-rsvp-deadline/", name: "When should a wedding RSVP deadline be?" },
+  { href: "/blog/dinner-party-timeline/", name: "Dinner party timeline: cook everything and still sit down" },
   { href: "/blog/ultimate-event-budget-guide/", name: "Event budget planning guide" },
 ];
 
@@ -63,7 +75,7 @@ const listNode = {
 
 <ToolLayout
   title="Free Party Planning Tools & Calculators — Event Stories"
-  description="Free party planning calculators: food per guest, catering trays and RSVP turnout. No sign-up, the math shown, results you can print."
+  description="Free party planning tools: food per guest, catering trays, RSVP turnout and a printable party timeline. No sign-up, the math shown, results you can print."
   crumbs={[{ name: "Tools", href: "/tools/" }]}
   schemaNodes={[listNode]}
 >
@@ -72,15 +84,16 @@ const listNode = {
       Free party planning tools
     </h1>
     <p class="text-lg leading-relaxed text-base-content/80" data-speakable>
-      Three calculators for the numbers every host has to guess: how much food to buy, how many
-      catering trays to order, and how many invited guests will turn up. They are free, need no
-      sign-up and show the rules of thumb behind every result.
+      Three calculators for the numbers every host has to guess (how much food to buy, how many
+      catering trays to order, how many invited guests will turn up) and a generator for the
+      day's schedule. They are free, need no sign-up and show the rules of thumb behind every
+      result.
     </p>
   </header>
 
   <section aria-labelledby="calculators" class="mb-14">
     <h2 id="calculators" class="sr-only">Calculators</h2>
-    <ul class="grid gap-4 md:grid-cols-3">
+    <ul class="grid gap-4 md:grid-cols-2">
       {
         tools.map((t) => (
           <li>
@@ -112,6 +125,27 @@ const listNode = {
             >
               <span class="font-semibold">{u.name}</span>
               <span class="text-base-content/75">{u.body}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="hubs" class="mb-14">
+    <h2 id="hubs" class="mb-4 font-display text-2xl font-bold tracking-tight">
+      Everything for one kind of event
+    </h2>
+    <ul class="grid gap-4 md:grid-cols-2">
+      {
+        hubs.map((h) => (
+          <li>
+            <a
+              href={h.href}
+              class="flex h-full flex-col gap-1 rounded-box bg-base-200/60 p-5 transition-colors hover:bg-base-200"
+            >
+              <span class="font-semibold">{h.name}</span>
+              <span class="text-base-content/75">{h.body}</span>
             </a>
           </li>
         ))

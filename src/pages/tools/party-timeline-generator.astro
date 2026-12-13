@@ -1,0 +1,513 @@
+---
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import ToolCTA from "../../components/tools/ToolCTA.astro";
+import {
+  PARTY_TYPES,
+  ITEMS,
+  ITEM_LABELS,
+  LENGTH_OPTIONS,
+  DEFAULT_TYPE,
+  DEFAULT_START,
+  partyType,
+  defaultItems,
+  buildTimeline,
+  formatTime,
+  formatDuration,
+} from "../../utils/tools/timeline.mjs";
+
+/**
+ * Party timeline generator (issue #78, batch 2). Logic and every number on
+ * the page come from src/utils/tools/timeline.mjs, so the copy can't drift
+ * from the tool. Deliberately a day-of schedule only: the kitchen schedule
+ * of a dinner party is /blog/dinner-party-timeline/, the wedding reception
+ * order is /blog/wedding-reception-program/; this page links them, it
+ * doesn't compete with them.
+ */
+
+const SLUG = "tools/party-timeline-generator";
+const TOOL = "party-timeline-generator";
+const path = "/tools/party-timeline-generator/";
+const title = "Party Timeline Generator: Printable Day-Of Schedule";
+const description =
+  "Free party timeline generator. Pick the party, start time and length, add cake, speeches, games or gifts, and print a schedule from setup to cleanup.";
+
+const type = partyType(DEFAULT_TYPE);
+const startValue = formatTime(DEFAULT_START, true);
+const items = defaultItems(type.id);
+const tl = buildTimeline({ type: type.id, start: DEFAULT_START, length: type.length, items });
+const party = tl.rows.filter((r) => r.phase === "party");
+const row = (key: string) => tl.rows.find((r) => r.key === key)!;
+const mins = (key: string) => row(key).end - row(key).start;
+
+// Per-type defaults for the "how long" table and the FAQ.
+const typeRows = PARTY_TYPES.map((t) => {
+  const d = buildTimeline({ type: t.id, start: DEFAULT_START, length: t.length, items: defaultItems(t.id) });
+  return {
+    t,
+    order: d.rows.filter((r) => r.phase === "party").map((r) => r.title),
+  };
+});
+const surprise = buildTimeline({ type: "surprise", start: 19 * 60, length: 180, items: defaultItems("surprise") });
+const reveal = surprise.rows.find((r) => r.key === "reveal")!;
+
+const pageUrl = new URL(path, Astro.site).href;
+const schemaNodes = [
+  {
+    "@type": "WebApplication",
+    "@id": `${pageUrl}#app`,
+    name: "Party Timeline Generator",
+    url: pageUrl,
+    description:
+      "Builds a printable day-of party schedule from the party type, start time, length and the moments you want: cake, speeches, games and gifts.",
+    applicationCategory: "LifestyleApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: { "@type": "Organization", name: "12f", url: "https://www.12f.dk" },
+    inLanguage: "en",
+  },
+];
+
+const faq = [
+  {
+    question: "How long should a kids' birthday party be?",
+    answer: `About ${formatDuration(partyType("kids-birthday").length)} for school-age children, and ${formatDuration(partyType("first-birthday").length)} for a first birthday, timed 30 to 60 minutes after a nap. Long enough for play, food and cake; short enough that nobody melts down. Plan another hour before for setup and 45 minutes after for cleanup.`,
+  },
+  {
+    question: "When should you do the cake at a birthday party?",
+    answer:
+      "After the food, with the whole group in the room. At a 2-hour kids' party that lands around the last 45 minutes, before presents and goodbyes. At a first birthday give it a hard stop, so it happens even when the day runs late. At an adult party, cut the cake straight after the toast, and at a surprise party straight after the reveal.",
+  },
+  {
+    question: "Should you open presents at the party?",
+    answer:
+      "Either works. At a baby shower gift opening is the main event, after the food and before the games. At a kids' party many families open them after everyone has gone, which saves time and avoids comparisons. If you open them at the party, have someone write down who gave what for the thank-you notes.",
+  },
+  {
+    question: "How long before a party should I start setting up?",
+    answer:
+      "An hour for a kids' party or a baby shower, an hour and a half for an adult party or a surprise, and about two and a half hours for a dinner party where you cook. The generator also blocks a 15-minute buffer before the first guest, because early arrivals and small disasters happen exactly then.",
+  },
+  {
+    question: "What is the order of events at a baby shower?",
+    answer:
+      "Guests arrive and mingle, food is served, then gift opening, then a game or two, then cake and a group photo, then thank-yous and goodbyes. Food before gifts and gifts before games keeps the energy right. Most showers run 2 to 3 hours.",
+  },
+  {
+    question: "What time should guests arrive for a surprise party?",
+    answer: `${reveal.start - surprise.start} minutes before the guest of honor. That window is for parking out of sight, silencing phones and getting into place. In the generator, the start time of a surprise party is when guests arrive; the reveal follows ${reveal.start - surprise.start} minutes later.`,
+  },
+];
+---
+
+<ToolLayout
+  title={title}
+  description={description}
+  crumbs={[
+    { name: "Tools", href: "/tools/" },
+    { name: "Party Timeline Generator", href: path },
+  ]}
+  faq={faq}
+  schemaNodes={schemaNodes}
+  modifiedTime="2026-12-13"
+>
+  <header class="mb-8">
+    <h1 class="font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+      Party timeline generator
+    </h1>
+    <p class="mt-5 max-w-[65ch] text-lg leading-relaxed text-base-content/85 md:text-xl" data-speakable>
+      A {formatDuration(tl.length)} kids' birthday party starting at {formatTime(tl.start)} runs like this:
+      {party.map((r, i) => `${i ? (i === party.length - 1 ? " and " : ", ") : ""}${r.title.toLowerCase()} (${r.end - r.start} min)`).join("")}.
+      Start setting up {formatDuration(type.setup)} before and plan {type.cleanup} minutes to clean up. Pick your own
+      party, start time and the moments you want, and print the schedule.
+    </p>
+  </header>
+
+  <div class="mb-10">
+    <ToolCTA
+      slug={SLUG}
+      placement="top"
+      compact
+      heading="Keep the schedule on your phone"
+      body="Event Stories is a free iPhone party planner. The day-of schedule sits next to your guest list and task list, and it works offline."
+    />
+  </div>
+
+  <section id="tool" data-tool={TOOL} class="timeline-tool rounded-box border border-base-300 bg-base-100 p-5 sm:p-8" aria-label="Party timeline generator">
+    <form id="tl-form" class="no-print grid gap-5 sm:grid-cols-2">
+      <label class="form-control sm:col-span-2">
+        <span class="label-text mb-1.5 font-semibold">What are you hosting?</span>
+        <select id="tl-type" name="type" data-track-field="type" class="select select-bordered w-full">
+          {PARTY_TYPES.map((t) => <option value={t.id} selected={t.id === type.id}>{t.label}</option>)}
+        </select>
+      </label>
+      <label class="form-control">
+        <span class="label-text mb-1.5 font-semibold">Guests arrive at</span>
+        <input id="tl-start" name="start" type="time" step="300" value={startValue} data-track-field="start" class="input input-bordered w-full" />
+      </label>
+      <label class="form-control">
+        <span class="label-text mb-1.5 font-semibold">The party lasts</span>
+        <select id="tl-length" name="length" data-track-field="length" class="select select-bordered w-full">
+          {LENGTH_OPTIONS.map((m) => <option value={m} selected={m === type.length}>{formatDuration(m)}</option>)}
+        </select>
+      </label>
+      <fieldset class="sm:col-span-2">
+        <legend class="label-text mb-2 font-semibold">Include</legend>
+        <div class="flex flex-wrap gap-x-6 gap-y-3">
+          {ITEMS.map((k) => (
+            <label class="flex cursor-pointer items-center gap-2">
+              <input type="checkbox" name="items" value={k} checked={items[k]} data-item={k} data-track-field={k} class="checkbox checkbox-primary" />
+              <span>{ITEM_LABELS[k]}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset class="sm:col-span-2">
+        <legend class="label-text mb-2 font-semibold">Time format</legend>
+        <div class="join">
+          <label class="join-item btn btn-sm has-[:checked]:btn-primary">
+            <input type="radio" name="clock" value="12" checked class="sr-only" data-umami-event="tool-action" data-umami-event-tool={TOOL} data-umami-event-action="clock-12h" />
+            12-hour (2:00 PM)
+          </label>
+          <label class="join-item btn btn-sm has-[:checked]:btn-primary">
+            <input type="radio" name="clock" value="24" class="sr-only" data-umami-event="tool-action" data-umami-event-tool={TOOL} data-umami-event-action="clock-24h" />
+            24-hour (14:00)
+          </label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div id="tl-print" class="mt-8 border-t border-base-300 pt-6" aria-live="polite">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 class="font-display text-2xl font-bold tracking-tight">
+          <span data-tl="label">{tl.label}</span>,
+          <span data-tl="range" class="whitespace-nowrap">{formatTime(tl.start)} – {formatTime(tl.end)}</span>
+        </h2>
+        <div class="no-print flex gap-2">
+          <button type="button" id="tl-copy" data-umami-event="tool-action" data-umami-event-tool={TOOL} data-umami-event-action="copy" class="btn btn-ghost btn-sm" hidden>Copy as text</button>
+          <button type="button" id="tl-print-btn" data-umami-event="tool-action" data-umami-event-tool={TOOL} data-umami-event-action="print" class="btn btn-outline btn-sm" hidden>Print the timeline</button>
+        </div>
+      </div>
+      <p id="tl-short" class="mt-3 rounded-box bg-warning/20 p-3 text-sm leading-relaxed" hidden={!tl.tooShort}>
+        That's tight: these moments need about <span data-tl="needed">{formatDuration(tl.needed)}</span>, so every part
+        is squeezed. Make the party longer or leave something out.
+      </p>
+      <ol id="tl-rows" class="mt-5">
+        {tl.rows.map((r) => (
+          <li class:list={["tl-row", `tl-${r.phase}`]}>
+            <span class="tl-time">{formatTime(r.start)}</span>
+            <div>
+              <p class="tl-title">{r.title} <span class="tl-dur">{formatDuration(r.end - r.start)}</span></p>
+              <p class="tl-note">{r.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-4 text-sm text-base-content/70">
+        Times are a plan, not a contract: keep the order and the gaps, and let the clock slide.
+        <span class="print-only">From event-stories.12f.dk/tools/party-timeline-generator/</span>
+      </p>
+      <p id="tl-copied" class="no-print mt-2 text-sm font-semibold text-success" role="status" hidden>Copied.</p>
+    </div>
+  </section>
+
+  <div class="mt-10 grid items-center gap-6 sm:grid-cols-[1fr_11rem]">
+    <ToolCTA
+      slug={SLUG}
+      placement="result"
+      heading="Run the day from your iPhone"
+      body="Add each line of this timeline to the schedule in Event Stories, and on the day it sits next to your guest list, allergy notes and task list, even without signal. One party with up to 10 guests is free. Pro adds unlimited guests, sharing the plan with a co-host, calendar sync and PDF export."
+      buttonText="Plan the day in Event Stories"
+    />
+    <img
+      src="/screenshots/schedule.webp"
+      width="1206"
+      height="2622"
+      loading="lazy"
+      alt="Event Stories party schedule on iPhone, with a time for each part of the day"
+      class="mx-auto w-40 rounded-[1.5rem] border border-base-300 shadow-sm sm:w-44"
+    />
+  </div>
+
+  <article class="prose prose-lg mt-14 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-h2:mt-12 prose-h2:text-3xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+    <h2>How the timeline is built</h2>
+    <p>
+      Every party type has its own order of moments, each with a minimum length. The generator
+      gives each moment its minimum, then shares the spare time out to the open-ended parts
+      (arriving, mingling, free play), in 5-minute steps. Before the start it blocks setup and a
+      15-minute buffer; after the end, cleanup. The orders and lengths are our planning defaults,
+      the same ones our party guides use, not a measured standard.
+    </p>
+    <div class="not-prose overflow-x-auto">
+      <table class="w-full min-w-[34rem] text-left text-base">
+        <caption class="mb-2 text-left text-sm text-base-content/70">Default length and order per party (with the default moments switched on)</caption>
+        <thead>
+          <tr class="border-b-2 border-base-content/30 text-sm">
+            <th class="py-2 pr-4">Party</th>
+            <th class="py-2 pr-4">Length</th>
+            <th class="py-2 pr-4">Setup</th>
+            <th class="py-2">Order</th>
+          </tr>
+        </thead>
+        <tbody class="[&_td]:py-2.5 [&_td]:pr-4 [&_td]:align-top [&_tr]:border-b [&_tr]:border-base-300">
+          {typeRows.map(({ t, order }) => (
+            <tr>
+              <td class="font-semibold">{t.label}</td>
+              <td class="whitespace-nowrap">{formatDuration(t.length)}</td>
+              <td class="whitespace-nowrap">{formatDuration(t.setup)}</td>
+              <td>{order.join(" → ")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>The rules that keep a party on time</h2>
+    <ul>
+      <li>
+        <strong>Fix one moment and build around it.</strong> At a dinner it's when the main hits the
+        table; at a kids' party, the cake; at a surprise, the moment the guest of honor walks in.
+        Everything else can slide.
+      </li>
+      <li>
+        <strong>Food before gifts, gifts before games</strong> at a baby shower. Nobody wants to eat
+        while presents are being opened. The <a href="/blog/baby-shower-planning-guide/">baby shower planning guide</a>
+        has a full afternoon worked through.
+      </li>
+      <li>
+        <strong>Plan around the nap</strong> for a first birthday: start 30 to 60 minutes after it and
+        be done before the next. The <a href="/blog/first-birthday-party-checklist/">first birthday checklist</a>
+        explains why the cake gets a hard stop.
+      </li>
+      <li>
+        <strong>Time a surprise from the arrival, not the clock.</strong> Guests in place 45 minutes
+        early, one person owning the cover story. See
+        <a href="/blog/surprise-30th-birthday-party/">planning a surprise 30th</a>.
+      </li>
+      <li>
+        <strong>Cooking for a dinner party?</strong> This page plans the guests' evening. For the
+        kitchen side, working backwards from the moment you sit down, use the
+        <a href="/blog/dinner-party-timeline/">dinner party timeline</a> and
+        <a href="/blog/plan-a-birthday-dinner/">how to plan a birthday dinner</a>.
+      </li>
+      <li>
+        <strong>Outdoors?</strong> Put the rain decision in the timeline too, the evening before. The
+        <a href="/blog/backyard-party-rain-plan/">backyard party rain plan</a> tells you when to call it.
+      </li>
+      <li>
+        <strong>Planning a wedding reception?</strong> That's a different shape: the
+        <a href="/blog/wedding-reception-program/">wedding reception program</a> covers the order of the
+        evening, and our <a href="/weddings/">wedding planning hub</a> has the rest.
+      </li>
+    </ul>
+
+    <h2>A worked example: a {formatDuration(tl.length)} kids' party at {formatTime(tl.start)}</h2>
+    <p>
+      With games, cake and presents switched on, the generator gives the first {mins("arrive")} minutes to
+      arrivals and free play, because guests turn up over a quarter of an hour and kids need a few minutes
+      to settle. Games come next, while the energy is high ({mins("games")} min), then food ({mins("food")} min),
+      cake and the song at {formatTime(row("cake").start)}, presents at {formatTime(row("gifts").start)} and
+      goodbyes with party bags in the last {mins("goodbye")} minutes. Setup starts at {formatTime(row("setup").start)};
+      the house is yours again by {formatTime(row("cleanup").end)}.
+    </p>
+    <p>
+      Switch presents off and the generator gives those 15 minutes back to the open parts of the party.
+      Shorten the party to 90 minutes and the free play goes first.
+    </p>
+
+    <h2>Before the day: the numbers behind the schedule</h2>
+    <p>
+      A timeline is only as good as the headcount and the food. The
+      <a href="/tools/rsvp-turnout-calculator/">RSVP turnout calculator</a> forecasts how many guests will come,
+      the <a href="/tools/party-food-calculator/">party food calculator</a> turns that into amounts, and the
+      <a href="/tools/catering-tray-calculator/">catering tray calculator</a> into trays. Planning a birthday or a
+      shower? Our <a href="/parties/">party planning hub</a> collects every guide by party type.
+    </p>
+  </article>
+</ToolLayout>
+
+<style is:global>
+  .timeline-tool .tl-row {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid oklch(var(--b3));
+  }
+  .timeline-tool .tl-row:first-child {
+    border-top: 0;
+  }
+  .timeline-tool .tl-time {
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    padding-top: 0.1rem;
+  }
+  .timeline-tool .tl-title {
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .timeline-tool .tl-dur {
+    margin-left: 0.35rem;
+    font-weight: 400;
+    font-size: 0.875rem;
+    color: oklch(var(--bc) / 0.7);
+    white-space: nowrap;
+  }
+  .timeline-tool .tl-note {
+    margin-top: 0.2rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: oklch(var(--bc) / 0.78);
+  }
+  .timeline-tool .tl-before .tl-time,
+  .timeline-tool .tl-after .tl-time {
+    color: oklch(var(--bc) / 0.72);
+  }
+  .timeline-tool .tl-party .tl-time {
+    color: oklch(var(--p));
+  }
+  .timeline-tool .print-only {
+    display: none;
+  }
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    #tl-print,
+    #tl-print * {
+      visibility: visible;
+    }
+    #tl-print {
+      position: absolute;
+      inset: 0 0 auto 0;
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+    #tl-print .no-print {
+      display: none !important;
+    }
+    #tl-print .print-only {
+      display: inline;
+    }
+    .timeline-tool .tl-row {
+      break-inside: avoid;
+    }
+    .timeline-tool .tl-party .tl-time,
+    .timeline-tool .tl-note,
+    .timeline-tool .tl-dur {
+      color: #000;
+    }
+  }
+</style>
+
+<script>
+  import {
+    ITEMS,
+    partyType,
+    buildTimeline,
+    formatTime,
+    formatDuration,
+    timelineText,
+    type Timeline,
+  } from "../../utils/tools/timeline.mjs";
+
+  const $ = <T extends Element = HTMLElement>(sel: string) => document.querySelector(sel) as T | null;
+  const typeSel = $<HTMLSelectElement>("#tl-type");
+  const startIn = $<HTMLInputElement>("#tl-start");
+  const lengthSel = $<HTMLSelectElement>("#tl-length");
+  const itemIns = ITEMS.map((k) => $<HTMLInputElement>(`[data-item="${k}"]`));
+  const rowsEl = $<HTMLOListElement>("#tl-rows");
+  const shortEl = $("#tl-short");
+  let current: Timeline | null = null;
+
+  const h24 = () => ($<HTMLInputElement>('input[name="clock"]:checked')?.value ?? "12") === "24";
+
+  function render() {
+    const items = Object.fromEntries(ITEMS.map((k, i) => [k, Boolean(itemIns[i]?.checked)]));
+    const tl = buildTimeline({
+      type: typeSel?.value,
+      start: startIn?.value,
+      length: lengthSel?.value,
+      items,
+    });
+    current = tl;
+    const clock = h24();
+    const label = $('[data-tl="label"]');
+    const range = $('[data-tl="range"]');
+    if (label) label.textContent = tl.label;
+    if (range) range.textContent = `${formatTime(tl.start, clock)} – ${formatTime(tl.end, clock)}`;
+    if (shortEl) {
+      shortEl.hidden = !tl.tooShort;
+      const needed = $('[data-tl="needed"]');
+      if (needed) needed.textContent = formatDuration(tl.needed);
+    }
+    if (!rowsEl) return;
+    rowsEl.replaceChildren(
+      ...tl.rows.map((r) => {
+        const li = document.createElement("li");
+        li.className = `tl-row tl-${r.phase}`;
+        const time = document.createElement("span");
+        time.className = "tl-time";
+        time.textContent = formatTime(r.start, clock);
+        const body = document.createElement("div");
+        const t = document.createElement("p");
+        t.className = "tl-title";
+        t.textContent = `${r.title} `;
+        const dur = document.createElement("span");
+        dur.className = "tl-dur";
+        dur.textContent = formatDuration(r.end - r.start);
+        t.append(dur);
+        const note = document.createElement("p");
+        note.className = "tl-note";
+        note.textContent = r.note;
+        body.append(t, note);
+        li.append(time, body);
+        return li;
+      }),
+    );
+  }
+
+  // A new party type brings its own typical length and moments.
+  typeSel?.addEventListener("change", () => {
+    const t = partyType(typeSel.value);
+    if (lengthSel) lengthSel.value = String(t.length);
+    ITEMS.forEach((k, i) => {
+      const el = itemIns[i];
+      if (el) el.checked = t.items[k];
+    });
+    render();
+  });
+  $("#tl-form")?.addEventListener("submit", (e) => e.preventDefault());
+  $("#tl-form")?.addEventListener("input", render);
+  $("#tl-form")?.addEventListener("change", render);
+
+  const printBtn = $<HTMLButtonElement>("#tl-print-btn");
+  if (printBtn) {
+    printBtn.hidden = false;
+    printBtn.addEventListener("click", () => window.print());
+  }
+  const copyBtn = $<HTMLButtonElement>("#tl-copy");
+  if (copyBtn && navigator.clipboard) {
+    copyBtn.hidden = false;
+    copyBtn.addEventListener("click", async () => {
+      if (!current) return;
+      try {
+        await navigator.clipboard.writeText(timelineText(current, h24()));
+        const done = $("#tl-copied");
+        if (done) {
+          done.hidden = false;
+          setTimeout(() => (done.hidden = true), 2500);
+        }
+      } catch {
+        // Clipboard refused (permissions); the print button still works.
+      }
+    });
+  }
+
+  // Inputs may be restored by the browser on back/forward; sync once.
+  render();
+</script>

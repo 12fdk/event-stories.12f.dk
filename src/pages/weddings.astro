@@ -1,0 +1,190 @@
+---
+import ToolLayout from "../layouts/ToolLayout.astro";
+import ToolCTA from "../components/tools/ToolCTA.astro";
+import HubCard from "../components/hub/HubCard.astro";
+
+/**
+ * Hub: wedding planning (issue #78, batch 2). Curates the wedding posts and
+ * tools in the order a couple meets them, with the one rule that matters at
+ * each stage. Rules quoted here come from the linked posts; when a post
+ * changes, check its line here. The hub targets no head term of its own
+ * ("wedding planning checklist" belongs to the checklist post): its job is
+ * internal links and a route for readers between related guides.
+ */
+
+const SLUG = "weddings";
+const path = "/weddings/";
+const title = "Wedding Planning Guides and Free Tools — Event Stories";
+const description =
+  "Every Event Stories wedding guide and calculator in planning order: budget, guest list, invitations and RSVPs, seating, the reception and the registry.";
+
+type Link = { href: string; name: string; why: string; tool?: boolean };
+const stages: { id: string; short: string; when: string; title: string; intro: string; links: Link[] }[] = [
+  {
+    id: "start",
+    short: "Start",
+    when: "12+ months out",
+    title: "Start: budget, venue, the big three",
+    intro:
+      "Set one total budget before anything else, then book the venue and date: they drive every other decision. Venue, catering and the guest count are the big three; the rest follows.",
+    links: [
+      { href: "/blog/wedding-planning-checklist/", name: "Wedding planning checklist for beginners", why: "The order to do things in, month by month, from the engagement to the week before." },
+      { href: "/blog/wedding-planning-spreadsheet/", name: "Wedding planning spreadsheet: when it works, when it fails", why: "Four tabs that hold up, and the five places a spreadsheet breaks once two people plan." },
+    ],
+  },
+  {
+    id: "budget",
+    short: "Budget",
+    when: "12 months out, then weekly",
+    title: "Budget: price it per guest",
+    intro:
+      "A full wedding runs about $150 to $250 per guest, so the guest count is your biggest budget lever. Keep a 10 to 15% buffer for what you don't see coming, and track spending as it happens.",
+    links: [
+      { href: "/blog/wedding-cost-per-guest/", name: "How much does a wedding cost per guest?", why: "The 2026 per-guest cost by category, and where the money goes." },
+      { href: "/blog/wedding-under-10k/", name: "Wedding under $10k: budget for 50–70 guests", why: "A line-by-line budget, what to cut first, and the 10% buffer." },
+      { href: "/blog/ultimate-event-budget-guide/", name: "Event budget planning guide", why: "Set a ceiling, split it into categories, check in for 15 minutes a week." },
+    ],
+  },
+  {
+    id: "guests",
+    short: "Guest list",
+    when: "9–12 months out",
+    title: "Guest list: the smaller of two numbers",
+    intro:
+      "Your list is the smaller of the seats in the room and the seats the food budget can feed. Sort names into A, B and C lists, decide the plus-one rule once, and tell both families the same cap the same week.",
+    links: [
+      { href: "/blog/how-to-cut-wedding-guest-list/", name: "How to cut the wedding guest list politely", why: "The A/B/C method, scripts for parents and plus-ones, and what each cut saves." },
+      { href: "/tools/rsvp-turnout-calculator/", name: "RSVP turnout calculator", why: "How many to invite so the room fits: plan on 80 to 90% of a local list coming.", tool: true },
+    ],
+  },
+  {
+    id: "invitations",
+    short: "Invitations",
+    when: "8 months to 3 weeks out",
+    title: "Save the dates, invitations and RSVPs",
+    intro:
+      "Save the dates go out 6 to 8 months before, invitations 6 to 8 weeks before, and the RSVP deadline sits 3 to 4 weeks before the day, about a week before the caterer needs the final count. One nudge before the deadline, one after, then silence counts as a no.",
+    links: [
+      { href: "/blog/save-the-date-vs-wedding-invitation/", name: "Save the date vs wedding invitation", why: "When to send each, what goes on each, and who gets one." },
+      { href: "/blog/wedding-rsvp-deadline/", name: "When should a wedding RSVP deadline be?", why: "Picking the date, printing it, and chasing the replies." },
+      { href: "/blog/rsvp-no-shows/", name: "RSVP no-shows: follow up a week before the deadline", why: "Copy-and-paste scripts for the guests who haven't answered." },
+      { href: "/tools/rsvp-turnout-calculator/", name: "Forecast the headcount from your replies", why: "Yes, maybe and no-reply counts in; a likely headcount and range out.", tool: true },
+    ],
+  },
+  {
+    id: "reception",
+    short: "Reception",
+    when: "6 weeks to 1 week out",
+    title: "Seating, food and the reception",
+    intro:
+      "Seat the people closest to you first and build outward, 8 to 10 to a round table. Give the caterer your confirmed count, not your hopes. A reception program of five to eight lines tells guests what happens next without anyone announcing it.",
+    links: [
+      { href: "/blog/wedding-seating-chart/", name: "How to make a wedding seating chart", why: "Who sits where, without the awkward tables." },
+      { href: "/blog/wedding-reception-program/", name: "Wedding reception program: template and examples", why: "The order of the evening on one card, with wording and printing tips." },
+      { href: "/tools/catering-tray-calculator/", name: "Catering tray calculator", why: "Half and full trays per dish, for a buffet or a plated meal.", tool: true },
+      { href: "/tools/party-food-calculator/", name: "Party food calculator", why: "Appetizers, drinks and ice for the cocktail hour.", tool: true },
+    ],
+  },
+  {
+    id: "registry",
+    short: "Registry",
+    when: "As soon as invitations go out",
+    title: "Registry and gifts",
+    intro:
+      "Put 1.5 to 2 items per invited household on the registry, with plenty under $50, so every guest finds something in their range.",
+    links: [
+      { href: "/blog/wedding-registry-how-many-gifts/", name: "How many gifts on a wedding registry?", why: "Item counts by guest list, price tiers and cash-gift etiquette." },
+    ],
+  },
+];
+
+const nearby = [
+  { href: "/parties/", name: "Party planning hub", why: "Showers, birthdays, dinner parties and backyard parties, with the guides and tools for each." },
+  { href: "/tools/party-timeline-generator/", name: "Party timeline generator", why: "A printable schedule for the smaller parties around the wedding, such as the rehearsal dinner." },
+];
+
+const pageUrl = new URL(path, Astro.site).href;
+const allLinks = stages.flatMap((s) => s.links).filter((l, i, a) => a.findIndex((x) => x.href === l.href) === i);
+const listNode = {
+  "@type": "ItemList",
+  "@id": `${pageUrl}#guides`,
+  name: "Wedding planning guides and tools",
+  itemListElement: allLinks.map((l, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: l.name,
+    url: new URL(l.href, Astro.site).href,
+  })),
+};
+---
+
+<ToolLayout
+  title={title}
+  description={description}
+  crumbs={[{ name: "Weddings", href: path }]}
+  schemaNodes={[listNode]}
+  modifiedTime="2026-12-13"
+>
+  <header class="mb-10 max-w-3xl">
+    <h1 class="mb-4 font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+      Planning a wedding, in the order it happens
+    </h1>
+    <p class="text-lg leading-relaxed text-base-content/80 md:text-xl" data-speakable>
+      Our wedding guides and free calculators, sorted by the stage you're in. Each stage starts
+      with the one rule that matters most, then links the guide that explains it. Start with the
+      budget and the venue; everything else follows from those two numbers.
+    </p>
+  </header>
+
+  <nav aria-label="Stages" class="mb-12">
+    <ol class="flex flex-wrap gap-2 text-sm">
+      {stages.map((s, i) => (
+        <li>
+          <a href={`#${s.id}`} class="inline-flex items-center gap-1.5 rounded-full border border-base-300 px-3 py-1.5 hover:border-primary hover:text-primary">
+            <span class="font-mono text-base-content/70">{i + 1}</span> {s.short}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+  <div class="space-y-14">
+    {stages.map((s, i) => (
+      <section id={s.id} aria-labelledby={`${s.id}-h`} class="scroll-mt-28">
+        <p class="tick-label text-base-content/70">{`Step ${i + 1} · ${s.when}`}</p>
+        <h2 id={`${s.id}-h`} class="mt-2 font-display text-3xl font-bold tracking-tight">{s.title}</h2>
+        <p class="mt-3 max-w-[65ch] text-lg leading-relaxed text-base-content/85">{s.intro}</p>
+        <ul class="mt-5 grid gap-3 md:grid-cols-2">
+          {s.links.map((l) => (
+            <li class={s.links.length === 1 ? "md:col-span-2" : undefined}>
+              <HubCard href={l.href} name={l.name} why={l.why} label={l.tool ? "Free tool" : ""} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <section aria-labelledby="nearby" class="mt-16">
+    <h2 id="nearby" class="mb-4 font-display text-2xl font-bold tracking-tight">Around the wedding</h2>
+    <ul class="grid gap-3 md:grid-cols-2">
+      {nearby.map((l) => (
+        <li>
+          <a href={l.href} class="flex h-full flex-col gap-1 rounded-box bg-base-200/60 p-4 transition-colors hover:bg-base-200">
+            <span class="font-semibold">{l.name}</span>
+            <span class="text-base-content/80">{l.why}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="mt-14">
+    <ToolCTA
+      slug={SLUG}
+      placement="end"
+      heading="One plan for the whole wedding"
+      body="Event Stories keeps the guest list with every RSVP and dietary need, the seating plan, tasks with due dates and the day-of schedule on your iPhone, offline too. A wedding list will pass the 10 guests of the free version, so plan on Pro, which also adds the budget and sharing the plan with your partner."
+    />
+  </div>
+</ToolLayout>

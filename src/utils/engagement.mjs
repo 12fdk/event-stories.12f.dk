@@ -20,10 +20,11 @@
 export const RESULT_IDLE_MS = 3000;
 export const MAX_RESULTS = 3;
 
-/** Paths that count as "tool or use-case pages" for tool-link-click.
- *  Translated tools live under the same segment with a locale first
+/** Paths that count as "tool or use-case pages" for tool-link-click: the
+ *  tools, the *-planner-app landing pages and the /weddings/ and /parties/
+ *  hubs. Translated tools live under the same segment with a locale first
  *  (/fr/tools/<slug>/), see src/i18n. */
-export const TOOL_PATH = /^\/(?:(?:pt-br|fr|de)\/)?(tools\/|[a-z-]+-planner-app\/)/;
+export const TOOL_PATH = /^\/(?:(?:pt-br|fr|de)\/)?(tools\/|[a-z-]+-planner-app\/|weddings\/$|parties\/$)/;
 
 /** Umami caps string values; keep props short and predictable. */
 export function clip(value, max = 50) {

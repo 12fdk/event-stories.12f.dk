@@ -69,7 +69,9 @@ Event hosts typically juggle 3–6 separate tools — spreadsheets for guests, a
 
 - [Home](${SITE}/): App overview, features, how it works, FAQ
 - [Blog](${SITE}/blog/): Practical guides on planning, budgeting, and running great events
-- [Free planning tools](${SITE}/tools/): Calculators for party food, catering trays and RSVP turnout
+- [Free planning tools](${SITE}/tools/): Calculators for party food, catering trays and RSVP turnout, and a party timeline generator
+- [Party planning hub](${SITE}/parties/): guides and tools by party type (birthdays, baby showers, dinner and backyard parties)
+- [Wedding planning hub](${SITE}/weddings/): wedding guides and calculators in planning order
 - [Privacy Policy](${SITE}/privacy-policy/): Data handling and privacy commitments
 - [Terms and Conditions](${SITE}/terms-and-conditions/): Usage terms
 - [Cookies Policy](${SITE}/cookies-policy/): Cookie usage (none for tracking)
@@ -81,6 +83,7 @@ Browser calculators, free and without sign-up. Each shows its rules of thumb and
 - [Party Food Calculator](${SITE}/tools/party-food-calculator/): food, drinks, ice and supplies for any guest count and party style
 - [Catering Tray Calculator](${SITE}/tools/catering-tray-calculator/): how many half or full steam-table trays to order per dish
 - [RSVP Turnout Calculator](${SITE}/tools/rsvp-turnout-calculator/): how many invited guests will come, before and while replies arrive
+- [Party Timeline Generator](${SITE}/tools/party-timeline-generator/): a printable day-of schedule from setup to cleanup for the party type, start time and length
 
 ## Use cases
 

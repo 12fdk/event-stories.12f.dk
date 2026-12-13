@@ -78,6 +78,8 @@ export type TemplateConfig = {
             href: string;
             /** Set when the link goes to a page in another language. */
             hrefLang?: string | undefined;
+            /** Desktop bar only from the lg breakpoint (the bar must fit at 768px); always in the phone menu. */
+            wideOnly?: boolean | undefined;
         }[];
         hideGooglePlay?: boolean | undefined;
         hideAppStore?: boolean | undefined;
