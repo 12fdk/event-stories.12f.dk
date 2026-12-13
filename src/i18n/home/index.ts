@@ -73,6 +73,16 @@ export function localizedHomeConfig(locale: Exclude<Locale, "en">, base: Templat
         subtitle: copy.howItWorks.subtitle,
         steps: zip("howItWorks", home.howItWorks.steps, copy.howItWorks.steps),
       },
+      demo: home.demo && {
+        ...home.demo,
+        title: copy.demo.title,
+        subtitle: copy.demo.subtitle,
+        videos: zip(
+          "demo",
+          home.demo.videos,
+          copy.demo.labels.map((label) => ({ label })),
+        ),
+      },
       gallery: home.gallery && {
         ...home.gallery,
         title: copy.gallery.title,

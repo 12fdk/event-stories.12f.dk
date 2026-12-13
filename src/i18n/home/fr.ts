@@ -124,6 +124,12 @@ const copy: HomeCopy = {
       },
     ],
   },
+  demo: {
+    title: "Voir l'app en action",
+    subtitle:
+      "Trois courtes visites de la vraie app : créez l'événement et la liste d'invités, suivez les dépenses et planifiez le jour J.",
+    labels: ["Événement et invités", "Budget", "Le jour J"],
+  },
   gallery: {
     title: "En images",
     subtitle: "Un tour d'Event Stories, du tableau de bord au dossier PDF final.",

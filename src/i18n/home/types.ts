@@ -24,6 +24,8 @@ export interface HomeCopy {
   useCases: { title: string; subtitle: string; cards: { title: string; subtitle: string }[] };
   /** Same count and order as the English steps (screenshots are reused). */
   howItWorks: { title: string; subtitle: string; steps: { title: string; subtitle: string }[] };
+  /** One label per English demo video (the clips' own captions are English). */
+  demo: { title: string; subtitle: string; labels: string[] };
   /** One caption per English gallery image. */
   gallery: { title: string; subtitle: string; captions: string[] };
   faq: { title: string; qa: { question: string; answer: string }[] };

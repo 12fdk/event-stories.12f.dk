@@ -165,6 +165,17 @@ export type TemplateConfig = {
                 subtitle: string;
             }[];
         } | undefined;
+        demo?: {
+            id?: string | undefined;
+            title: string;
+            subtitle?: string | undefined;
+            /** Short clips built from real app screenshots (public/videos/). */
+            videos: {
+                src: string;
+                poster: string;
+                label: string;
+            }[];
+        } | undefined;
         gallery?: {
             id?: string | undefined;
             title: string;

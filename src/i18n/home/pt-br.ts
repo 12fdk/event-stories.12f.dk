@@ -124,6 +124,12 @@ const copy: HomeCopy = {
       },
     ],
   },
+  demo: {
+    title: "Veja em ação",
+    subtitle:
+      "Três tours curtos pelo app de verdade: crie o evento e a lista de convidados, acompanhe os gastos e planeje o grande dia.",
+    labels: ["Evento e convidados", "Orçamento", "O grande dia"],
+  },
   gallery: {
     title: "Veja por dentro",
     subtitle: "Um tour pelo Event Stories, do painel de eventos ao relatório em PDF.",
