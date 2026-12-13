@@ -1,18 +1,18 @@
-// HTML for the party food calculator result. Used by the page frontmatter
-// (static default result) and by the page script (live updates), so both
+// HTML for the party food calculator result. Used by the calculator's server
+// render (static default result) and by its script (live updates), so both
 // render the same markup. Only engine output goes in; no user text.
-import { fmt, shoppingList, STYLES } from "../../../utils/tools/portions.mjs";
+//
+// `locale` picks the text and number format (src/utils/tools/portionsLocale.mjs).
+// Pass a result from calculateFoodFor(raw, locale) with the same locale.
+import { fmtFor, foodText, shoppingListFor, summaryFor } from "../../../utils/tools/portionsLocale.mjs";
 
-const plural = (n, one, many) => (n === 1 ? one : many);
-
-export function summaryLine(r) {
-  const { adults, kids, hours } = r.input;
-  const who = [`${adults} ${plural(adults, "adult", "adults")}`];
-  if (kids) who.push(`${kids} ${plural(kids, "kid", "kids")}`);
-  return `${who.join(" and ")}, ${STYLES[r.input.style].toLowerCase()}, ${hours} ${plural(hours, "hour", "hours")}`;
+export function summaryLine(r, locale = "en") {
+  return summaryFor(r, locale);
 }
 
-export function renderCourses(r) {
+export function renderCourses(r, locale = "en") {
+  const T = foodText(locale);
+  const fmt = (n) => fmtFor(n, locale);
   const notes = r.notes
     .map((n) => `<p class="mb-4 rounded-box bg-base-200 px-4 py-3 text-sm leading-relaxed">${n}</p>`)
     .join("");
@@ -33,7 +33,7 @@ export function renderCourses(r) {
         <dd class="shrink-0 text-right tabular-nums">
           <span class="font-mono font-bold">${fmt(it.qty)}</span>
           <span class="text-sm text-base-content/70"> ${it.unit}</span>
-          ${it.extra ? `<span class="block text-sm text-primary">+${fmt(it.extra)} buffer</span>` : ""}
+          ${it.extra ? `<span class="block text-sm text-primary">${T.view.buffer(fmt(it.extra))}</span>` : ""}
         </dd>
       </div>`,
         )
@@ -45,9 +45,10 @@ export function renderCourses(r) {
   return notes + `<div class="grid gap-7">${groups}</div>`;
 }
 
-export function renderShopping(r) {
-  const list = shoppingList(r);
-  if (!list.length) return `<p>Add guests to see the list.</p>`;
+export function renderShopping(r, locale = "en") {
+  const T = foodText(locale);
+  const list = shoppingListFor(r, locale);
+  if (!list.length) return `<p>${T.view.empty}</p>`;
   return `<div class="grid gap-6 sm:grid-cols-2">${list
     .map(
       (a) => `
@@ -64,5 +65,5 @@ export function renderShopping(r) {
   </section>`,
     )
     .join("")}</div>
-  <p class="mt-5 text-sm text-base-content/60">Quantities include the 10% buffer where it applies. Round up to package sizes you can buy.</p>`;
+  <p class="mt-5 text-sm text-base-content/60">${T.view.listFoot}</p>`;
 }

@@ -1,0 +1,253 @@
+---
+/**
+ * German version of /tools/party-food-calculator/ (issue #83). Same engine,
+ * metric quantities and German copy from src/utils/tools/portionsLocale.mjs.
+ * Pair registered in PAGE_TRANSLATIONS["tools/party-food-calculator"].
+ */
+import ToolLayout from "../../../layouts/ToolLayout.astro";
+import ToolCTA from "../../../components/tools/ToolCTA.astro";
+import FoodCalculator from "../../../components/tools/food/FoodCalculator.astro";
+import { calculateFoodFor, fmtFor, itemOf, quickFacts } from "../../../utils/tools/portionsLocale.mjs";
+import { t } from "../../../i18n";
+
+const LOCALE = "de";
+const SLUG = "de/tools/essen-pro-person-rechner";
+const path = "/de/tools/essen-pro-person-rechner/";
+const pageUrl = new URL(path, Astro.site).href;
+const modifiedTime = "2026-12-13T00:00:00.000Z";
+const ui = t(LOCALE);
+const f = (n: number) => fmtFor(n, LOCALE);
+
+const q20 = quickFacts(20, LOCALE);
+const q50 = quickFacts(50, LOCALE);
+const quick = [20, 30, 50, 100].map((n) => quickFacts(n, LOCALE));
+
+// Beispiel: Geburtstag über 4 Stunden, Buffet, 26 Erwachsene + 4 Kinder.
+const ex = calculateFoodFor({ adults: 26, kids: 4, style: "buffet", hours: 4, time: "meal", alcohol: true, starters: true }, LOCALE);
+const exv = (id: string) => itemOf(ex, id)!;
+
+const faq = [
+  {
+    question: "Wie viel Essen pro Person beim Buffet?",
+    answer:
+      "Pro Erwachsenem: 200 g Fleisch roh ohne Knochen (gegart etwa 150 g), 60 g Reis oder Nudeln roh, 150 g Gemüse, Blattsalat, ein Brötchen und ein Stück Kuchen oder Nachtisch. Das sind rund 650 g fertiges Essen pro Person, ohne Fingerfood vorweg. Kinder unter 10 essen die Hälfte vom Herzhaften, zählen bei Kuchen und Getränken aber voll.",
+  },
+  {
+    question: "Wie viel Fingerfood pro Person?",
+    answer:
+      "Ist das Fingerfood die Mahlzeit, rechne mit 10 Stück pro Erwachsenem für drei Stunden, davon 2 sättigende (Spieße, Mini-Frikadellen), und 2 Stück mehr für jede weitere Stunde. Gibt es danach noch ein Essen, reichen 5 Stück. Nachmittags zwischen den Mahlzeiten: 6 herzhafte und 2 süße Stück.",
+  },
+  {
+    question: "Wie viel Fleisch pro Person?",
+    answer:
+      "Bei einem Buffet mit Beilagen 200 g Fleisch oder Geflügel roh ohne Knochen pro Erwachsenem, mit Knochen 300 g. Bei zwei Fleischgerichten teilst du die 200 g auf. Beim Grillen, wo das Fleisch die Hauptsache ist, plane eher 250 bis 350 g.",
+  },
+  {
+    question: "Wie viel Essen für 50 Personen?",
+    answer: `Für ein Buffet mit 50 Erwachsenen: ${f(q50.meat)} kg Fleisch roh ohne Knochen (inklusive 10 % Puffer), ${f(q50.starch)} kg Reis oder Nudeln roh, ${f(q50.veg)} kg Gemüse, ${q50.lettuce} Köpfe Salat, 50 Brötchen und ${q50.cake}. Gibt es nur Fingerfood, rechne mit ${f(q50.bites)} Stück.`,
+  },
+  {
+    question: "Wie viele Getränke pro Person?",
+    answer: `Bei drei Stunden 2 alkoholische Getränke pro Erwachsenem und eins mehr für jede weitere Stunde, dazu mindestens ein alkoholfreies. Bei Wein: eine Flasche für zwei Erwachsene, also ${q50.wine} Flaschen für 50 Gäste. Ohne Alkohol plane 2 Getränke pro Person und eins mehr pro zusätzlicher Stunde.`,
+  },
+  {
+    question: "Zählen Kinder als halbe Portion?",
+    answer:
+      "Beim herzhaften Essen ja: Kinder unter 10 essen etwa halb so viel wie Erwachsene. Bei Kuchen, Saft, Eis, Tellern und Bechern zählen sie voll.",
+  },
+  {
+    question: "Wie viel Eis brauche ich für eine Party?",
+    answer:
+      "Ein halbes Kilo Eiswürfel pro Gast, am Morgen der Feier gekauft. Ist es heiß und stehen die Getränke den ganzen Abend im Eis, nimm eher 1 kg pro Person.",
+  },
+];
+
+const webApp = {
+  "@type": "WebApplication",
+  "@id": `${pageUrl}#app`,
+  name: "Mengenrechner: Essen pro Person",
+  url: pageUrl,
+  description:
+    "Berechnet, wie viel Essen, Getränke, Eis und Einweggeschirr du für eine Feier kaufen musst, aus der Zahl der Erwachsenen und Kinder, der Art der Feier und ihrer Dauer.",
+  applicationCategory: "LifestyleApplication",
+  operatingSystem: "Any",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  publisher: { "@type": "Organization", name: "12f", url: "https://www.12f.dk" },
+};
+---
+
+<ToolLayout
+  title="Wie viel Essen pro Person? Mengenrechner für Party und Buffet"
+  description="Wie viel Essen pro Person für Party oder Buffet? Erwachsene, Kinder und Art der Feier eintragen: Fingerfood, Fleisch, Beilagen, Kuchen, Getränke und Eis in Kilo, mit Einkaufsliste."
+  crumbs={[
+    { name: ui.tool.breadcrumb, href: "/tools/" },
+    { name: "Mengenrechner Essen pro Person", href: path },
+  ]}
+  faq={faq}
+  schemaNodes={[webApp]}
+  modifiedTime={modifiedTime}
+>
+  <header class="mb-8">
+    <h1 class="font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+      Wie viel Essen pro Person? Der Mengenrechner
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-base-content/85 md:text-xl" data-speakable>
+      Für 20 Erwachsene brauchst du etwa {f(q20.bites)} Stück Fingerfood, wenn es die Mahlzeit ist, oder
+      {f(q20.meat)} kg rohes Fleisch plus Beilagen für ein Buffet. Für 50 Gäste sind es {f(q50.bites)} Stück
+      oder {f(q50.meat)} kg Fleisch. Trag unten deine Gästezahl ein und sieh jedes Gericht, jedes Getränk
+      und jeden Beutel Eis.
+    </p>
+  </header>
+
+  <ToolCTA
+    slug={SLUG}
+    placement="top"
+    compact
+    heading="Du planst die ganze Feier?"
+    body="Event Stories hat die Gästeliste, die Zusagen, die Aufgaben und den Ablaufplan für den großen Tag auf deinem iPhone."
+  />
+
+  <FoodCalculator>
+    Der <span class="text-primary">Puffer</span> sind die 10 % extra bei den Gerichten, die auf einem
+    Buffet oder beim Fingerfood zuerst weg sind. Ein gesetztes Essen bekommt keinen.
+    <a href="#woher-die-zahlen-kommen" class="text-primary hover:underline">Woher die Zahlen kommen</a>
+  </FoodCalculator>
+
+  <div class="mt-10">
+    <ToolCTA
+      slug={SLUG}
+      placement="result"
+      heading="Die Liste steht. Jetzt die Feier."
+      body="Leg jedes Gericht als Aufgabe in Event Stories an, notier, wer was mitbringt, behalte die Zusagen im Blick und bau den Ablaufplan, damit Ofen, Eis und Anstoßen ihre feste Uhrzeit haben."
+    />
+  </div>
+
+  <article class="prose prose-lg mt-14 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-h2:text-3xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+    <h2 id="schnelle-antworten">Wie viel Essen für 20, 30, 50 oder 100 Personen</h2>
+    <p>
+      Nur Erwachsene, eine Feier von drei Stunden mit Alkohol. Die erste Spalte gilt, wenn das Fingerfood
+      die Mahlzeit ist. Der Rest ist ein Buffet, bei Fleisch und Reis ist der Puffer von 10 % schon drin.
+    </p>
+  </article>
+  <div class="not-prose mt-4 overflow-x-auto rounded-box border border-base-300">
+    <table class="table table-sm min-w-[44rem] tabular-nums">
+      <thead>
+        <tr class="text-base-content/70">
+          <th scope="col">Gäste</th>
+          <th scope="col">Fingerfood</th>
+          <th scope="col">Fleisch roh, Buffet</th>
+          <th scope="col">Reis oder Nudeln roh</th>
+          <th scope="col">Gemüse</th>
+          <th scope="col">Salat</th>
+          <th scope="col">Kuchen</th>
+          <th scope="col">Getränke</th>
+          <th scope="col">Eis</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          quick.map((q) => (
+            <tr>
+              <th scope="row" class="font-display text-base">{q.n}</th>
+              <td>{f(q.bites)}</td>
+              <td>{f(q.meat)} kg</td>
+              <td>{f(q.starch)} kg</td>
+              <td>{f(q.veg)} kg</td>
+              <td>{q.lettuce} Köpfe</td>
+              <td>{q.cake}</td>
+              <td>{q.alcohol} Gläser oder {q.wine} Flaschen Wein</td>
+              <td>{f(q.ice)} kg</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <article class="prose prose-lg mt-12 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-h2:text-3xl prose-h3:text-xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+    <h2 id="woher-die-zahlen-kommen">Woher die Zahlen kommen</h2>
+    <img
+      src="/blog/how-much-food-per-person-for-a-party-img1.webp"
+      alt="Eine Platte mit Käse, Trauben, Oliven, Brot und Gemüse auf einer Kücheninsel aus Holz"
+      width="1024"
+      height="768"
+      loading="lazy"
+      decoding="async"
+      class="rounded-xl"
+    />
+    <p>Der Rechner arbeitet mit festen Mengen pro Person, in Gramm und Litern:</p>
+    <ul>
+      <li><strong>Fingerfood als Mahlzeit:</strong> 10 Stück pro Erwachsenem, davon 2 sättigende, dazu 60 g Käse, 90 g Rohkost oder Obst und 60 ml Dip.</li>
+      <li><strong>Fingerfood vor dem Essen:</strong> 5 Stück pro Erwachsenem. Wer sich an Schnittchen satt isst, lässt das Essen stehen.</li>
+      <li><strong>Zwischen den Mahlzeiten:</strong> 6 herzhafte Stück, 2 süße und ein Stück Kuchen. Die Gäste haben schon gegessen.</li>
+      <li><strong>Buffet oder gesetztes Essen:</strong> 200 g Fleisch roh ohne Knochen pro Erwachsenem (gegart etwa 150 g), 60 g Reis oder Nudeln roh (oder 200 g Kartoffeln), 150 g Gemüse, ein Kopf Salat für 6 Erwachsene, ein Brötchen und ein Nachtisch.</li>
+      <li><strong>Kinder unter 10:</strong> die Hälfte vom Herzhaften, Nachtisch und Getränke voll.</li>
+      <li><strong>Getränke:</strong> 2 alkoholische Getränke pro Erwachsenem für bis zu drei Stunden, eins mehr für jede weitere Stunde. Eine Flasche Wein für zwei Erwachsene. Mindestens ein alkoholfreies Getränk pro Person und ein halbes Kilo Eis pro Gast.</li>
+      <li><strong>Kuchen:</strong> eine Torte für bis zu 12 Gäste, sonst ein Blech Kuchen (etwa 24 Stück) für je 24 Gäste.</li>
+      <li><strong>Lange Feiern:</strong> die Mengen reichen für etwa drei Stunden. Für jede Stunde mehr rechnet der Rechner beim Fingerfood 2 Stück pro Erwachsenem dazu.</li>
+    </ul>
+    <p>
+      Fingerfood zur Abendessenszeit ist das Abendessen, egal was auf der Einladung steht. Wähl „Nur
+      Fingerfood“ mit „Zur Essenszeit“ und der Rechner nimmt die vollen 10 Stück.
+    </p>
+
+    <h2>Der Puffer von 10 %</h2>
+    <p>
+      Am Buffet bedient sich jeder selbst, und die Lieblingsgerichte sind zuerst leer. Deshalb legt der
+      Rechner nur bei diesen Gerichten etwa 10 % drauf: Fleisch, Reis oder Nudeln, die sättigenden
+      Fingerfood-Stücke und die Dips. Er bläht nicht alles auf. Ein gesetztes Essen bekommt keinen Puffer,
+      weil jeder Teller schon portioniert ist.
+    </p>
+    <p>
+      Kauf für alle, die zugesagt haben, dich eingeschlossen. Ein „vielleicht“ ist kein Teller. Kommen
+      noch Antworten, frag eine Woche vorher nach und rechne neu.
+    </p>
+
+    <h2>Ein Beispiel: 30 Personen, Buffet, vier Stunden</h2>
+    <p>
+      Ein Geburtstag im Garten, von 16 bis 20 Uhr. 26 Erwachsene haben zugesagt, die beiden Gastgeber
+      mitgezählt, dazu 4 Kinder unter 10. Fingerfood zur Begrüßung, dann Buffet, mit Bier und Wein. Die
+      Kinder zählen beim Herzhaften wie zwei Erwachsene, also rechnet der Rechner das Essen für
+      {f(ex.adultEq)} Personen und Kuchen und Eis für 30.
+    </p>
+    <ul>
+      <li><strong>Fingerfood:</strong> {f(exv("starters").qty)} Stück (5 pro Person) und {f(exv("cheese").qty)} kg Käse.</li>
+      <li><strong>Fleisch:</strong> {f(exv("protein").qty)} kg roh ohne Knochen, plus {f(exv("protein").extra)} kg Puffer. Bei Hähnchen mit Knochen nimm den Wert „Mit Knochen“ aus dem Ergebnis.</li>
+      <li><strong>Beilagen:</strong> {f(exv("starch").qty + exv("starch").extra)} kg Reis oder Nudeln roh, {f(exv("veg").qty)} kg Gemüse, {exv("salad").qty} Köpfe Salat und {exv("rolls").qty} Brötchen.</li>
+      <li><strong>Nachtisch:</strong> {exv("dessert").note}, für 30.</li>
+      <li><strong>Getränke:</strong> vier Stunden sind eine Stunde mehr als drei, also 3 Getränke pro Erwachsenem: {exv("alcohol").qty} Gläser, oder {exv("wine").qty} Flaschen, wenn es nur Wein gäbe. Dazu {exv("na").qty} alkoholfreie Getränke, {f(exv("juice").qty)} l Saft für die Kinder und {f(exv("ice").qty)} kg Eiswürfel.</li>
+    </ul>
+    <p>
+      Dann der Zeitplan. Fleisch und Gemüse am Vortag, Brötchen und Eis am Morgen. Den Kuchen backst oder
+      bestellst du ein paar Tage vorher.
+    </p>
+  </article>
+
+  <figure class="not-prose mt-12 grid items-center gap-6 rounded-box border border-base-300 bg-base-200/60 p-6 sm:grid-cols-[180px_1fr] sm:p-8">
+    <img
+      src="/screenshots/schedule.webp"
+      alt="Der Ablaufplan von Event Stories auf dem iPhone, mit dem Tag der Feier in der richtigen Reihenfolge"
+      width="1206"
+      height="2622"
+      loading="lazy"
+      decoding="async"
+      class="mx-auto w-40 rounded-xl border border-base-300 shadow-sm sm:w-full"
+    />
+    <figcaption class="leading-relaxed text-base-content/80">
+      <span class="block font-display text-xl font-bold tracking-tight text-base-content">Auch das Essen hat einen Zeitplan</span>
+      Eis holen um 15 Uhr, Ofen an um 16:30, Salat anmachen um 17:45. In Event Stories setzt du all das in
+      den Ablaufplan und den Einkauf als Aufgaben, und wer hilft, sieht, was als Nächstes dran ist.
+    </figcaption>
+  </figure>
+
+  <div slot="after" class="mt-14">
+    <ToolCTA
+      slug={SLUG}
+      placement="end"
+      compact
+      heading="Gästeliste und Essensliste an einem Ort"
+      body="Behalte Zusagen und Unverträglichkeiten jedes Gastes im Blick und hak die Einkaufsliste beim Einkaufen ab."
+    />
+  </div>
+</ToolLayout>

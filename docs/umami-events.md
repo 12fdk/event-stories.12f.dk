@@ -12,9 +12,9 @@ filter by path instead of looking for per-page event names.
 | `social-landing` | the `/go` hop from a social bio link | `src` | `src/pages/go.astro` |
 | `social-landing-home` | a page opened with a valid `?src=` | `src`, `path` | `src/components/SourceAttribution.astro` |
 | `cta-view` | an App Store box is at least half visible (or fills half the screen), once per box per view | `cta` (the box's `data-cta-id`), `placement` (`top`, `result`, `end`, `inline`) | `src/components/EngagementTracking.astro` |
-| `tool-use` | first input on a calculator, once per view | `tool` | EngagementTracking |
-| `tool-result` | calculator inputs settle (3 s idle), max 3 per view, only when the inputs changed | `tool` + the marked fields; headcounts are bucketed (`21-30`), never exact | EngagementTracking |
-| `tool-action` | print, result tabs, add/remove dish, "deadline passed", reset rates | `tool`, `action` | `data-umami-event` attrs on the buttons |
+| `tool-use` | first input on a calculator, once per view | `tool`, `locale` (translated pages only) | EngagementTracking |
+| `tool-result` | calculator inputs settle (3 s idle), max 3 per view, only when the inputs changed | `tool` + the marked fields; headcounts are bucketed (`21-30`), never exact; `locale` (translated pages only) | EngagementTracking |
+| `tool-action` | print, result tabs, add/remove dish, "deadline passed", reset rates | `tool`, `action`, `locale` (translated pages only) | `data-umami-event` attrs on the buttons |
 | `faq-open` | an FAQ `<details>` question is opened, once each | `page`, `q` (first 50 chars) | EngagementTracking |
 | `tool-link-click` | a link to `/tools/*` or a `*-planner-app/` page is clicked | `to`, `area` (`content`, `nav`, `footer`, `cta`), `from` | EngagementTracking |
 | `language-switch` | a link in the language switcher (navbar menu or footer) to another language of the page | `to` (`en`, `pt-br`, `fr`, `de`) | `src/components/languageSwitcher` |
@@ -44,6 +44,15 @@ Store links go to the local storefront (`apps.apple.com/br/...`, `/fr/`,
 `blog-<locale>-<slug>`, `seo-<locale>-<page>`. A translated post's `page`
 property is `<locale>/<slug>`.
 
+A translated calculator keeps the English `tool` name (`party-food-calculator`
+on `/pt-br/tools/calculadora-de-comida-para-festa/`, `/fr/tools/calcul-quantite-nourriture-par-personne/`
+and `/de/tools/essen-pro-person-rechner/`), so tool events add up across
+languages. Its `tool-use`, `tool-result` and `tool-action` events add
+`locale` (`pt-br`, `fr`, `de`); English sends no `locale`, so "no locale" =
+English. Field values in `tool-result` (`style`, `time`, `hours`, ...) are the
+same keys in every language. Its CTAs use `page` = `<locale>/tools/<slug>`
+(campaign `seo-<locale>-tools-<slug>`, cut to Apple's 40 characters).
+
 ## Useful reads
 
 - **Store-tap rate per page:** `appstore-click` ÷ pageviews, filtered by path.
@@ -56,5 +65,7 @@ property is `<locale>/<slug>`.
 
 Put `data-tool="<slug>"` on the element wrapping the form and the result, and
 `data-track-field="<name>"` (plus `data-track-kind="count"` for headcounts) on
-the inputs that should appear in `tool-result`. Buttons get
+the inputs that should appear in `tool-result`. On a translated page add
+`data-locale="<locale>"` next to `data-tool`, and
+`data-umami-event-locale="<locale>"` on its `tool-action` buttons. Buttons get
 `data-umami-event="tool-action" data-umami-event-tool="<slug>" data-umami-event-action="<what>"`.

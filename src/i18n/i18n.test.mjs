@@ -137,7 +137,7 @@ test("translationsFor works by key and by path, in LOCALES order", () => {
 
 test("hreflang links are reciprocal and end with x-default → English", () => {
   const index = buildTranslationIndex(POSTS);
-  for (const key of ["home", "blog/rsvp-no-shows", "blog"]) {
+  for (const key of ["home", "blog/rsvp-no-shows", "blog", "tools/party-food-calculator"]) {
     const set = translationsFor(index, key);
     const expected = hreflangLinks(index, key, SITE);
     assert.equal(expected.at(-1).hreflang, "x-default");
@@ -146,7 +146,7 @@ test("hreflang links are reciprocal and end with x-default → English", () => {
     for (const { path: p } of set) assert.deepEqual(hreflangLinks(index, p, SITE), expected);
   }
   assert.deepEqual(hreflangLinks(index, "/blog/wedding-seating-chart/", SITE), []);
-  assert.deepEqual(hreflangLinks(index, "/tools/party-food-calculator/", SITE), []);
+  assert.deepEqual(hreflangLinks(index, "/tools/catering-tray-calculator/", SITE), []);
   assert.deepEqual(
     hreflangLinks(index, "/fr/", SITE).map((l) => l.hreflang),
     ["en", "pt-BR", "fr", "de", "x-default"],
