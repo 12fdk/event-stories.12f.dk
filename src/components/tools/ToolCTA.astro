@@ -1,0 +1,64 @@
+---
+import { seoCampaignUrl } from "../../utils/appStoreCampaign.mjs";
+
+/**
+ * App Store CTA for the tool and landing pages.
+ *
+ * Tracking, per page:
+ * - App Store Connect campaign `ct=seo-<slug>` → downloads per page;
+ * - Umami event `seo-cta-<slug>` (prop `placement`) → taps per page/slot.
+ *
+ * The free-tier line is deliberate: free covers 1 event and up to 10 guests,
+ * budgets and unlimited guests are Pro. Visitors of a 30-guest calculator
+ * will meet that limit, so the CTA says it before they tap.
+ */
+
+interface Props {
+  slug: string;
+  placement: string;
+  heading: string;
+  body: string;
+  buttonText?: string;
+  compact?: boolean;
+}
+
+const {
+  slug,
+  placement,
+  heading,
+  body,
+  buttonText = "Get Event Stories free on the App Store",
+  compact = false,
+} = Astro.props as Props;
+
+const href = seoCampaignUrl(slug);
+const event = `seo-cta-${slug}`.slice(0, 50);
+---
+
+<aside
+  class:list={[
+    "not-prose rounded-box border border-base-300 bg-base-200/60",
+    compact ? "p-5" : "p-6 sm:p-8",
+  ]}
+  data-cta-id={`${event}-${placement}`}
+>
+  <h2 class:list={["mb-2 font-display font-bold tracking-tight", compact ? "text-xl" : "text-2xl"]}>
+    {heading}
+  </h2>
+  <p class="mb-4 leading-relaxed text-base-content/80">{body}</p>
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener"
+    data-umami-event={event}
+    data-umami-event-placement={placement}
+    class="btn btn-primary"
+  >
+    {buttonText}
+  </a>
+  <p class="mt-3 text-sm text-base-content/60">
+    iPhone, iOS 17+. Free for one event with up to 10 guests. Pro adds unlimited
+    guests, budgets and sharing: try it free for 7 days, then keep it with a
+    one-time purchase. No subscription.
+  </p>
+</aside>

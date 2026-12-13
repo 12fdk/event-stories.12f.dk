@@ -7,6 +7,7 @@
  *
  *   homepage / site chrome  site-event-stories
  *   a blog post             blog-<post-slug>   (truncated to 40)
+ *   a tool / landing page   seo-<page-slug>    (truncated to 40)
  *   llms.txt / ai.txt       llms-event-stories
  */
 
@@ -55,4 +56,14 @@ export function blogCampaignToken(slug) {
 
 export function blogCampaignUrl(slug, options) {
   return campaignUrl(blogCampaignToken(slug), options);
+}
+
+/** `seo-<slug>` for the tool and landing pages, truncated to 40 characters. */
+export function seoCampaignToken(slug) {
+  const clean = String(slug ?? "").replace(/^\/+|\/+$/g, "").replace(/\//g, "-");
+  return campaignToken(`seo-${clean}`);
+}
+
+export function seoCampaignUrl(slug, options) {
+  return campaignUrl(seoCampaignToken(slug), options);
 }

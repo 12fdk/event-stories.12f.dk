@@ -14,3 +14,8 @@ export function blogCampaignUrl(
   slug: string,
   options?: { preservePtFrom?: string },
 ): string;
+export function seoCampaignToken(slug: string): string;
+export function seoCampaignUrl(
+  slug: string,
+  options?: { preservePtFrom?: string },
+): string;

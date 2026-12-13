@@ -1,0 +1,122 @@
+---
+import Layout from "../Layout.astro";
+import { SiteNavbar, SiteFooter } from "@components/siteChrome";
+import defaultTemplateConfig from "utils/config";
+import { fetchAppStoreData, fallbackAppStoreData, toAppStoreMetadata } from "utils/appStoreData";
+import type { TemplateConfig } from "utils/configType";
+
+/**
+ * Layout for the free planning tools (/tools/*) and the use-case landing
+ * pages (/baby-shower-planner-app/, ...). Same chrome as BlogLayout, but:
+ *
+ * - the breadcrumb trail is passed in (`crumbs`), so a tool reads
+ *   Home › Tools › <name> and a landing page Home › <name>;
+ * - `faq` renders a visible FAQ section AND the FAQPage node from the same
+ *   array, so the markup can never describe questions the page doesn't show;
+ * - `schemaNodes` adds page-specific @graph nodes (WebApplication, ...).
+ *   Layout stays the single place that renders JSON-LD (issue #31).
+ */
+
+interface Crumb {
+  name: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  crumbs: Crumb[];
+  faq?: { question: string; answer: string }[];
+  schemaNodes?: Record<string, unknown>[];
+  ogImage?: string;
+  modifiedTime?: string;
+}
+
+const { title, description, crumbs, faq = [], schemaNodes = [], ogImage, modifiedTime } =
+  Astro.props as Props;
+
+const appStoreData = (await fetchAppStoreData()) ?? fallbackAppStoreData;
+const config: TemplateConfig = {
+  ...defaultTemplateConfig,
+  seo: { title, description },
+  logo: appStoreData.artworkUrl512.startsWith("http")
+    ? appStoreData.artworkUrl512
+    : defaultTemplateConfig.logo,
+  appStore: toAppStoreMetadata(appStoreData),
+};
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const breadcrumbItems = [
+  { "@type": "ListItem", position: 1, name: "Home", item: Astro.site?.href },
+  ...crumbs.map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 2,
+    name: c.name,
+    item: new URL(c.href, Astro.site).href,
+  })),
+];
+
+const faqNode = faq.length
+  ? {
+      "@type": "FAQPage",
+      "@id": `${pageUrl}#faq`,
+      mainEntity: faq.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    }
+  : null;
+
+const resolvedOg = ogImage
+  ? ogImage.startsWith("http")
+    ? ogImage
+    : new URL(ogImage, Astro.site).href
+  : undefined;
+---
+
+<Layout
+  {...config}
+  breadcrumbOverride={breadcrumbItems}
+  extraGraphNodes={[...schemaNodes, ...(faqNode ? [faqNode] : [])]}
+  ogImageOverride={resolvedOg}
+  modifiedTime={modifiedTime}
+>
+  <SiteNavbar client:load config={config} />
+  <main class="mx-auto max-w-4xl px-4 py-10 md:py-16">
+    <nav aria-label="Breadcrumb" class="mb-6 text-sm text-base-content/60">
+      <a href="/" class="hover:text-primary">Home</a>
+      {
+        crumbs.slice(0, -1).map((c) => (
+          <>
+            <span class="mx-1.5" aria-hidden="true">/</span>
+            <a href={c.href} class="hover:text-primary">{c.name}</a>
+          </>
+        ))
+      }
+    </nav>
+
+    <slot />
+
+    {
+      faq.length > 0 && (
+        <section id="faq" class="mt-16">
+          <h2 class="mb-6 font-display text-3xl font-bold tracking-tight">Questions hosts ask</h2>
+          <div class="divide-y divide-base-300 border-y border-base-300">
+            {faq.map((f) => (
+              <details class="group py-4">
+                <summary class="cursor-pointer list-none text-lg font-semibold marker:hidden">
+                  {f.question}
+                </summary>
+                <p class="faq-answer mt-3 leading-relaxed text-base-content/80">{f.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <slot name="after" />
+  </main>
+  <SiteFooter client:load config={config} />
+</Layout>
