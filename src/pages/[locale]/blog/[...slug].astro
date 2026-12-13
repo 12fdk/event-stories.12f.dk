@@ -1,0 +1,25 @@
+---
+/**
+ * Translated blog posts: src/content/blog/<locale>/<slug>.md → /<locale>/blog/<slug>/.
+ * Same template as the English posts (BlogPostPage); hreflang to the English
+ * original comes from the post's `translationOf` frontmatter.
+ */
+import BlogPostPage from "../../../components/blog/BlogPostPage.astro";
+import { LOCALES, DEFAULT_LOCALE } from "../../../i18n";
+import { getPosts, postSlug, type Post } from "../../../i18n/blog";
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of LOCALES.filter((l) => l !== DEFAULT_LOCALE)) {
+    const posts = await getPosts(locale);
+    for (const post of posts) {
+      paths.push({ params: { locale, slug: postSlug(post) }, props: { post, allPosts: posts } });
+    }
+  }
+  return paths;
+}
+
+const { post, allPosts } = Astro.props as { post: Post; allPosts: Post[] };
+---
+
+<BlogPostPage post={post} allPosts={allPosts} />

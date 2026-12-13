@@ -1,5 +1,6 @@
 import { blogCampaignUrl } from "../utils/appStoreCampaign.mjs";
-import { TOPICS, planInlineCta, topicFor } from "../utils/blogCta.mjs";
+import { CARD_CHROME, planInlineCta, topicFor, topicsFor } from "../utils/blogCta.mjs";
+import { DEFAULT_LOCALE, isLocale } from "../i18n/locales.mjs";
 
 /**
  * Mid-article App Store CTA for blog posts.
@@ -94,7 +95,8 @@ const el = (tagName, properties, children = []) => ({
 });
 const t = (value) => ({ type: "text", value });
 
-function card({ label, paragraph, slug }) {
+function card({ label, paragraph, slug, locale = DEFAULT_LOCALE }) {
+  const chrome = CARD_CHROME[locale] ?? CARD_CHROME[DEFAULT_LOCALE];
   return el(
     "aside",
     {
@@ -109,8 +111,8 @@ function card({ label, paragraph, slug }) {
         "p-6",
         "sm:p-7",
       ],
-      dataCtaId: slug ? `blog-inline-cta-${slug}` : "blog-inline-cta",
-      ariaLabel: "About the Event Stories app",
+      dataCtaId: slug ? `blog-inline-cta-${slug.replace(/\//g, "-")}` : "blog-inline-cta",
+      ariaLabel: chrome.aria,
     },
     [
       el("p", { className: ["mb-2", "text-sm", "font-semibold", "uppercase", "tracking-wide", "text-base-content/50"] }, [t(label)]),
@@ -125,9 +127,9 @@ function card({ label, paragraph, slug }) {
             className: ["btn", "btn-primary", "normal-case"],
             ...track(slug),
           },
-          [t("Get Event Stories — Free")],
+          [t(chrome.button)],
         ),
-        el("span", { className: ["text-sm", "text-base-content/60"] }, [t("iPhone · works offline · no account")]),
+        el("span", { className: ["text-sm", "text-base-content/60"] }, [t(chrome.meta)]),
       ]),
     ],
   );
@@ -138,7 +140,13 @@ export function rehypeInlineCta() {
     const fm = file.data?.astro?.frontmatter;
     // Only blog posts: they are the only content with this frontmatter shape.
     if (!fm || !fm.keyword || !String(file.path ?? file.history?.[0] ?? "").includes("content/blog")) return;
-    const slug = String(file.path ?? file.history?.[0] ?? "").split("/").pop().replace(/\.mdx?$/, "");
+    // Translated posts live in src/content/blog/<locale>/: their slug is the
+    // entry slug `<locale>/<name>` (token blog-<locale>-<name>, local storefront).
+    const parts = String(file.path ?? file.history?.[0] ?? "").split("/");
+    const name = parts.pop().replace(/\.mdx?$/, "");
+    const folder = parts.pop();
+    const locale = folder !== DEFAULT_LOCALE && isLocale(folder) ? folder : DEFAULT_LOCALE;
+    const slug = locale === DEFAULT_LOCALE ? name : `${locale}/${name}`;
     // Prose links and the inserted button share one campaign token per post.
     retagAppStoreLinks(tree, slug);
 
@@ -157,10 +165,10 @@ export function rehypeInlineCta() {
       }
     });
     const proseMentions = (text(tree).match(/Event Stories/g) || []).length;
-    const plan = planInlineCta({ sections, proseMentions, frontmatter: fm });
+    const plan = planInlineCta({ sections, proseMentions, frontmatter: fm, locale });
     if (plan.mode === "none") return;
 
-    const topic = TOPICS[topicFor({ slug, keyword: fm.keyword, tags: fm.tags })];
+    const topic = topicsFor(locale)[topicFor({ slug, keyword: fm.keyword, tags: fm.tags, locale })];
     const section = sections[plan.section];
 
     if (plan.mode === "upgrade") {
@@ -168,14 +176,14 @@ export function rehypeInlineCta() {
       if (idx === undefined) return;
       const paragraph = tree.children[idx];
       stampLinks(paragraph, slug);
-      tree.children[idx] = card({ label: topic.label, paragraph, slug });
+      tree.children[idx] = card({ label: topic.label, paragraph, slug, locale });
       return;
     }
 
     // insert: after the last node of the chosen section, i.e. before the next H2.
     const after = section.nodes.length ? section.nodes[section.nodes.length - 1] : section.start;
     const sentence = fm.inlineCtaText || topic.inline;
-    tree.children.splice(after + 1, 0, card({ label: topic.label, paragraph: el("p", {}, [t(sentence)]), slug }));
+    tree.children.splice(after + 1, 0, card({ label: topic.label, paragraph: el("p", {}, [t(sentence)]), slug, locale }));
   };
 }
 

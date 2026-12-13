@@ -4,6 +4,8 @@ import { SiteNavbar, SiteFooter } from "@components/siteChrome";
 import defaultTemplateConfig from "utils/config";
 import { fetchAppStoreData, fallbackAppStoreData, toAppStoreMetadata } from "utils/appStoreData";
 import type { TemplateConfig } from "utils/configType";
+import { alternatesFor, homePath, localeFromPath, t } from "../i18n";
+import { localizedChrome, localeIndexes } from "../i18n/home";
 
 /**
  * Layout for the free planning tools (/tools/*) and the use-case landing
@@ -15,6 +17,11 @@ import type { TemplateConfig } from "utils/configType";
  *   array, so the markup can never describe questions the page doesn't show;
  * - `schemaNodes` adds page-specific @graph nodes (WebApplication, ...).
  *   Layout stays the single place that renders JSON-LD (issue #31).
+ *
+ * A translated tool page is a route under src/pages/<locale>/...: the layout
+ * reads the locale from the URL, renders the chrome in that language
+ * (src/i18n/ui.ts → `tool`), and lists hreflang alternates from
+ * PAGE_TRANSLATIONS (src/i18n/translations.mjs).
  */
 
 interface Crumb {
@@ -35,6 +42,10 @@ interface Props {
 const { title, description, crumbs, faq = [], schemaNodes = [], ogImage, modifiedTime } =
   Astro.props as Props;
 
+const locale = localeFromPath(Astro.url.pathname);
+const ui = t(locale);
+const homeHref = homePath(locale);
+
 const appStoreData = (await fetchAppStoreData()) ?? fallbackAppStoreData;
 const config: TemplateConfig = {
   ...defaultTemplateConfig,
@@ -43,11 +54,14 @@ const config: TemplateConfig = {
     ? appStoreData.artworkUrl512
     : defaultTemplateConfig.logo,
   appStore: toAppStoreMetadata(appStoreData),
+  ...(locale !== "en" && localizedChrome(locale, defaultTemplateConfig, localeIndexes(locale))),
+  locale,
+  alternates: alternatesFor(Astro.url.pathname),
 };
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const breadcrumbItems = [
-  { "@type": "ListItem", position: 1, name: "Home", item: Astro.site?.href },
+  { "@type": "ListItem", position: 1, name: ui.schema.breadcrumbHome, item: new URL(homeHref, Astro.site).href },
   ...crumbs.map((c, i) => ({
     "@type": "ListItem",
     position: i + 2,
@@ -85,7 +99,7 @@ const resolvedOg = ogImage
   <SiteNavbar client:load config={config} />
   <main class="mx-auto max-w-4xl px-4 py-10 md:py-16">
     <nav aria-label="Breadcrumb" class="mb-6 text-sm text-base-content/60">
-      <a href="/" class="hover:text-primary">Home</a>
+      <a href={homeHref} class="hover:text-primary">{ui.nav.home}</a>
       {
         crumbs.slice(0, -1).map((c) => (
           <>
@@ -101,7 +115,7 @@ const resolvedOg = ogImage
     {
       faq.length > 0 && (
         <section id="faq" class="mt-16">
-          <h2 class="mb-6 font-display text-3xl font-bold tracking-tight">Questions hosts ask</h2>
+          <h2 class="mb-6 font-display text-3xl font-bold tracking-tight">{ui.tool.faqTitle}</h2>
           <div class="divide-y divide-base-300 border-y border-base-300">
             {faq.map((f) => (
               <details class="group py-4">

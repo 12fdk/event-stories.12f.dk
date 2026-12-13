@@ -1,6 +1,7 @@
 ---
 import { blogCampaignUrl } from "../../utils/appStoreCampaign.mjs";
-import { TOPICS, topicFor } from "../../utils/blogCta.mjs";
+import { topicsFor, topicFor } from "../../utils/blogCta.mjs";
+import { entryLocale, t } from "../../i18n";
 
 /**
  * End-of-post App Store CTA box.
@@ -13,6 +14,9 @@ import { TOPICS, topicFor } from "../../utils/blogCta.mjs";
  * Tracking: Umami `appstore-click` with placement `blog-end` and `page` =
  * the post slug (the mid-article card is `blog-inline`), so every store tap
  * on the site is one event. `data-cta-id` feeds the `cta-view` event.
+ *
+ * Translated posts pass their entry slug (`fr/<slug>`): the copy, button and
+ * storefront follow that locale, the token becomes `blog-fr-<slug>`.
  */
 
 interface Props {
@@ -25,21 +29,24 @@ interface Props {
   appStoreLink?: string;
 }
 
+const locale = entryLocale(Astro.props.slug);
+const ui = t(locale);
+
 const {
   slug,
   keyword,
   tags = [],
-  heading = "Plan the event. Keep the story.",
+  heading = ui.blog.endCtaHeading,
   body,
-  buttonText = "Get Event Stories — Free on the App Store",
+  buttonText = ui.blog.endCtaButton,
   appStoreLink = blogCampaignUrl(slug),
 } = Astro.props;
 
-const topic = TOPICS[topicFor({ slug, keyword, tags })];
+const topic = topicsFor(locale)[topicFor({ slug, keyword, tags, locale })];
 const ctaBody = body ?? topic.end;
 ---
 
-<aside class="not-prose mt-12 rounded-box border border-base-300 bg-base-200/60 p-6 sm:p-8" data-cta-id={`blog-cta-end-${slug}`}>
+<aside class="not-prose mt-12 rounded-box border border-base-300 bg-base-200/60 p-6 sm:p-8" data-cta-id={`blog-cta-end-${slug.replace(/\//g, "-")}`}>
   <h3 class="mb-2 font-display text-2xl font-bold tracking-tight text-base-content">
     {heading}
   </h3>

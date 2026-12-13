@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import clsx from "clsx";
 import { useContext } from "react";
 import { ConfigContext } from "../../../../utils/configContext";
+import { useUi } from "../../../../i18n/useUi";
 import { withBase } from "../../../../utils/basePath";
 import IphoneFrame from "../../../../components/iphoneFrame";
 import SectionHeading from "../../../../components/sectionHeading";
@@ -10,6 +11,7 @@ function HowItWorks() {
   const {
     home: { howItWorks },
   } = useContext(ConfigContext)!;
+  const ui = useUi();
   if (!howItWorks) return null;
 
   return (
@@ -18,7 +20,7 @@ function HowItWorks() {
       className="mx-auto max-w-screen-lg overflow-hidden px-4 py-20 md:py-28"
     >
       <SectionHeading
-        label="Order of the day"
+        label={ui.home.howItWorksLabel}
         title={howItWorks.title}
         subtitle={howItWorks.subtitle}
       />

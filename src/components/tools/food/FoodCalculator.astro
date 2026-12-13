@@ -1,0 +1,193 @@
+---
+/**
+ * The party food calculator (form + result), shared by
+ * /tools/party-food-calculator/ and its translations under /<locale>/tools/.
+ *
+ * The language comes from the URL. Text, metric units and number format come
+ * from src/utils/tools/portionsLocale.mjs; English renders exactly what
+ * portions.mjs computes. The default slot is the note under the result (the
+ * "buffer" explanation and its link), written by each page.
+ *
+ * Umami: data-tool stays "party-food-calculator" in every language, so the
+ * tool events add up across languages. A translated page also carries
+ * data-locale (EngagementTracking adds `locale` to tool-use/tool-result) and
+ * a `locale` prop on its tool-action buttons. English sends no locale prop.
+ */
+import { DEFAULT_FOOD_INPUT } from "../../../utils/tools/portions.mjs";
+import { calculateFoodFor, foodText } from "../../../utils/tools/portionsLocale.mjs";
+import { renderCourses, renderShopping, summaryLine } from "./foodView.js";
+import { localeFromPath } from "../../../i18n/locales.mjs";
+
+const locale = localeFromPath(Astro.url.pathname);
+const T = foodText(locale);
+const result = calculateFoodFor(DEFAULT_FOOD_INPUT, locale);
+const loc = locale === "en" ? undefined : locale;
+---
+
+<section id="calculator" data-tool="party-food-calculator" data-locale={loc} class="mt-10 grid gap-8 lg:mx-[calc(50%_-_min(36rem,_50vw_-_2rem))] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start" aria-label={T.form.aria}>
+    <form id="food-form" class="grid gap-6 lg:sticky lg:top-24 rounded-box border border-base-300 bg-base-100 p-5 sm:p-6" novalidate>
+      <div class="grid grid-cols-2 gap-4">
+        <label class="form-control">
+          <span class="label-text mb-1.5 font-semibold">{T.form.adults}</span>
+          <input name="adults" data-track-field="adults" data-track-kind="count" type="number" inputmode="numeric" min="0" max="1000" value={DEFAULT_FOOD_INPUT.adults} class="input input-bordered w-full text-lg" />
+          <span class="mt-1 text-xs text-base-content/60">{T.form.adultsHelp}</span>
+        </label>
+        <label class="form-control">
+          <span class="label-text mb-1.5 font-semibold">{T.form.kids}</span>
+          <input name="kids" data-track-field="kids" data-track-kind="count" type="number" inputmode="numeric" min="0" max="1000" value={DEFAULT_FOOD_INPUT.kids} class="input input-bordered w-full text-lg" />
+          <span class="mt-1 text-xs text-base-content/60">{T.form.kidsHelp}</span>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend class="mb-2 font-semibold">{T.form.style}</legend>
+        <div class="grid gap-2 sm:grid-cols-2">
+          {
+            Object.entries(T.styles).map(([k, label]) => (
+              <label class="flex cursor-pointer flex-col rounded-box border border-base-300 px-3 py-2.5 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                <span class="flex items-center gap-2">
+                  <input type="radio" name="style" data-track-field="style" value={k} checked={k === DEFAULT_FOOD_INPUT.style} class="radio radio-primary radio-sm" />
+                  <span class="text-sm font-semibold leading-tight">{label}</span>
+                </span>
+                <span class="mt-1 pl-6 text-xs text-base-content/60">{T.styleHelp[k]}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="grid gap-4 2xs:grid-cols-2">
+        <label class="form-control">
+          <span class="label-text mb-1.5 font-semibold">{T.form.hours}</span>
+          <select name="hours" data-track-field="hours" class="select select-bordered w-full">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((h) => (
+              <option value={h} selected={h === DEFAULT_FOOD_INPUT.hours}>{T.form.hour(h)}</option>
+            ))}
+          </select>
+        </label>
+        <label class="form-control">
+          <span class="label-text mb-1.5 font-semibold">{T.form.time}</span>
+          <select name="time" data-track-field="time" class="select select-bordered w-full">
+            {Object.entries(T.times).map(([k, label]) => (
+              <option value={k} selected={k === DEFAULT_FOOD_INPUT.time}>{label}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div class="grid gap-3">
+        <label class="flex cursor-pointer items-center gap-3">
+          <input type="checkbox" name="alcohol" data-track-field="alcohol" checked={DEFAULT_FOOD_INPUT.alcohol} class="checkbox checkbox-primary checkbox-sm" />
+          <span>{T.form.alcohol}</span>
+        </label>
+        <label class="flex cursor-pointer items-center gap-3" data-starters>
+          <input type="checkbox" name="starters" checked={DEFAULT_FOOD_INPUT.starters} class="checkbox checkbox-primary checkbox-sm" />
+          <span>{T.form.starters}</span>
+        </label>
+      </div>
+    </form>
+
+    <div id="print-area" class="rounded-box border border-base-300 bg-base-200/50 p-5 sm:p-6" aria-live="polite">
+      <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl font-bold tracking-tight">{T.form.resultTitle}</h2>
+          <p id="food-summary" class="text-sm text-base-content/70">{summaryLine(result, locale)}</p>
+        </div>
+        <button type="button" id="food-print" data-umami-event="tool-action" data-umami-event-tool="party-food-calculator" data-umami-event-action="print" data-umami-event-locale={loc} class="btn btn-ghost btn-sm no-print">{T.form.print}</button>
+      </div>
+      <div role="tablist" class="tabs tabs-boxed no-print mb-5 inline-flex bg-base-300/50">
+        <button type="button" role="tab" class="tab tab-active" aria-selected="true" aria-controls="food-courses" data-tab="courses" data-umami-event="tool-action" data-umami-event-tool="party-food-calculator" data-umami-event-action="tab-courses" data-umami-event-locale={loc}>{T.form.tabCourses}</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="food-shopping" data-tab="shopping" data-umami-event="tool-action" data-umami-event-tool="party-food-calculator" data-umami-event-action="tab-shopping" data-umami-event-locale={loc}>{T.form.tabShopping}</button>
+      </div>
+      <div id="food-courses" role="tabpanel" set:html={renderCourses(result, locale)} />
+      <div id="food-shopping" role="tabpanel" hidden set:html={renderShopping(result, locale)} />
+      <p class="mt-6 border-t border-base-300 pt-4 text-sm leading-relaxed text-base-content/70">
+        <slot />
+      </p>
+    </div>
+  </section>
+
+<style is:global>
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    #print-area,
+    #print-area * {
+      visibility: visible;
+    }
+    #print-area {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      border: 0;
+      background: white;
+      color: black;
+    }
+    #print-area .no-print {
+      display: none !important;
+    }
+    #print-area [role="tabpanel"][hidden] {
+      display: block !important;
+      margin-top: 2rem;
+    }
+  }
+</style>
+
+<script>
+  import { calculateFoodFor } from "../../../utils/tools/portionsLocale.mjs";
+  import { renderCourses, renderShopping, summaryLine } from "./foodView.js";
+  import { localeFromPath } from "../../../i18n/locales.mjs";
+
+  const locale = localeFromPath(location.pathname);
+  const form = document.getElementById("food-form") as HTMLFormElement | null;
+  const courses = document.getElementById("food-courses");
+  const shopping = document.getElementById("food-shopping");
+  const summary = document.getElementById("food-summary");
+  const starters = form?.querySelector<HTMLElement>("[data-starters]");
+
+  function read() {
+    const fd = new FormData(form!);
+    return {
+      adults: fd.get("adults"),
+      kids: fd.get("kids"),
+      style: fd.get("style"),
+      hours: fd.get("hours"),
+      time: fd.get("time"),
+      alcohol: fd.get("alcohol") === "on",
+      starters: fd.get("starters") === "on",
+    };
+  }
+
+  function update() {
+    if (!form || !courses || !shopping || !summary) return;
+    const r = calculateFoodFor(read(), locale);
+    courses.innerHTML = renderCourses(r, locale);
+    shopping.innerHTML = renderShopping(r, locale);
+    summary.textContent = summaryLine(r, locale);
+    if (starters) {
+      const meal = r.input.style === "buffet" || r.input.style === "seated";
+      starters.classList.toggle("opacity-50", !meal);
+      starters.querySelector("input")!.disabled = !meal;
+    }
+  }
+
+  form?.addEventListener("input", update);
+  form?.addEventListener("change", update);
+  form?.addEventListener("submit", (e) => e.preventDefault());
+
+  document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const which = tab.dataset.tab;
+      document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle("tab-active", on);
+        t.setAttribute("aria-selected", String(on));
+      });
+      if (courses) courses.hidden = which !== "courses";
+      if (shopping) shopping.hidden = which !== "shopping";
+    });
+  });
+
+  document.getElementById("food-print")?.addEventListener("click", () => window.print());
+</script>

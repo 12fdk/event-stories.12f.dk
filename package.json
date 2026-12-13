@@ -10,7 +10,7 @@
     "build:prod": "NODE_ENV=production astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --test 'src/utils/*.test.mjs' 'src/utils/tools/*.test.mjs'"
+    "test": "node --test 'src/utils/*.test.mjs' 'src/utils/tools/*.test.mjs' 'src/i18n/*.test.mjs' 'src/plugins/*.test.mjs'"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

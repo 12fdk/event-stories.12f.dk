@@ -5,34 +5,34 @@ import FacebookLogo from "./svgs/facebook";
 import TwitterLogo from "./svgs/twitter";
 import { withBase } from "../../utils/basePath";
 import { motion } from "framer-motion";
+import LanguageSwitcher from "../languageSwitcher";
+import { t } from "../../i18n/ui";
+import { homePath } from "../../i18n/locales.mjs";
 
-// Sister apps from the same developer. Plain links with descriptive anchors,
-// rendered in the static HTML of every page, so readers and crawlers can find
-// the other 12f apps. #151 (12fdk/home-stories.12f.dk)
-const MORE_APPS = [
-  { title: "Home Stories – renovation planner & budget tracker", href: "https://home-stories.12f.dk/" },
-  { title: "Travel Stories – trip planner & travel journal", href: "https://travel-stories.12f.dk/" },
-  { title: "Bike Stories – bike maintenance log", href: "https://bike-stories.12f.dk/" },
-];
+// Sister apps from the same developer (ui.footer.moreAppsList). Plain links
+// with descriptive anchors, rendered in the static HTML of every page, so
+// readers and crawlers can find the other 12f apps. #151 (12fdk/home-stories.12f.dk)
 
 function Footer() {
   const {
     name,
     logo,
     footer: { links, legalLinks, socials },
+    locale,
   } = useContext(ConfigContext)!;
+  const ui = t(locale);
 
   const legal = [
     legalLinks.termsAndConditions && {
-      title: "Terms & conditions",
+      title: ui.footer.terms,
       href: "/terms-and-conditions",
     },
     legalLinks.privacyPolicy && {
-      title: "Privacy policy",
+      title: ui.footer.privacy,
       href: "/privacy-policy",
     },
     legalLinks.cookiesPolicy && {
-      title: "Cookies policy",
+      title: ui.footer.cookies,
       href: "/cookies-policy",
     },
   ].filter(Boolean) as { title: string; href: string }[];
@@ -48,7 +48,7 @@ function Footer() {
       >
         <div className="flex flex-col justify-between gap-10 md:flex-row">
           <div className="max-w-xs">
-            <a href="/" className="flex items-center gap-2">
+            <a href={homePath(locale)} className="flex items-center gap-2">
               <img
                 className="h-10 rounded-[22%]"
                 src={withBase(logo)}
@@ -61,8 +61,7 @@ function Footer() {
               </span>
             </a>
             <p className="mt-4 text-sm text-base-content/60">
-              The party planner that keeps every guest, every euro, and every
-              moment in one place.
+              {ui.footer.tagline}
             </p>
             {(socials?.facebook || socials?.instagram || socials?.twitter) && (
               <div className="mt-5 flex items-center gap-3 text-base-content/70">
@@ -86,21 +85,22 @@ function Footer() {
           </div>
 
           <nav className="flex flex-col gap-3">
-            <p className="tick-label text-base-content/45">On this page</p>
-            {links.map(({ title, href }) => (
+            <p className="tick-label text-base-content/45">{ui.footer.onThisPage}</p>
+            {links.map(({ title, href, hrefLang }) => (
               <a
                 key={href}
                 className="w-fit text-base-content/75 transition-colors hover:text-primary"
                 href={href}
+                hrefLang={hrefLang}
               >
                 {title}
               </a>
             ))}
           </nav>
 
-          <nav className="flex max-w-xs flex-col gap-3" aria-label="More apps from 12f">
-            <p className="tick-label text-base-content/45">More apps from 12f</p>
-            {MORE_APPS.map(({ title, href }) => (
+          <nav className="flex max-w-xs flex-col gap-3" aria-label={ui.footer.moreApps}>
+            <p className="tick-label text-base-content/45">{ui.footer.moreApps}</p>
+            {ui.footer.moreAppsList.map(({ title, href }) => (
               <a
                 key={href}
                 className="w-fit text-base-content/75 transition-colors hover:text-primary"
@@ -114,8 +114,9 @@ function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-base-300 pt-6 text-sm text-base-content/55 sm:flex-row sm:items-center">
           <p className="m-0">
-            All rights reserved © {new Date().getFullYear()} {name}
+            {ui.footer.rights(new Date().getFullYear(), name)}
           </p>
+          <LanguageSwitcher variant="inline" />
           {legal.length > 0 && (
             <div className="flex flex-wrap gap-x-5 gap-y-2">
               {legal.map(({ title, href }) => (

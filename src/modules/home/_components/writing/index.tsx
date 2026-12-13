@@ -1,11 +1,17 @@
 import { motion } from "framer-motion";
 import type { BlogTeaser } from "../../../../content/blog";
+import { useUi } from "../../../../i18n/useUi";
+import { useContext } from "react";
+import { ConfigContext } from "../../../../utils/configContext";
+import { localizePath } from "../../../../i18n/locales.mjs";
 
 interface Props {
   posts: BlogTeaser[];
 }
 
 function WritingSection({ posts }: Props) {
+  const ui = useUi();
+  const locale = useContext(ConfigContext)?.locale;
   if (!posts.length) return null;
 
   return (
@@ -17,17 +23,17 @@ function WritingSection({ posts }: Props) {
         <div>
           <p className="tick-label m-0 flex items-center gap-3 text-base-content/50">
             <span className="inline-block h-0.5 w-8 bg-primary" />
-            Writing
+            {ui.home.writingLabel}
           </p>
           <h2 className="mb-3 mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tightest md:text-4xl">
-            What we've written
+            {ui.home.writingTitle}
           </h2>
         </div>
         <a
-          href="/blog/"
+          href={localizePath("/blog/", locale)}
           className="tick-label shrink-0 border-b-2 border-primary pb-1 text-base-content transition-colors hover:text-primary"
         >
-          All posts
+          {ui.home.allPosts}
         </a>
       </div>
 
@@ -46,11 +52,11 @@ function WritingSection({ posts }: Props) {
             className="m-0 p-0"
           >
             <a
-              href={`/blog/${post.slug}/`}
+              href={post.href ?? `/blog/${post.slug}/`}
               className="group flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:gap-8"
             >
               <span className="tick-label shrink-0 text-base-content/40 md:w-40">
-                {post.date} · {post.minutes} min
+                {post.date} · {ui.home.minutesShort(post.minutes)}
               </span>
               <span className="flex-1">
                 <span className="block font-display text-xl font-bold tracking-tight text-base-content transition-colors group-hover:text-primary md:text-2xl">

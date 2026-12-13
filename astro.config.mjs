@@ -1,40 +1,46 @@
 import { defineConfig } from "astro/config";
-import fs from "node:fs";
-import path from "node:path";
 import react from "@astrojs/react";
 import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 import { rehypeInlineCta } from "./src/plugins/rehype-inline-cta.mjs";
+import cleanHtml from "./src/plugins/clean-html.mjs";
+import { readBlogEntries } from "./src/i18n/contentScan.mjs";
+import { blogPostPath, buildTranslationIndex, hreflangLinks } from "./src/i18n/translations.mjs";
+import { DEFAULT_LOCALE, LOCALES, localizePath } from "./src/i18n/locales.mjs";
 
 const SITE = "https://event-stories.12f.dk";
-const BLOG_DIR = "src/content/blog";
+const blogEntries = readBlogEntries();
+const translations = buildTranslationIndex(blogEntries);
 
 /**
- * lastmod per blog post, read from its own frontmatter (updatedDate if it has
- * one, else publishDate). A date is only emitted when we actually know it —
- * never guessed, never in the future.
+ * lastmod per blog post (every language), read from its own frontmatter
+ * (updatedDate if it has one, else publishDate). A date is only emitted when
+ * we actually know it — never guessed, never in the future.
  */
 function blogLastmod() {
   const dates = new Map();
   const today = new Date();
 
-  for (const file of fs.readdirSync(BLOG_DIR)) {
-    if (!file.endsWith(".md")) continue;
-    const raw = fs.readFileSync(path.join(BLOG_DIR, file), "utf8");
-    const stamp = (
-      raw.match(/^updatedDate:\s*(\S+)/m)?.[1] ??
-      raw.match(/^publishDate:\s*(\S+)/m)?.[1]
-    )?.replace(/['"]/g, "");
+  for (const entry of blogEntries) {
+    const stamp = entry.updatedDate ?? entry.publishDate;
     if (!stamp) continue;
-
     const date = new Date(stamp);
     if (Number.isNaN(date.valueOf()) || date > today) continue;
-    dates.set(`${SITE}/blog/${file.replace(/\.md$/, "")}/`, date);
+    dates.set(new URL(blogPostPath(entry.slug), SITE).href, { date, locale: entry.locale });
   }
   return dates;
 }
 
 const postDates = blogLastmod();
+
+/** The newest post date of a locale (its blog index changes when that post does). */
+function newestPost(locale) {
+  const dates = [...postDates.values()].filter((d) => d.locale === locale).map((d) => d.date.valueOf());
+  return dates.length ? new Date(Math.max(...dates)) : null;
+}
+const blogIndexes = new Map(
+  LOCALES.map((l) => [new URL(localizePath("/blog/", l), SITE).href, l]),
+);
 
 // https://astro.build/config
 export default defineConfig({
@@ -85,7 +91,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes("/app/") && !page.includes("/404") && !page.endsWith("/go/"),
       serialize(item) {
-        if (item.url === `${SITE}/`) {
+        if (item.url === `${SITE}/` || LOCALES.some((l) => l !== DEFAULT_LOCALE && item.url === `${SITE}/${l}/`)) {
           item.priority = 1.0;
           item.changefreq = "weekly";
         }
@@ -100,15 +106,22 @@ export default defineConfig({
 
         const lastmod = postDates.get(item.url);
         if (lastmod) {
-          item.lastmod = lastmod.toISOString();
-        } else if (item.url === `${SITE}/blog/` && postDates.size > 0) {
+          item.lastmod = lastmod.date.toISOString();
+        } else if (blogIndexes.has(item.url)) {
           // The index changes when its newest post does.
-          item.lastmod = new Date(
-            Math.max(...[...postDates.values()].map((d) => d.valueOf())),
-          ).toISOString();
+          const newest = newestPost(blogIndexes.get(item.url));
+          if (newest) item.lastmod = newest.toISOString();
         }
+
+        // hreflang alternates (xhtml:link), only for pages that exist in more
+        // than one language — the same index the pages' <link hreflang> use.
+        const links = hreflangLinks(translations, new URL(item.url).pathname, SITE);
+        if (links.length) item.links = links.map((l) => ({ lang: l.hreflang, url: l.href }));
         return item;
       },
     }),
+    // Last: strip React's stray NUL bytes from dist/**/*.html and fail the
+    // build on any other corrupted HTML (issue #86).
+    cleanHtml(),
   ],
 });

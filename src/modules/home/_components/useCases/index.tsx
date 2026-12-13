@@ -1,12 +1,14 @@
 import { motion } from "framer-motion";
 import { useContext } from "react";
 import { ConfigContext } from "../../../../utils/configContext";
+import { useUi } from "../../../../i18n/useUi";
 import SectionHeading from "../../../../components/sectionHeading";
 
 function UseCases() {
   const {
     home: { useCases },
   } = useContext(ConfigContext)!;
+  const ui = useUi();
   if (!useCases) return null;
 
   return (
@@ -16,7 +18,7 @@ function UseCases() {
     >
       <div className="mx-auto max-w-screen-lg px-4 py-20 md:py-28">
         <SectionHeading
-          label="On the guest list"
+          label={ui.home.useCasesLabel}
           title={useCases.title}
           subtitle={useCases.subtitle}
         />

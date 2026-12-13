@@ -1,0 +1,253 @@
+---
+/**
+ * French version of /tools/party-food-calculator/ (issue #83). Same engine,
+ * metric quantities and French copy from src/utils/tools/portionsLocale.mjs.
+ * Pair registered in PAGE_TRANSLATIONS["tools/party-food-calculator"].
+ */
+import ToolLayout from "../../../layouts/ToolLayout.astro";
+import ToolCTA from "../../../components/tools/ToolCTA.astro";
+import FoodCalculator from "../../../components/tools/food/FoodCalculator.astro";
+import { calculateFoodFor, fmtFor, itemOf, quickFacts } from "../../../utils/tools/portionsLocale.mjs";
+import { t } from "../../../i18n";
+
+const LOCALE = "fr";
+const SLUG = "fr/tools/calcul-quantite-nourriture-par-personne";
+const path = "/fr/tools/calcul-quantite-nourriture-par-personne/";
+const pageUrl = new URL(path, Astro.site).href;
+const modifiedTime = "2026-12-13T00:00:00.000Z";
+const ui = t(LOCALE);
+const f = (n: number) => fmtFor(n, LOCALE);
+
+const q20 = quickFacts(20, LOCALE);
+const q50 = quickFacts(50, LOCALE);
+const quick = [20, 30, 50, 100].map((n) => quickFacts(n, LOCALE));
+
+// Exemple : un anniversaire de 4 heures, buffet, 26 adultes + 4 enfants.
+const ex = calculateFoodFor({ adults: 26, kids: 4, style: "buffet", hours: 4, time: "meal", alcohol: true, starters: true }, LOCALE);
+const exv = (id: string) => itemOf(ex, id)!;
+
+const faq = [
+  {
+    question: "Quelle quantité de nourriture par personne pour un buffet ?",
+    answer:
+      "Par adulte : 200 g de viande crue sans os (environ 150 g cuite), 60 g de riz ou de pâtes crus, 150 g de légumes, de la salade verte, un petit pain et une part de dessert. Cela fait environ 650 g de nourriture prête par personne, sans compter l'apéritif. Les enfants de moins de 10 ans mangent la moitié du salé, mais comptent en entier pour le dessert et les boissons.",
+  },
+  {
+    question: "Combien de pièces par personne pour un apéritif dînatoire ?",
+    answer:
+      "10 pièces par adulte pour un apéritif dînatoire de trois heures, dont 2 copieuses (brochettes, mini-burgers), puis 2 de plus par heure supplémentaire. Si un repas suit, 5 pièces par adulte suffisent. L'après-midi, entre deux repas, comptez 6 pièces salées et 2 sucrées.",
+  },
+  {
+    question: "Combien de viande par personne ?",
+    answer:
+      "200 g de viande ou de volaille crue sans os par adulte quand il y a des accompagnements. Avec os, 300 g. Avec deux viandes, partagez les 200 g entre les deux. Pour un barbecue où la viande est le plat principal, prévoyez plutôt 250 à 300 g.",
+  },
+  {
+    question: "Quelle quantité de nourriture pour 50 personnes ?",
+    answer: `Pour un buffet de 50 adultes : ${f(q50.meat)} kg de viande crue sans os (marge de 10 % comprise), ${f(q50.starch)} kg de riz ou de pâtes crus, ${f(q50.veg)} kg de légumes, ${q50.lettuce} salades, 50 petits pains et ${q50.cake}. En apéritif dînatoire, comptez ${f(q50.bites)} pièces.`,
+  },
+  {
+    question: "Combien de bouteilles de vin pour 50 personnes ?",
+    answer: `Une bouteille pour deux adultes sur une soirée de trois heures, soit ${q50.wine} bouteilles pour 50. Une bouteille donne 5 à 6 verres, mais tout le monde ne boit pas que du vin. Prévoyez aussi au moins une boisson sans alcool par personne et ${f(q50.ice)} kg de glaçons.`,
+  },
+  {
+    question: "Les enfants comptent-ils pour une demi-part ?",
+    answer:
+      "Pour le salé, oui : un enfant de moins de 10 ans mange environ la moitié d'un adulte. Pour le gâteau, les jus, les glaçons, les assiettes et les gobelets, comptez-le en entier.",
+  },
+  {
+    question: "Combien de glaçons prévoir pour une fête ?",
+    answer:
+      "Un demi-kilo par invité, acheté le matin même. S'il fait chaud et que les boissons restent dans la glace toute la soirée, prévoyez plutôt 1 kg par personne.",
+  },
+];
+
+const webApp = {
+  "@type": "WebApplication",
+  "@id": `${pageUrl}#app`,
+  name: "Calcul des quantités de nourriture par personne",
+  url: pageUrl,
+  description:
+    "Calcule la nourriture, les boissons, les glaçons et la vaisselle jetable à acheter pour une fête, selon le nombre d'adultes et d'enfants, le type de réception et sa durée.",
+  applicationCategory: "LifestyleApplication",
+  operatingSystem: "Any",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  publisher: { "@type": "Organization", name: "12f", url: "https://www.12f.dk" },
+};
+---
+
+<ToolLayout
+  title="Calcul quantité nourriture par personne : buffet et apéritif dînatoire"
+  description="Combien de pièces, de viande, de pain, de vin et de glaçons par personne ? Indiquez adultes, enfants et type de réception : vous obtenez les quantités et la liste de courses."
+  crumbs={[
+    { name: ui.tool.breadcrumb, href: "/tools/" },
+    { name: "Calcul des quantités par personne", href: path },
+  ]}
+  faq={faq}
+  schemaNodes={[webApp]}
+  modifiedTime={modifiedTime}
+>
+  <header class="mb-8">
+    <h1 class="font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+      Calculer la quantité de nourriture par personne
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-base-content/85 md:text-xl" data-speakable>
+      Pour 20 adultes, prévoyez environ {f(q20.bites)} pièces si l'apéritif dînatoire est le repas, ou
+      {f(q20.meat)} kg de viande crue et les accompagnements pour un buffet. Pour 50 invités, c'est
+      {f(q50.bites)} pièces ou {f(q50.meat)} kg de viande. Indiquez votre nombre d'invités ci-dessous pour
+      chaque plat, chaque boisson et chaque sac de glaçons.
+    </p>
+  </header>
+
+  <ToolCTA
+    slug={SLUG}
+    placement="top"
+    compact
+    heading="Vous organisez toute la fête ?"
+    body="Event Stories garde la liste des invités, les réponses, les tâches et le programme du jour J sur votre iPhone."
+  />
+
+  <FoodCalculator>
+    La <span class="text-primary">marge</span>, ce sont les 10 % en plus sur les plats qui partent en
+    premier sur un buffet ou un apéritif dînatoire. Un dîner assis n'en a pas.
+    <a href="#d-ou-viennent-les-chiffres" class="text-primary hover:underline">D'où viennent les chiffres</a>
+  </FoodCalculator>
+
+  <div class="mt-10">
+    <ToolCTA
+      slug={SLUG}
+      placement="result"
+      heading="La liste est prête. Place à la fête."
+      body="Ajoutez chaque plat comme tâche dans Event Stories, notez qui apporte quoi, suivez qui a répondu et construisez le programme du jour J, pour que le four, les glaçons et le toast aient chacun leur heure."
+    />
+  </div>
+
+  <article class="prose prose-lg mt-14 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-h2:text-3xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+    <h2 id="reponses-rapides">Quantités pour 20, 30, 50 ou 100 personnes</h2>
+    <p>
+      Adultes seulement, une réception de trois heures avec alcool. La première colonne vaut pour un
+      apéritif dînatoire. Le reste est un buffet, avec la marge de 10 % déjà ajoutée à la viande et au riz.
+    </p>
+  </article>
+  <div class="not-prose mt-4 overflow-x-auto rounded-box border border-base-300">
+    <table class="table table-sm min-w-[44rem] tabular-nums">
+      <thead>
+        <tr class="text-base-content/70">
+          <th scope="col">Invités</th>
+          <th scope="col">Pièces apéritif</th>
+          <th scope="col">Viande crue, buffet</th>
+          <th scope="col">Riz ou pâtes crus</th>
+          <th scope="col">Légumes</th>
+          <th scope="col">Salade</th>
+          <th scope="col">Dessert</th>
+          <th scope="col">Boissons</th>
+          <th scope="col">Glaçons</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          quick.map((q) => (
+            <tr>
+              <th scope="row" class="font-display text-base">{q.n}</th>
+              <td>{f(q.bites)}</td>
+              <td>{f(q.meat)} kg</td>
+              <td>{f(q.starch)} kg</td>
+              <td>{f(q.veg)} kg</td>
+              <td>{q.lettuce} salades</td>
+              <td>{q.cake}</td>
+              <td>{q.alcohol} verres ou {q.wine} bouteilles de vin</td>
+              <td>{f(q.ice)} kg</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <article class="prose prose-lg mt-12 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-h2:text-3xl prose-h3:text-xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+    <h2 id="d-ou-viennent-les-chiffres">D'où viennent les chiffres</h2>
+    <img
+      src="/blog/how-much-food-per-person-for-a-party-img1.webp"
+      alt="Un plateau de fromages, raisins, olives, pain et légumes sur un îlot de cuisine en bois"
+      width="1024"
+      height="768"
+      loading="lazy"
+      decoding="async"
+      class="rounded-xl"
+    />
+    <p>Le calculateur applique des repères par personne, en grammes et en litres :</p>
+    <ul>
+      <li><strong>Apéritif dînatoire :</strong> 10 pièces par adulte, dont 2 copieuses, avec 60 g de fromage, 90 g de crudités ou de fruits et 60 ml de dips et tartinades.</li>
+      <li><strong>Apéritif avant un repas :</strong> 5 pièces par adulte. Sinon, on se remplit de toasts et on touche à peine au plat.</li>
+      <li><strong>Entre deux repas :</strong> 6 pièces salées, 2 sucrées et une part de gâteau. Vos invités ont déjà mangé.</li>
+      <li><strong>Buffet ou dîner assis :</strong> 200 g de viande crue sans os par adulte (environ 150 g cuite), 60 g de riz ou de pâtes crus (ou 200 g de pommes de terre), 150 g de légumes, une salade pour 6 adultes, un petit pain et un dessert.</li>
+      <li><strong>Enfants de moins de 10 ans :</strong> la moitié du salé, dessert et boissons en entier.</li>
+      <li><strong>Boissons :</strong> 2 verres d'alcool par adulte jusqu'à trois heures, un de plus par heure supplémentaire. Une bouteille de vin pour deux adultes. Au moins une boisson sans alcool chacun, et un demi-kilo de glaçons par invité.</li>
+      <li><strong>Réceptions longues :</strong> les portions couvrent environ trois heures. Au-delà, le calculateur ajoute 2 pièces par adulte et par heure sur un apéritif dînatoire.</li>
+    </ul>
+    <p>
+      Un apéritif à l'heure du dîner, c'est le dîner, quoi qu'en dise l'invitation. Choisissez
+      « Apéritif seulement » avec « À l'heure d'un repas » et le calculateur compte les 10 pièces.
+    </p>
+
+    <h2>La marge de 10 %</h2>
+    <p>
+      Sur un buffet, chacun se sert et les plats préférés partent en premier. Le calculateur ajoute donc
+      environ 10 % sur ces plats seulement : la viande, le riz ou les pâtes, les pièces copieuses et les
+      dips. Il ne gonfle pas tout. Un dîner assis n'a pas de marge, puisque chaque assiette est déjà
+      portionnée.
+    </p>
+    <p>
+      Faites les courses pour ceux qui ont dit oui, vous compris. Un « peut-être » n'est pas une assiette.
+      Si les réponses arrivent encore, relancez vos invités une semaine avant et refaites le calcul.
+    </p>
+
+    <h2>Un exemple : 30 personnes, buffet, quatre heures</h2>
+    <p>
+      Un anniversaire dans le jardin, de 16 h à 20 h. 26 adultes ont dit oui, les deux hôtes compris, plus
+      4 enfants de moins de 10 ans. Apéritif à l'arrivée, puis buffet, avec bière et vin. Les enfants
+      comptent pour deux adultes dans le salé : le calcul tourne sur {f(ex.adultEq)} personnes, et sur 30
+      pour le gâteau et les glaçons.
+    </p>
+    <ul>
+      <li><strong>Apéritif :</strong> {f(exv("starters").qty)} pièces (5 chacun) et {f(exv("cheese").qty)} kg de fromage.</li>
+      <li><strong>Viande :</strong> {f(exv("protein").qty)} kg crue sans os, plus {f(exv("protein").extra)} kg de marge. Pour du poulet avec os, prenez le chiffre « avec os » du résultat.</li>
+      <li><strong>Accompagnements :</strong> {f(exv("starch").qty + exv("starch").extra)} kg de riz ou de pâtes crus, {f(exv("veg").qty)} kg de légumes, {exv("salad").qty} salades et {exv("rolls").qty} petits pains.</li>
+      <li><strong>Dessert :</strong> {exv("dessert").note}, pour 30.</li>
+      <li><strong>Boissons :</strong> quatre heures, c'est une heure de plus que trois, donc 3 verres par adulte : {exv("alcohol").qty} verres, ou {exv("wine").qty} bouteilles si tout était du vin. Plus {exv("na").qty} boissons sans alcool, {f(exv("juice").qty)} l de jus pour les enfants et {f(exv("ice").qty)} kg de glaçons.</li>
+    </ul>
+    <p>
+      Ensuite, le calendrier. La viande et les légumes la veille, le pain et les glaçons le matin même. Le
+      gâteau se commande quelques jours avant chez le pâtissier.
+    </p>
+  </article>
+
+  <figure class="not-prose mt-12 grid items-center gap-6 rounded-box border border-base-300 bg-base-200/60 p-6 sm:grid-cols-[180px_1fr] sm:p-8">
+    <img
+      src="/screenshots/schedule.webp"
+      alt="L'écran programme d'Event Stories sur iPhone, avec le jour de la fête planifié dans l'ordre"
+      width="1206"
+      height="2622"
+      loading="lazy"
+      decoding="async"
+      class="mx-auto w-40 rounded-xl border border-base-300 shadow-sm sm:w-full"
+    />
+    <figcaption class="leading-relaxed text-base-content/80">
+      <span class="block font-display text-xl font-bold tracking-tight text-base-content">Le repas a aussi son horaire</span>
+      Glaçons à 15 h, four allumé à 16 h 30, salade assaisonnée à 17 h 45. Dans Event Stories, vous mettez
+      chacun au programme du jour J et les courses en tâches, et ceux qui vous aident voient ce qui vient
+      ensuite.
+    </figcaption>
+  </figure>
+
+  <div slot="after" class="mt-14">
+    <ToolCTA
+      slug={SLUG}
+      placement="end"
+      compact
+      heading="La liste des invités et la liste de courses, ensemble"
+      body="Suivez les réponses et les régimes alimentaires de chaque invité, et cochez la liste de courses au fil des achats."
+    />
+  </div>
+</ToolLayout>

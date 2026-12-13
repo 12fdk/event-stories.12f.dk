@@ -6,6 +6,9 @@ import { useContext, useState } from "react";
 import { ConfigContext } from "../../utils/configContext";
 import { withBase } from "../../utils/basePath";
 import ThemeSwitcher from "./themeSwitcher";
+import LanguageSwitcher from "../languageSwitcher";
+import { t } from "../../i18n/ui";
+import { homePath } from "../../i18n/locales.mjs";
 
 function Navbar() {
   const {
@@ -15,7 +18,9 @@ function Navbar() {
     topNavbar,
     googlePlayLink,
     appStoreLink,
+    locale,
   } = useContext(ConfigContext)!;
+  const ui = t(locale);
 
   const [isMobileNavVisible, setIsMobileNavVisible] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -54,12 +59,13 @@ function Navbar() {
           )}
         />
         <div className="navbar-start">
-          <a href="/" className="flex items-center">
+          <a href={homePath(locale)} className="flex items-center">
             <img className="h-12 rounded-[22%]" src={withBase(logo)} alt={`${name} logo`} width={48} height={48} />
             <span className="mx-1.5 font-display text-lg font-semibold tracking-tight md:text-xl">{name}</span>
           </a>
         </div>
         <div className="navbar-end md:hidden">
+          <LanguageSwitcher variant="menu" />
           {showThemeSwitch && <ThemeSwitcher />}
           <MenuToggle
             toggle={() => setIsMobileNavVisible((current) => !current)}
@@ -68,12 +74,14 @@ function Navbar() {
         </div>
         <div className="navbar-end hidden font-semibold md:flex">
           <ul className="flex gap-4 px-1 items-center">
+            <LanguageSwitcher variant="menu" asListItem align="start" />
             {showThemeSwitch && <li><ThemeSwitcher /></li>}
-            {topNavbar.links.map(({ title, href }, index) => (
+            {topNavbar.links.map(({ title, href, hrefLang }, index) => (
               <li key={index}>
                 <a
                   className="text-sm whitespace-nowrap link link-hover"
                   href={href}
+                  hrefLang={hrefLang}
                 >
                   {title}
                 </a>
@@ -92,11 +100,12 @@ function Navbar() {
         listClassName="absolute bg-base-100 top-20 shadow-lg rounded-b-lg w-full px-4 flex flex-col gap-2 md:hidden"
         isVisible={isMobileNavVisible}
       >
-        {topNavbar.links.map(({ title, href }, index) => (
+        {topNavbar.links.map(({ title, href, hrefLang }, index) => (
           <motion.a
             key={index}
             className="btn btn-ghost w-full"
             href={href}
+            hrefLang={hrefLang}
             variants={{
               show: { x: 0 },
               hidden: { x: "-100%" },
@@ -115,14 +124,14 @@ function Navbar() {
           {googlePlayLink && (
             <li className="mb-2">
               <a data-umami-event="playstore-click" data-umami-event-placement="nav" href={googlePlayLink} target="_blank" rel="noopener noreferrer">
-                <img className="h-12" src={withBase("/stores/google-play.svg")} alt="Download on Google Play" width={144} height={48} />
+                <img className="h-12" src={withBase("/stores/google-play.svg")} alt={ui.appStore.playBadgeAlt} width={144} height={48} />
               </a>
             </li>
           )}
           {appStoreLink && (
             <li className="mb-2">
               <a data-umami-event="appstore-click" data-umami-event-placement="nav" href={appStoreLink} target="_blank" rel="noopener noreferrer">
-                <img className="h-12" src={withBase("/stores/app-store.svg")} alt="Download on App Store" width={144} height={48} />
+                <img className="h-12" src={withBase("/stores/app-store.svg")} alt={ui.appStore.menuBadgeAlt} width={144} height={48} />
               </a>
             </li>
           )}

@@ -46,6 +46,10 @@ const blog = defineCollection({
       })
       .optional(),
     relatedSlugs: z.array(z.string()).default([]),
+    // Translated posts only (src/content/blog/<locale>/<slug>.md): the slug of
+    // the English original, which links the two with hreflang and the
+    // language switcher. The locale comes from the folder, not frontmatter.
+    translationOf: z.string().optional(),
     // Mid-article App Store CTA knobs (src/plugins/rehype-inline-cta.mjs).
     // `inlineCta: false` turns the card off for one post, `inlineCtaAfter`
     // names the H2 to put it after, `inlineCtaText` replaces the sentence.

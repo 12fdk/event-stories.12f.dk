@@ -3,6 +3,7 @@ import { Fragment, useContext, useEffect, useState } from "react";
 import { ConfigContext } from "../../../../utils/configContext";
 import { withBase } from "../../../../utils/basePath";
 import AppStoreRating from "../../../../components/appStoreRating";
+import { useUi } from "../../../../i18n/useUi";
 
 const SCREENSHOT_INTERVAL = 3800;
 
@@ -75,6 +76,7 @@ function Header() {
     appStoreLink,
     home: { header },
   } = useContext(ConfigContext)!;
+  const ui = useUi();
 
   const [index, setIndex] = useState(0);
   const shots = header.screenshots;
@@ -110,7 +112,7 @@ function Header() {
             className="tick-label not-prose m-0 flex items-center gap-2.5 text-base-content/55"
           >
             <span aria-hidden="true" className="foil-tick" />
-            {header.eyebrow ?? "Party planner for iPhone"}
+            {header.eyebrow ?? ui.home.eyebrowFallback}
           </motion.p>
 
           <h1 className="mb-0 mt-5 font-display text-[2.6rem] font-semibold leading-[1.02] tracking-tightest md:text-[3.75rem]">
@@ -181,7 +183,7 @@ function Header() {
               >
                 <img
                   className="h-[52px]"
-                  alt="Download Event Stories on the App Store"
+                  alt={ui.appStore.heroBadgeAlt}
                   src={withBase("/stores/app-store.svg")}
                   width={156}
                   height={52}
@@ -192,7 +194,7 @@ function Header() {
               <a data-umami-event="playstore-click" data-umami-event-placement="hero" href={googlePlayLink} className="inline-flex">
                 <img
                   className="h-[52px]"
-                  alt="Get Event Stories on Google Play"
+                  alt={ui.appStore.playHeroBadgeAlt}
                   src={withBase("/stores/google-play.svg")}
                   width={156}
                   height={52}
@@ -231,7 +233,7 @@ function Header() {
                   <img
                     key={src}
                     src={withBase(src)}
-                    alt={`Event Stories on iPhone, screen ${shotIndex + 1}`}
+                    alt={ui.appStore.screenshotAlt(shotIndex + 1)}
                     className="iphone-screenshot absolute inset-0 transition-opacity duration-700"
                     style={{ opacity: shotIndex === index ? 1 : 0 }}
                     width={288}

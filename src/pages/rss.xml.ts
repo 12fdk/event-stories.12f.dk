@@ -1,11 +1,10 @@
 import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
+import { getPosts } from "../i18n/blog";
 import type { APIContext } from "astro";
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
-  );
+  // English posts only; translations (src/content/blog/<locale>/) stay out.
+  const posts = await getPosts("en");
 
   return rss({
     title: "Event Stories Blog — Party & Wedding Planning Guides",
