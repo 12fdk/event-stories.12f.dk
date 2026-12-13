@@ -56,7 +56,7 @@ function HowItWorks() {
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="[direction:ltr] md:px-8"
             >
-              <div className="tick-label text-foil">
+              <div className="tick-label text-foil-ink">
                 Step {String(index + 1).padStart(2, "0")}
               </div>
               <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-base-content md:text-3xl">

@@ -1,0 +1,194 @@
+---
+import ToolLayout from "../layouts/ToolLayout.astro";
+import ToolCTA from "../components/tools/ToolCTA.astro";
+import HubCard from "../components/hub/HubCard.astro";
+
+/**
+ * Hub: party planning (issue #78, batch 2). Curates the party posts, the
+ * tools and the use-case landing pages by party type, then the jobs every
+ * party shares (food, guests, timing, budget). The rules quoted here come
+ * from the linked pages; when one changes, check its line here. Weddings
+ * have their own hub (/weddings/).
+ */
+
+const SLUG = "parties";
+const path = "/parties/";
+const title = "Party Planning Guides and Free Tools — Event Stories";
+const description =
+  "Guides and free calculators for birthdays, baby showers, dinner parties and backyard parties: food amounts, RSVP turnout, a printable timeline and budgets.";
+
+type Link = { href: string; name: string; why: string; kind?: "tool" | "app" };
+const kinds: { id: string; title: string; intro: string; links: Link[] }[] = [
+  {
+    id: "birthdays",
+    title: "Birthday parties",
+    intro:
+      "A school-age kids' party runs about two hours and a first birthday about an hour and a half, timed after a nap. Expect 60 to 75% of invited children to come. A surprise needs everyone in place 45 minutes before the guest of honor, and one person who owns the cover story.",
+    links: [
+      { href: "/blog/first-birthday-party-checklist/", name: "First birthday party checklist", why: "Who to invite, what to feed, and a run of show that works around nap time." },
+      { href: "/blog/surprise-30th-birthday-party/", name: "Surprise 30th birthday party", why: "Keeping it secret, the arrival timing and the gift rule." },
+      { href: "/blog/plan-a-birthday-dinner/", name: "Plan a birthday dinner", why: "Who pays, a per-person budget, portions and an evening you can copy." },
+      { href: "/birthday-party-planner-app/", name: "Birthday party planner app", why: "Kids' parties, surprises and milestone dinners in Event Stories, and how it compares with invitation apps.", kind: "app" },
+    ],
+  },
+  {
+    id: "baby-showers",
+    title: "Baby showers",
+    intro:
+      "Most showers last two to three hours. Food before gifts, gifts before games keeps the afternoon flowing. Plan on 70 to 80% of invited guests coming, fewer if many live out of town.",
+    links: [
+      { href: "/blog/baby-shower-planning-guide/", name: "How to host a baby shower", why: "A step-by-step guide for first-time hosts, from the guest list to the day-of timeline." },
+      { href: "/baby-shower-planner-app/", name: "Baby shower planner app", why: "Co-hosts, the guest list, the wish list and the shower schedule in one plan.", kind: "app" },
+    ],
+  },
+  {
+    id: "dinner-parties",
+    title: "Dinner parties",
+    intro:
+      "Fix the time the main course hits the table and plan the cooking backwards from it. Leave a 15-minute buffer before the first guest, and do most of the cooking the day before so you can sit down.",
+    links: [
+      { href: "/blog/dinner-party-timeline/", name: "Dinner party timeline", why: "The kitchen schedule, worked backwards from the moment you sit down." },
+      { href: "/blog/plan-a-birthday-dinner/", name: "Birthday dinner, hour by hour", why: "A run of show for a dinner with a toast and a cake." },
+    ],
+  },
+  {
+    id: "outdoor",
+    title: "Backyard and outdoor parties",
+    intro:
+      "Build the rain plan while the sky is clear: book a dry room two weeks out, put up a canopy for light rain, and agree the lightning rule before the day, so the call follows a list.",
+    links: [
+      { href: "/blog/backyard-party-rain-plan/", name: "Backyard party rain plan", why: "The forecast rules, the canopy, the indoor room and the switch-day timeline." },
+    ],
+  },
+];
+
+const jobs: { id: string; title: string; intro: string; links: Link[] }[] = [
+  {
+    id: "food",
+    title: "How much food",
+    intro: "About 10 bites per adult for a grazing party, and half a portion for children under 10, full for cake.",
+    links: [
+      { href: "/tools/party-food-calculator/", name: "Party food calculator", why: "Food, drinks, ice and plates for your headcount and party style.", kind: "tool" },
+      { href: "/tools/catering-tray-calculator/", name: "Catering tray calculator", why: "How many half or full trays to order per dish.", kind: "tool" },
+      { href: "/blog/how-much-food-per-person-for-a-party/", name: "How much food per person", why: "The per-person chart, with totals for 12, 24 and 40 guests." },
+    ],
+  },
+  {
+    id: "guests",
+    title: "Who's coming",
+    intro: "A birthday or house party lands near 60% of the people invited. After the RSVP deadline and one follow-up, count silence as a no.",
+    links: [
+      { href: "/tools/rsvp-turnout-calculator/", name: "RSVP turnout calculator", why: "Forecast the headcount before invites go out and as replies come in.", kind: "tool" },
+      { href: "/blog/rsvp-no-shows/", name: "RSVP no-shows", why: "When to nudge, what to send, and when to stop waiting." },
+    ],
+  },
+  {
+    id: "timing",
+    title: "The day itself",
+    intro: "Pick one moment to fix (the cake, the reveal, the main course) and let everything else slide around it.",
+    links: [
+      { href: "/tools/party-timeline-generator/", name: "Party timeline generator", why: "A printable schedule from setup to cleanup for your party type and start time.", kind: "tool" },
+    ],
+  },
+  {
+    id: "budget",
+    title: "The budget",
+    intro: "Set one ceiling first, split it into categories, and keep 10 to 20% back for surprises.",
+    links: [
+      { href: "/blog/ultimate-event-budget-guide/", name: "Event budget planning guide", why: "From your first number to tracking every expense." },
+    ],
+  },
+];
+
+const label = (l: Link) => (l.kind === "tool" ? "Free tool: " : l.kind === "app" ? "In the app: " : "");
+
+const pageUrl = new URL(path, Astro.site).href;
+const allLinks = [...kinds, ...jobs]
+  .flatMap((s) => s.links)
+  .filter((l, i, a) => a.findIndex((x) => x.href === l.href) === i);
+const listNode = {
+  "@type": "ItemList",
+  "@id": `${pageUrl}#guides`,
+  name: "Party planning guides and tools",
+  itemListElement: allLinks.map((l, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: l.name,
+    url: new URL(l.href, Astro.site).href,
+  })),
+};
+---
+
+<ToolLayout
+  title={title}
+  description={description}
+  crumbs={[{ name: "Parties", href: path }]}
+  schemaNodes={[listNode]}
+  modifiedTime="2026-12-13"
+>
+  <header class="mb-10 max-w-3xl">
+    <h1 class="mb-4 font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+      Party planning: guides and free tools
+    </h1>
+    <p class="text-lg leading-relaxed text-base-content/80 md:text-xl" data-speakable>
+      Birthdays, baby showers, dinner parties and backyard parties. Find your party type for the
+      guides that cover it, then the four jobs every party shares: food, guests, the day's
+      schedule and the budget. Planning a wedding? It has <a href="/weddings/" class="text-primary hover:underline">its own hub</a>.
+    </p>
+  </header>
+
+  <nav aria-label="Party types" class="mb-12">
+    <ul class="flex flex-wrap gap-2 text-sm">
+      {[...kinds, { id: "every-party", title: "Every party" }].map((s) => (
+        <li>
+          <a href={`#${s.id}`} class="inline-flex rounded-full border border-base-300 px-3 py-1.5 hover:border-primary hover:text-primary">{s.title}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="space-y-14">
+    {kinds.map((s) => (
+      <section id={s.id} aria-labelledby={`${s.id}-h`} class="scroll-mt-28">
+        <h2 id={`${s.id}-h`} class="font-display text-3xl font-bold tracking-tight">{s.title}</h2>
+        <p class="mt-3 max-w-[65ch] text-lg leading-relaxed text-base-content/85">{s.intro}</p>
+        <ul class="mt-5 grid gap-3 md:grid-cols-2">
+          {s.links.map((l) => (
+            <li class={s.links.length === 1 ? "md:col-span-2" : undefined}>
+              <HubCard href={l.href} name={l.name} why={l.why} label={label(l).replace(/:\s*$/, "")} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <section id="every-party" aria-labelledby="every-party-h" class="mt-16 scroll-mt-28 rounded-box bg-base-200/60 p-5 sm:p-8">
+    <h2 id="every-party-h" class="font-display text-3xl font-bold tracking-tight">Every party: food, guests, timing, budget</h2>
+    <div class="mt-6 grid gap-8 md:grid-cols-2">
+      {jobs.map((j) => (
+        <div>
+          <h3 class="font-display text-xl font-bold">{j.title}</h3>
+          <p class="mt-1.5 leading-relaxed text-base-content/85">{j.intro}</p>
+          <ul class="mt-3 space-y-2">
+            {j.links.map((l) => (
+              <li>
+                <a href={l.href} class="font-semibold text-primary hover:underline">{label(l)}{l.name}</a>
+                <span class="text-base-content/80"> — {l.why}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="mt-14">
+    <ToolCTA
+      slug={SLUG}
+      placement="end"
+      heading="Plan the party on your iPhone"
+      body="Event Stories keeps the guest list with replies and allergy notes, the task list, the day's schedule, wish lists and your notes in one place, offline too. A party with up to 10 guests is free. A bigger list, the budget and sharing the plan with a co-host are Pro."
+    />
+  </div>
+</ToolLayout>

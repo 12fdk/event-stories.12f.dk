@@ -32,6 +32,8 @@ const templateConfig: TemplateConfig = {
       { href: "/#gallery", title: "Gallery" },
       { href: "/blog", title: "Blog" },
       { href: "/tools/", title: "Free tools" },
+      { href: "/weddings/", title: "Weddings" },
+      { href: "/parties/", title: "Parties" },
       { href: "/#faq", title: "FAQ" },
     ],
   },
@@ -42,8 +44,13 @@ const templateConfig: TemplateConfig = {
     hideGooglePlay: true,
     links: [
       { href: "/#features", title: "Features" },
-      { href: "/#use-cases", title: "Use cases" },
       { href: "/#how-it-works", title: "How it works" },
+      // The hubs take the place of the home's "Use cases" anchor in the top
+      // bar: they are the deep version of it (the footer keeps the anchor).
+      // Below lg the bar has no room for them; the phone menu and the footer
+      // always list them.
+      { href: "/weddings/", title: "Weddings", wideOnly: true },
+      { href: "/parties/", title: "Parties", wideOnly: true },
       { href: "/blog", title: "Blog" },
       { href: "/tools/", title: "Tools" },
       { href: "/#faq", title: "FAQ" },

@@ -79,7 +79,7 @@ function VideoDemo() {
                     "flex w-full items-center gap-4 rounded-box px-4 py-3 text-left transition-colors",
                     index === current
                       ? "bg-base-200 text-base-content"
-                      : "text-base-content/60 hover:bg-base-200/60 hover:text-base-content",
+                      : "text-base-content/70 hover:bg-base-200/60 hover:text-base-content",
                   )}
                 >
                   <span className="font-mono text-xs tracking-widest text-primary">

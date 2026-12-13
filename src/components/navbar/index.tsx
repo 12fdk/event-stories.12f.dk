@@ -76,8 +76,8 @@ function Navbar() {
           <ul className="flex gap-4 px-1 items-center">
             <LanguageSwitcher variant="menu" asListItem align="start" />
             {showThemeSwitch && <li><ThemeSwitcher /></li>}
-            {topNavbar.links.map(({ title, href, hrefLang }, index) => (
-              <li key={index}>
+            {topNavbar.links.map(({ title, href, hrefLang, wideOnly }, index) => (
+              <li key={index} className={wideOnly ? "hidden lg:list-item" : undefined}>
                 <a
                   className="text-sm whitespace-nowrap link link-hover"
                   href={href}
