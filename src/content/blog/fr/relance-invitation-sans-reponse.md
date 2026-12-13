@@ -6,7 +6,7 @@ keyword: "relance invitation"
 translationOf: "rsvp-no-shows"
 publishDate: 2026-12-13
 author: "Robert Jensen"
-authorBio: "Robert Jensen est le développeur d'Event Stories et a organisé sa part de fêtes : anniversaires, mariages et quelques dîners un peu trop ambitieux. Il a créé l'app parce que rien de ce qu'il avait essayé (tableurs, applis de notes, agendas génériques) ne tenait le coup dès que la liste d'invités et le budget commençaient à bouger."
+authorBio: "Robert Jensen est le développeur d'Event Stories et a organisé son lot de fêtes : anniversaires, mariages et quelques dîners un peu trop ambitieux. Il a créé l'app parce que rien de ce qu'il avait essayé (tableurs, applis de notes, agendas génériques) ne tenait le coup dès que la liste d'invités et le budget commençaient à bouger."
 tags: ["réponses des invités", "liste d'invités", "organisation de fête"]
 relatedSlugs:
   - "quantite-nourriture-par-personne"

@@ -30,7 +30,7 @@ howTo:
       text: "Conte umas 3 latas de cerveja por adulto que bebe, uma garrafa de vinho para cada dois adultos num jantar com vinho, refrigerante e água para todos e 1 kg de gelo por convidado."
 
 tldr:
-  - "Compre para quem confirmou, incluindo você. Talvez não é prato."
+  - "Compre para quem confirmou, incluindo você. Talvez não conta como prato."
   - "Quando o salgadinho é a refeição, conte uns 15 por adulto. Se depois vem jantar, corte para 6 a 8."
   - "Num almoço ou jantar servido, conte 250 g de carne crua sem osso por adulto, mais arroz, legumes, salada, pão e sobremesa."
   - "Criança até 10 anos come metade da porção salgada. Para bolo, docinho e refrigerante, conte inteira."
@@ -50,7 +50,7 @@ faq:
   - question: "Quanta comida por pessoa num coquetel ou festa de salgados?"
     answer: "Trate um coquetel de duas a três horas como refeição. Uns 15 salgados por pessoa, 50 g de queijo, um punhado de torradas ou pão e uns 80 g de legumes ou frutas. Guarde um terço na cozinha e reponha uma vez, para a mesa continuar farta no meio da festa."
   - question: "Devo contar quem não confirmou presença?"
-    answer: "Não. Cozinhe e compre para quem confirmou, incluindo os anfitriões. Talvez não é prato. Se aparecerem alguns sins de última hora, um bufê absorve com os 10% que você já colocou nos pratos mais procurados, mais pão e salada. É um problema bem mais simpático que oito picanhas sobrando."
+    answer: "Não. Cozinhe e compre para quem confirmou, incluindo os anfitriões. Talvez não conta como prato. Se aparecerem alguns sins de última hora, um bufê absorve com os 10% que você já colocou nos pratos mais procurados, mais pão e salada. É um problema bem mais simpático que oito picanhas sobrando."
 
 relatedSlugs:
   - "como-cobrar-confirmacao-de-presenca"
@@ -94,7 +94,7 @@ Por adulto, numa festa de três a quatro horas. Criança até 10 anos come mais 
 
 Toda quantidade abaixo parte de um número só: convidados confirmados, incluindo você.
 
-Uma vez eu cozinhei para 40 e servi 27. Convite é desejo. Confirmação é prato. Um "+1" sem nome não é prato. Um "acho que dou uma passada" no WhatsApp não é prato.
+Uma vez eu cozinhei para 40 e servi 27. Convite é desejo. Confirmação é prato. Um acompanhante sem nome não conta como prato. Um "acho que dou uma passada" no WhatsApp também não.
 
 Anote três números antes de ir ao mercado:
 
@@ -170,7 +170,7 @@ Numa festa com pizza, **2 pedaços por criança**. Uma pizza grande tem 8 pedaç
 
 ## Uma cola para 12, 24 e 40 convidados
 
-Estas tabelas são para adultos e já consideram os anfitriões no número. Arredonde para uma embalagem que dá para comprar. Ninguém vende 1,2 cento de salgado.
+Estas tabelas são para adultos e já consideram os anfitriões no número. Arredonde para uma embalagem que dá para comprar. Ninguém vende 1,15 kg de queijo.
 
 **Festa de salgados, a comida é a refeição (15 por pessoa)**
 
@@ -196,7 +196,7 @@ Estas tabelas são para adultos e já consideram os anfitriões no número. Arre
 
 Um saco grande de folhas lavadas tem uns 200 g. Para 24 convidados, cinco sacos é a conta certa.
 
-**Bufê pede um pouco a mais. Prato servido, não.** Num bufê ou numa mesa de salgados, acrescente uns **10%** nos pratos que você sabe que vão sumir, geralmente a carne, a maionese e o salgado que todo mundo ama. Um prato servido já vem porcionado. Picanha extra "por garantia" é o almoço de segunda.
+**Bufê pede um pouco a mais. Prato servido, não.** Num bufê ou numa mesa de salgados, acrescente uns **10%** nos pratos que você sabe que vão sumir, geralmente a carne, a maionese e o salgado que todo mundo ama. Um prato servido já vem porcionado. Picanha extra "por garantia" vira o almoço de segunda.
 
 ![Uma tábua pronta com queijos, uvas, azeitonas, pão e legumes numa bancada de cozinha de madeira, à luz do dia](/blog/how-much-food-per-person-for-a-party-img1.webp)
 
@@ -204,10 +204,10 @@ Um saco grande de folhas lavadas tem uns 200 g. Para 24 convidados, cinco sacos 
 
 Um aniversário em casa, das 19h às 23h. Salgados primeiro, depois um jantar simples de massa. Lista confirmada: 22 sins, mais você e quem mora com você. São 24. Seis "talvez" ficam fora da conta.
 
-**Antes do jantar, então 6 salgados, não 15.**
+**Antes do jantar: 6 salgados por pessoa, não 15.**
 
 - 150 salgados no total, um cento e meio: metade fritos, metade assados, mais uma tábua de legumes com patê.
-- Queijos e frios, 600 g. São 25 g por pessoa, porque depois vem jantar. Os 50 g inteiros só valem quando a tábua é a refeição.
+- Queijos e frios, 600 g. São 25 g por pessoa, porque o jantar vem depois. Os 50 g inteiros só valem quando a tábua é a refeição.
 - 1 pacote de torradas para a tábua.
 
 **Jantar.**
@@ -251,7 +251,7 @@ Uma mesa cheia de crianças ainda precisa de porção de adulto para os adultos 
 
 **Um vegetariano num grupo de 24** precisa de um prato que todos possam comer, não de um pimentão solitário num pratinho. Uma travessa de lasanha de legumes ou uma salada de grãos com o queijo à parte atende a restrição e o resto da mesa. Se as restrições já estão anotadas ao lado dos nomes, você não fica adivinhando no mercado.
 
-**Alergia a amendoim e castanhas** é um problema de mesa compartilhada. Uma tigela separada não adianta se a colher passeia. E lembre que paçoca e pé de moleque são amendoim: deixe-os fora da mesa principal.
+**Alergia a amendoim e castanhas** é um problema de mesa compartilhada. Uma tigela separada não adianta se a mesma colher passa de uma travessa para outra. E lembre que paçoca e pé de moleque são amendoim: deixe-os fora da mesa principal.
 
 Use os 10% nos pratos que sempre acabam primeiro, a coxinha e a carne, não em todas as travessas. Três sins de última hora na véspera cabem nessa folga, mais pão e uma salada maior. É um problema bem mais simpático que oito picanhas para quem nunca respondeu.
 
@@ -268,9 +268,9 @@ Escreva a lista na ordem do mercado, com a quantidade na mesma linha do item.
 - Bebidas.
 - Gelo, por último, na manhã da festa.
 
-Carnes e folhas podem esperar até a véspera. O queijo sai da geladeira uma hora antes de o pessoal chegar, para ter gosto de queijo. Pão e gelo ficam para a manhã do dia.
+Carnes e folhas podem esperar até a véspera. O queijo sai da geladeira uma hora antes de o pessoal chegar, para chegar à temperatura ambiente e ter sabor. Pão e gelo ficam para a manhã do dia.
 
-Uma festa em casa que você mesmo prepara costuma sair entre **R$ 40 e R$ 80 por pessoa** com tudo o que se come e se bebe. Um buffet a domicílio fica muitas vezes entre **R$ 80 e R$ 150 por pessoa**, antes da taxa de serviço. Qualquer um dos dois faz uma boa festa. A surpresa é a "comprinha rápida" que vira R$ 1.500 porque decoração, presente e mais petiscos pegaram carona com a carne.
+Uma festa em casa que você mesmo prepara costuma sair entre **R$ 40 e R$ 80 por pessoa** com tudo o que se come e se bebe. Um buffet a domicílio fica muitas vezes entre **R$ 80 e R$ 150 por pessoa**, antes da taxa de serviço. Com qualquer um dos dois dá para fazer uma ótima festa. A surpresa é a "comprinha rápida" que vira R$ 1.500 porque decoração, presente e mais petiscos pegaram carona com a carne.
 
 Dê à comida e à bebida uma linha própria no orçamento, com uma lista de quantidades para ir riscando conforme você compra.
 

@@ -6,7 +6,7 @@ keyword: "wie viel Essen pro Person Party"
 translationOf: "how-much-food-per-person-for-a-party"
 publishDate: 2026-12-13
 author: "Robert Jensen"
-authorBio: "Robert Jensen entwickelt Event Stories und hat schon einige Feiern organisiert – Geburtstage, Hochzeiten und ein paar zu ehrgeizige Dinnerpartys. Er hat die App gebaut, weil nichts, was er ausprobiert hatte (Tabellen, Notiz-Apps, allgemeine Planer), mithielt, sobald sich Gästeliste und Budget bewegten."
+authorBio: "Robert Jensen entwickelt die App Event Stories und hat schon einige Feiern organisiert – Geburtstage, Hochzeiten und ein paar zu ehrgeizige Dinnerpartys. Er hat die App gebaut, weil nichts, was er ausprobiert hatte (Tabellen, Notiz-Apps, allgemeine Planer), mithielt, sobald sich Gästeliste und Budget bewegten."
 tags: ["Partyessen", "Fingerfood", "Party planen", "Mengen pro Person"]
 cover: "/blog/how-much-food-per-person-for-a-party-cover.webp"
 coverAlt: "Ein gedeckter Esstisch zu Hause für eine lockere Feier, mit Brathähnchen, einer Salatschüssel aus Holz, Brot und Weingläsern im warmen Nachmittagslicht"

@@ -6,7 +6,7 @@ keyword: "Hochzeitswunschliste"
 translationOf: "wedding-registry-how-many-gifts"
 publishDate: 2026-12-13
 author: "Robert Jensen"
-authorBio: "Robert Jensen entwickelt Event Stories und hat schon einige Feiern organisiert – Geburtstage, Hochzeiten und ein paar zu ehrgeizige Dinnerpartys. Er hat die App gebaut, weil nichts, was er ausprobiert hatte (Tabellen, Notiz-Apps, allgemeine Planer), mithielt, sobald sich Gästeliste und Budget bewegten."
+authorBio: "Robert Jensen entwickelt die App Event Stories und hat schon einige Feiern organisiert – Geburtstage, Hochzeiten und ein paar zu ehrgeizige Dinnerpartys. Er hat die App gebaut, weil nichts, was er ausprobiert hatte (Tabellen, Notiz-Apps, allgemeine Planer), mithielt, sobald sich Gästeliste und Budget bewegten."
 tags: ["Hochzeitswunschliste", "Geldgeschenk", "Hochzeit planen", "Hochzeitsgeschenke"]
 cover: "/blog/wedding-registry-how-many-gifts-cover.webp"
 coverAlt: "Ein gemütliches Flatlay auf einem Holztisch im weichen Fensterlicht: ein aufgeschlagenes Notizbuch mit feinen Linien, Geschenkpakete mit Schleife, ein Glas Rotwein und ein goldener Stift."

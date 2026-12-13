@@ -123,7 +123,7 @@ Quando alguém responde "talvez" ou "acho que vou", está pedindo para você car
 O caminho é este:
 
 1. **Antes do prazo:** trate o "talvez" como uma coluna separada. Marque para cobrar depois, mas não some no número final.
-2. **No prazo:** "talvez" conta como ausente. O buffet precisa de número fechado. O espaço precisa de número fechado. Quem aparece dois dias depois dizendo "olha, consigo ir sim!" fica melhor sabendo que ainda dá para encaixar, do que você pagando um prato extra que custa dinheiro e estresse.
+2. **No prazo:** "talvez" conta como ausente. O buffet precisa de número fechado. O espaço precisa de número fechado. Se alguém aparecer dois dias depois dizendo "olha, consigo ir sim!", é melhor descobrir que ainda dá para encaixar do que você ter segurado um prato extra que custa dinheiro e estresse.
 
 Não tem nada de cruel nisso. Você só está sendo honesto sobre a incerteza que te passaram e tomando uma decisão prática que respeita todo mundo que *confirmou*.
 

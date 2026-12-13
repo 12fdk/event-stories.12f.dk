@@ -6,7 +6,7 @@ keyword: "liste de mariage"
 translationOf: "wedding-registry-how-many-gifts"
 publishDate: 2026-12-13
 author: "Robert Jensen"
-authorBio: "Robert Jensen est le développeur d'Event Stories et a organisé sa part de fêtes : anniversaires, mariages et quelques dîners un peu trop ambitieux. Il a créé l'app parce que rien de ce qu'il avait essayé (tableurs, applis de notes, agendas génériques) ne tenait le coup dès que la liste d'invités et le budget commençaient à bouger."
+authorBio: "Robert Jensen est le développeur d'Event Stories et a organisé son lot de fêtes : anniversaires, mariages et quelques dîners un peu trop ambitieux. Il a créé l'app parce que rien de ce qu'il avait essayé (tableurs, applis de notes, agendas génériques) ne tenait le coup dès que la liste d'invités et le budget commençaient à bouger."
 tags: ["liste de mariage", "cagnotte", "organisation du mariage", "cadeau de mariage"]
 cover: "/blog/wedding-registry-how-many-gifts-cover.webp"
 coverAlt: "Une composition chaleureuse vue du dessus sur une table en bois, dans la lumière d'une fenêtre : un carnet ouvert aux lignes discrètes, des paquets cadeaux enrubannés, un verre de vin rouge et un stylo doré."
@@ -42,7 +42,7 @@ Bonne nouvelle : **une liste longue n'est pas indécente, et une liste courte es
 
 ## Combien de cadeaux : la formule qui marche
 
-Oubliez le nombre de têtes. **Comptez les foyers.** Un couple, une famille ou une bande d'amis offre presque toujours *un* cadeau ensemble : un mariage de 100 personnes, c'est en général 50 à 65 foyers invités, pas 100.
+Oubliez le nombre d'invités. **Comptez les foyers.** Un couple, une famille ou une bande d'amis offre presque toujours *un* cadeau ensemble : un mariage de 100 personnes, c'est en général 50 à 65 foyers invités, pas 100.
 
 Une règle simple pour démarrer : **multipliez vos foyers invités par 1,5 à 2.** Avec 50 à 65 foyers, vous arrivez à environ **75 à 130 articles**.
 
@@ -56,7 +56,7 @@ C'est une fourchette, pas un chiffre magique. Et personne n'achète toute la lis
 | 65–95 (~150 invités) | 100–190 |
 | Plus de 95 (150 invités et plus) | 145+ |
 
-Visez le **haut** de la fourchette. Une liste dégarnie crée les doublons et pousse les invités hors liste ; une liste bien remplie ne gêne personne, puisque tout ne sera pas acheté. On peut toujours retirer des articles ; on ne peut pas « désépuiser » une liste vide.
+Visez le **haut** de la fourchette. Une liste à moitié vide crée les doublons et pousse les invités hors liste ; une liste bien remplie ne gêne personne, puisque tout ne sera pas acheté. On peut toujours retirer des articles ; une liste épuisée, elle, ne se rattrape pas.
 
 **Liste en grand magasin ou en ligne ?** Les deux se font. La liste traditionnelle dans un grand magasin plaît aux invités qui aiment choisir un objet en boutique ; la liste en ligne mélange facilement objets et participations. Si vous avez les deux, répartissez : les objets dans l'une, la cagnotte dans l'autre, pour éviter les doublons.
 

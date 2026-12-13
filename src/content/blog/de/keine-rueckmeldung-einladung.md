@@ -6,7 +6,7 @@ keyword: "keine Rückmeldung auf Einladung"
 translationOf: "rsvp-no-shows"
 publishDate: 2026-12-13
 author: "Robert Jensen"
-authorBio: "Robert Jensen entwickelt Event Stories und hat schon einige Feiern organisiert – Geburtstage, Hochzeiten und ein paar zu ehrgeizige Dinnerpartys. Er hat die App gebaut, weil nichts, was er ausprobiert hatte (Tabellen, Notiz-Apps, allgemeine Planer), mithielt, sobald sich Gästeliste und Budget bewegten."
+authorBio: "Robert Jensen entwickelt die App Event Stories und hat schon einige Feiern organisiert – Geburtstage, Hochzeiten und ein paar zu ehrgeizige Dinnerpartys. Er hat die App gebaut, weil nichts, was er ausprobiert hatte (Tabellen, Notiz-Apps, allgemeine Planer), mithielt, sobald sich Gästeliste und Budget bewegten."
 tags: ["Zusagen", "Gästeliste", "Feier planen"]
 relatedSlugs:
   - "wie-viel-essen-pro-person-party"
@@ -23,17 +23,17 @@ tldr:
 
 faq:
   - question: "Wie lange sollte ich warten, bevor ich wegen der Zusage nachfrage?"
-    answer: "Warte bis etwa eine Woche vor deiner Rückmeldefrist. So haben die Gäste genug Zeit, in ihren Kalender zu schauen und zu antworten, und du hast noch Luft, die Gästezahl mit Caterer oder Location abzustimmen. Fragst du zu früh nach, vergessen es die Leute wieder; wartest du bis zum letzten Tag, wirkt es panisch."
+    answer: "Warte bis etwa eine Woche vor deiner Rückmeldefrist. So haben die Gäste genug Zeit, in ihren Kalender zu schauen und zu antworten, und du hast noch Luft, die Gästezahl mit Caterer oder Location abzustimmen. Fragst du zu früh nach, vergessen es die Leute wieder; wartest du bis zum letzten Tag, wirkt es hektisch."
   - question: "Wie frage ich höflich nach, wenn Gäste nicht antworten?"
     answer: "Eine kurze, herzliche Nachricht funktioniert am besten. Zum Beispiel: „Hi [Name]! Ich mache gerade die Gästeliste für [Anlass] fertig und habe von dir noch nichts gehört – kein Stress, ich wollte nur kurz nachfragen! Wir würden uns sehr freuen, wenn du dabei bist. Sag mir bis [Datum] Bescheid, ob du kommst?“ Das ist freundlich, leicht zu beantworten und klingt nicht fordernd."
   - question: "Soll ich Gäste ohne Rückmeldung als Absage zählen?"
-    answer: "Ja. Ist die Rückmeldefrist vorbei, zählt jeder, der nicht zugesagt hat, für die Planung als Absage – vor allem gegenüber dem Caterer. Die meisten Caterer rechnen pro Person ab, also treibt jeder unbestätigte Gast die Rechnung für nichts nach oben. Ein, zwei Gedecke lassen sich kurzfristig fast immer ergänzen, aber bestelltes Essen lässt sich nicht abbestellen."
+    answer: "Ja. Ist die Rückmeldefrist vorbei, zählt jeder, der nicht zugesagt hat, für die Planung als Absage – vor allem gegenüber dem Caterer. Die meisten Caterer rechnen pro Person ab, also treibt jeder unbestätigte Gast die Rechnung unnötig nach oben. Ein, zwei Gedecke lassen sich kurzfristig fast immer ergänzen, aber bestelltes Essen lässt sich nicht abbestellen."
   - question: "Ist es unhöflich, wegen der Zusage anzurufen statt zu schreiben?"
-    answer: "Überhaupt nicht. Bei Menschen, die dir nahestehen, wirkt ein kurzer Anruf oder eine Sprachnachricht sogar persönlicher und bringt schneller eine Antwort. Bei Bekannten oder Kollegen reicht eine WhatsApp oder eine E-Mail völlig. Es geht um eine klare Antwort, nicht um Etikette-Regeln."
+    answer: "Überhaupt nicht. Bei Menschen, die dir nahestehen, wirkt ein kurzer Anruf oder eine Sprachnachricht sogar persönlicher und bringt schneller eine Antwort. Bei Bekannten oder Kollegen reicht eine WhatsApp oder eine E-Mail völlig. Es geht um eine klare Antwort, nicht um Etikette."
   - question: "Wie oft darf ich nachfragen?"
     answer: "Eine Erinnerung vor der Frist und eine letzte Nachricht danach sind meistens das Maximum. Zwei Erinnerungen. Danach gilt Schweigen als Absage. Eine dritte Nachricht fängt an zu nerven – dich und den Gast –, und der zusätzliche Stress lohnt sich nicht für eine einzige unsichere Zahl."
   - question: "Was, wenn ein Gast kurz vor knapp zusagt?"
-    answer: "Kein Problem – nimm die Zusage herzlich an und setz den Gast auf die Liste. Das passiert ständig. Viele schieben die Antwort vor sich her; lass sie das nicht spüren. Muss beim Caterer kurzfristig ein Gedeck dazu, geht das bei den meisten für ein oder zwei Personen – sag sofort Bescheid."
+    answer: "Kein Problem – nimm die Zusage herzlich an und setz den Gast auf die Liste. Das passiert ständig. Viele schieben die Antwort vor sich her; nimm es ihnen nicht übel. Muss beim Caterer kurzfristig ein Gedeck dazu, geht das bei den meisten für ein oder zwei Personen – sag sofort Bescheid."
 ---
 
 ## Die Stille nach der Einladung

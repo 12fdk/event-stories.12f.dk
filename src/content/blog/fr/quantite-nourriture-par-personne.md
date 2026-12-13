@@ -6,7 +6,7 @@ keyword: "quantité de nourriture par personne"
 translationOf: "how-much-food-per-person-for-a-party"
 publishDate: 2026-12-13
 author: "Robert Jensen"
-authorBio: "Robert Jensen est le développeur d'Event Stories et a organisé sa part de fêtes : anniversaires, mariages et quelques dîners un peu trop ambitieux. Il a créé l'app parce que rien de ce qu'il avait essayé (tableurs, applis de notes, agendas génériques) ne tenait le coup dès que la liste d'invités et le budget commençaient à bouger."
+authorBio: "Robert Jensen est le développeur d'Event Stories et a organisé son lot de fêtes : anniversaires, mariages et quelques dîners un peu trop ambitieux. Il a créé l'app parce que rien de ce qu'il avait essayé (tableurs, applis de notes, agendas génériques) ne tenait le coup dès que la liste d'invités et le budget commençaient à bouger."
 tags: ["quantités par personne", "apéritif dînatoire", "recevoir", "organisation de fête"]
 cover: "/blog/how-much-food-per-person-for-a-party-cover.webp"
 coverAlt: "Une table de salle à manger dressée pour une fête entre amis, avec un poulet rôti, un saladier en bois, du pain et des verres à vin dans la lumière chaude de l'après-midi"
