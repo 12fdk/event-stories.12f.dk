@@ -65,6 +65,9 @@ export interface UIStrings {
     useCasesLabel: string;
     howItWorksLabel: string;
     galleryLabel: string;
+    demoLabel: string;
+    demoPlay: string;
+    demoPause: string;
     testimonialsLabel: string;
     faqLabel: string;
     faqSubtitle: string;
@@ -166,6 +169,9 @@ const en: UIStrings = {
     useCasesLabel: "On the guest list",
     howItWorksLabel: "Order of the day",
     galleryLabel: "A closer look",
+    demoLabel: "In motion",
+    demoPlay: "Play video",
+    demoPause: "Pause video",
     testimonialsLabel: "The guest book",
     faqLabel: "Before you RSVP",
     faqSubtitle: "Everything hosts ask before they start planning.",
@@ -269,6 +275,9 @@ const ptBr: UIStrings = {
     useCasesLabel: "Para toda ocasião",
     howItWorksLabel: "Passo a passo",
     galleryLabel: "Por dentro do app",
+    demoLabel: "Em movimento",
+    demoPlay: "Reproduzir vídeo",
+    demoPause: "Pausar vídeo",
     testimonialsLabel: "Quem usa",
     faqLabel: "Antes de começar",
     faqSubtitle: "O que todo anfitrião pergunta antes de começar a planejar.",
@@ -372,6 +381,9 @@ const fr: UIStrings = {
     useCasesLabel: "Pour chaque occasion",
     howItWorksLabel: "Le déroulé",
     galleryLabel: "En images",
+    demoLabel: "En mouvement",
+    demoPlay: "Lire la vidéo",
+    demoPause: "Mettre la vidéo en pause",
     testimonialsLabel: "Ils l'utilisent",
     faqLabel: "Avant de commencer",
     faqSubtitle: "Les questions que l'on se pose avant d'organiser une fête.",
@@ -475,6 +487,9 @@ const de: UIStrings = {
     useCasesLabel: "Für jeden Anlass",
     howItWorksLabel: "Der Ablauf",
     galleryLabel: "Ein Blick hinein",
+    demoLabel: "In Bewegung",
+    demoPlay: "Video abspielen",
+    demoPause: "Video anhalten",
     testimonialsLabel: "Das Gästebuch",
     faqLabel: "Vorab geklärt",
     faqSubtitle: "Was Gastgeber fragen, bevor sie mit der Planung loslegen.",
