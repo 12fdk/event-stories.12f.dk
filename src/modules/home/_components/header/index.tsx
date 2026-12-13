@@ -30,9 +30,9 @@ function RunOfShow({
       className="not-prose mt-9 max-w-md rounded-box border border-base-300 bg-base-100/70 p-5 backdrop-blur-sm sm:p-6"
     >
       <div className="flex items-baseline justify-between">
-        <span className="tick-label text-base-content/55">{title}</span>
+        <span className="tick-label text-base-content/70">{title}</span>
         {caption && (
-          <span className="tick-label text-foil">{caption}</span>
+          <span className="tick-label text-foil-ink">{caption}</span>
         )}
       </div>
 
@@ -60,7 +60,7 @@ function RunOfShow({
             <span className="text-[0.95rem] leading-snug text-base-content">
               {item.title}
               {item.note && (
-                <span className="text-base-content/50"> · {item.note}</span>
+                <span className="text-base-content/70"> · {item.note}</span>
               )}
             </span>
           </motion.li>
@@ -109,7 +109,7 @@ function Header() {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="tick-label not-prose m-0 flex items-center gap-2.5 text-base-content/55"
+            className="tick-label not-prose m-0 flex items-center gap-2.5 text-base-content/70"
           >
             <span aria-hidden="true" className="foil-tick" />
             {header.eyebrow ?? ui.home.eyebrowFallback}
@@ -209,7 +209,7 @@ function Header() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.9 }}
-              className="not-prose mt-4 text-sm text-base-content/55"
+              className="not-prose mt-4 text-sm text-base-content/70"
             >
               {header.usersDescription}
             </motion.p>

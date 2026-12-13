@@ -115,6 +115,16 @@ section[id] {
   flex: none;
 }
 
+/* Foil as text. The foil itself (#C08A2D) is 2.8:1 on the light paper, so
+   small foil text uses a deeper foil that passes WCAG AA (5.3:1); the dark
+   theme uses its warmed foil (9.3:1). Keep text-foil for decoration only. */
+.text-foil-ink {
+  color: #8a5f14;
+}
+[data-theme="home-dark"] .text-foil-ink {
+  color: #e0b24b;
+}
+
 /* Hairline rule beneath a real figure — a dimension callout for time/money */
 .rail {
   position: relative;

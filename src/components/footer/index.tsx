@@ -60,7 +60,7 @@ function Footer() {
                 {name}
               </span>
             </a>
-            <p className="mt-4 text-sm text-base-content/60">
+            <p className="mt-4 text-sm text-base-content/70">
               {ui.footer.tagline}
             </p>
             {(socials?.facebook || socials?.instagram || socials?.twitter) && (
@@ -85,7 +85,7 @@ function Footer() {
           </div>
 
           <nav className="flex flex-col gap-3">
-            <p className="tick-label text-base-content/45">{ui.footer.onThisPage}</p>
+            <p className="tick-label text-base-content/70">{ui.footer.onThisPage}</p>
             {links.map(({ title, href, hrefLang }) => (
               <a
                 key={href}
@@ -99,7 +99,7 @@ function Footer() {
           </nav>
 
           <nav className="flex max-w-xs flex-col gap-3" aria-label={ui.footer.moreApps}>
-            <p className="tick-label text-base-content/45">{ui.footer.moreApps}</p>
+            <p className="tick-label text-base-content/70">{ui.footer.moreApps}</p>
             {ui.footer.moreAppsList.map(({ title, href }) => (
               <a
                 key={href}
@@ -112,7 +112,7 @@ function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-base-300 pt-6 text-sm text-base-content/55 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-base-300 pt-6 text-sm text-base-content/70 sm:flex-row sm:items-center">
           <p className="m-0">
             {ui.footer.rights(new Date().getFullYear(), name)}
           </p>
