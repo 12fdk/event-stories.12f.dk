@@ -1,0 +1,607 @@
+---
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import ToolCTA from "../../components/tools/ToolCTA.astro";
+import {
+  EVENT_TYPES,
+  BUCKETS,
+  DEFAULT_TYPE,
+  eventType,
+  forecastFromInvites,
+  invitesForCapacity,
+  defaultShowRates,
+  forecastFromReplies,
+  pct,
+  oneDecimal,
+} from "../../utils/tools/turnout.mjs";
+
+const SLUG = "tools/rsvp-turnout-calculator";
+const title = "How Many Guests Will Actually Come? RSVP Calculator";
+const description =
+  "Free RSVP turnout calculator. Local weddings: plan on 80–90% of invited guests. Forecast your headcount from yes, maybe and no-reply counts.";
+
+// Server-rendered defaults: the page is useful before the script runs.
+const DEFAULTS = { invited: 150, capacity: 120, yes: 112, maybe: 4, noReply: 12, no: 22 };
+const type = eventType(DEFAULT_TYPE);
+const before = forecastFromInvites(type.id, DEFAULTS.invited);
+const fit = invitesForCapacity(type.id, DEFAULTS.capacity);
+const rates = defaultShowRates(type.id);
+const replies = forecastFromReplies(DEFAULTS, rates);
+
+const band = (low: number, likely: number, high: number, max: number) => {
+  const m = Math.max(max, 1);
+  const p = (n: number) => `${Math.min(100, (n / m) * 100).toFixed(2)}%`;
+  return { left: p(low), width: `calc(${p(high)} - ${p(low)})`, mark: p(likely) };
+};
+const bandA = band(before.low, before.likely, before.high, before.invited);
+const bandB = band(replies.low, replies.likely, replies.high, replies.invited);
+
+const pageUrl = new URL("/tools/rsvp-turnout-calculator/", Astro.site).href;
+const schemaNodes = [
+  {
+    "@type": "WebApplication",
+    "@id": `${pageUrl}#app`,
+    name: "RSVP Turnout Calculator",
+    url: pageUrl,
+    description:
+      "Forecast how many invited guests will come, from the invite count or from the yes, maybe and no-reply counts so far.",
+    applicationCategory: "LifestyleApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: { "@type": "Organization", name: "12f", url: "https://www.12f.dk" },
+    inLanguage: "en",
+  },
+];
+
+const faq = [
+  {
+    question: "What percentage of wedding guests RSVP no?",
+    answer:
+      "The rule of thumb wedding planners use is 10 to 20 percent for a mostly local guest list, and 25 to 40 percent for a destination wedding. The Knot's editors suggest starting from 20 percent and adjusting for travel and time of year. No published study measures the real share, so treat these as planning ranges, not statistics.",
+  },
+  {
+    question: "How many people should I invite to get 100 guests?",
+    answer:
+      "For a local wedding, invite about 111 if the room cannot hold more than 100 even on a high turnout (90 percent), or about 117 if you are fine with a typical turnout (85 percent) filling it. For a birthday or house party, where about 60 percent come, that becomes 133 to stay safe and up to 166 on a typical turnout.",
+  },
+  {
+    question: "How many guests who RSVP yes don't show up?",
+    answer:
+      "At a wedding a yes is firm: we plan on 2 to 10 percent dropping out for illness or travel trouble. At a casual house party, party planners count on 70 to 85 percent of yeses turning up. Free sign-up events are looser still: PheedLoop's check-in data from over 1,070 events put the median no-show rate for free events at about 28 percent.",
+  },
+  {
+    question: "Should I count guests who haven't replied?",
+    answer:
+      "Before your RSVP deadline, count a share of them, because many simply have not got round to it yet. After the deadline and one personal follow-up, count silence as a no for the caterer and the seating chart. You can add a seat for a late yes; you can't un-order food.",
+  },
+  {
+    question: "What is a normal turnout for a kids' birthday party?",
+    answer:
+      "Plan on 60 to 75 percent of invited children coming: closer to 75 percent when you invite real friends, closer to 60 percent when you invite the whole class. Summer weekends and holidays pull it lower.",
+  },
+  {
+    question: "Why do free events have so many no-shows?",
+    answer:
+      "Saying yes costs nothing, so it commits nobody. In PheedLoop's data free events had a median no-show rate of about 28 percent against about 17 percent for paid events, and small free events of 10 to 49 people about 37 percent.",
+  },
+  {
+    question: "Are these numbers based on data?",
+    answer:
+      "Mostly not, and nobody's are. Guest turnout at private parties is not measured anywhere we could find. The ranges here are rules of thumb published by wedding and party planners, plus one real dataset on event check-ins. Each source is linked on the page. Your own list beats any rule of thumb, so edit the rates.",
+  },
+];
+---
+
+<ToolLayout
+  title={title}
+  description={description}
+  crumbs={[
+    { name: "Tools", href: "/tools/" },
+    { name: "RSVP Turnout Calculator", href: "/tools/rsvp-turnout-calculator/" },
+  ]}
+  faq={faq}
+  schemaNodes={schemaNodes}
+  modifiedTime="2026-12-13"
+>
+  <header class="mb-8">
+    <h1 class="font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+      How many guests will actually come?
+    </h1>
+    <p class="mt-5 max-w-[65ch] text-lg leading-relaxed text-base-content/85 md:text-xl" data-speakable>
+      For a local wedding, plan on 80 to 90% of invited guests coming, and 60 to 75% for a
+      destination wedding. A birthday or house party lands nearer 60%. Once replies come in,
+      count almost every wedding yes, about a third to a half of the maybes, and a slice of the
+      people who haven't answered. The calculator does that math with your numbers.
+    </p>
+  </header>
+
+  <div class="mb-10">
+    <ToolCTA
+      slug={SLUG}
+      placement="top"
+      compact
+      heading="Keep the replies in one list"
+      body="Event Stories is a free iPhone party planner. Its guest list tracks RSVPs, dietary requirements and seating in one place."
+    />
+  </div>
+
+  <section id="tool" class="turnout-tool rounded-box border border-base-300 bg-base-100 p-5 sm:p-8" aria-label="RSVP turnout calculator">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <label class="form-control w-full max-w-sm">
+        <span class="label-text mb-1.5 font-semibold">What are you hosting?</span>
+        <select id="t-type" class="select select-bordered w-full">
+          {EVENT_TYPES.map((t) => <option value={t.id} selected={t.id === type.id}>{t.label}</option>)}
+        </select>
+      </label>
+      <button type="button" id="t-print" class="no-print btn btn-ghost btn-sm" hidden>Print the forecast</button>
+    </div>
+
+    <!-- Mode A -->
+    <div class="mt-8 border-t border-base-300 pt-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight">Before you send invites</h2>
+      <p class="mt-1 text-sm text-base-content/65">Count people, not envelopes: a couple is 2, a family of four is 4.</p>
+
+      <div class="mt-5 grid gap-6 md:grid-cols-2">
+        <div>
+          <label class="form-control">
+            <span class="label-text mb-1.5">People you plan to invite</span>
+            <input id="a-invited" type="number" inputmode="numeric" min="0" max="5000" value={DEFAULTS.invited} class="input input-bordered w-full" />
+          </label>
+          <p class="mt-4 text-base leading-relaxed" aria-live="polite">
+            Expect <strong class="text-2xl font-display" data-a="likely">{before.likely}</strong> guests,
+            somewhere between <strong data-a="low">{before.low}</strong> and <strong data-a="high">{before.high}</strong>.
+          </p>
+          <div class="range-track mt-3" aria-hidden="true">
+            <span class="range-band" data-a="band" style={`left:${bandA.left};width:${bandA.width}`}></span>
+            <span class="range-mark" data-a="mark" style={`left:${bandA.mark}`}></span>
+          </div>
+          <p class="mt-1.5 flex justify-between text-xs text-base-content/55">
+            <span>0</span><span><span data-a="invited">{before.invited}</span> invited</span>
+          </p>
+          <p class="mt-2 text-sm text-base-content/65">
+            Rule of thumb used: <span data-a="rates">{pct(type.invite.low)} to {pct(type.invite.high)} come, {pct(type.invite.likely)} most likely</span>.
+          </p>
+        </div>
+
+        <div class="rounded-box bg-base-200/60 p-4 sm:p-5">
+          <label class="form-control">
+            <span class="label-text mb-1.5">Or start from the room: it fits</span>
+            <input id="a-capacity" type="number" inputmode="numeric" min="0" max="5000" value={DEFAULTS.capacity} class="input input-bordered w-full" />
+          </label>
+          <p class="mt-4 leading-relaxed" aria-live="polite">
+            Invite up to <strong class="text-2xl font-display" data-a="safe">{fit.safe}</strong> to be safe:
+            even a high turnout fits.
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-base-content/75">
+            Up to <strong data-a="typical">{fit.typical}</strong> if you accept that a typical turnout fills
+            every seat and a good one runs over.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode B -->
+    <div class="mt-10 border-t border-base-300 pt-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight">While replies come in</h2>
+      <p class="mt-1 text-sm text-base-content/65">
+        Enter people in each group. The show-up rates are rules of thumb for the event type above. Change any of them.
+      </p>
+
+      <div class="mt-5 overflow-x-auto">
+        <table class="math w-full text-left">
+          <thead>
+            <tr class="text-sm text-base-content/60">
+              <th class="py-2 pr-3 font-medium">Reply</th>
+              <th class="py-2 pr-3 font-medium">People</th>
+              <th class="py-2 pr-3 font-medium">Show-up</th>
+              <th class="py-2 text-right font-medium">Expected</th>
+            </tr>
+          </thead>
+          <tbody>
+            {replies.lines.map((l) => (
+              <tr class="border-t border-base-300">
+                <th scope="row" class="py-2.5 pr-2 font-semibold leading-tight">{l.label}</th>
+                <td class="py-2.5 pr-2">
+                  <input type="number" inputmode="numeric" min="0" max="5000" value={l.count} data-count={l.bucket}
+                    aria-label={`${l.label}: people`} class="input input-bordered h-11 w-16 px-2 sm:w-20" />
+                </td>
+                <td class="py-2.5 pr-2">
+                  <span class="inline-flex items-center gap-1">
+                    <input type="number" inputmode="numeric" min="0" max="100" step="1" value={Math.round(l.rate * 100)} data-rate={l.bucket}
+                      aria-label={`${l.label}: show-up rate in percent`} class="input input-bordered h-11 w-16 px-2 sm:w-20" />
+                    <span class="text-sm text-base-content/60">%</span>
+                  </span>
+                </td>
+                <td class="py-2.5 text-right tabular-nums">
+                  <span class="hidden sm:inline" data-line-math={l.bucket}>{l.count} × {pct(l.rate)} = </span><span data-line={l.bucket}>{oneDecimal(l.likely)}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr class="border-t-2 border-base-content/30">
+              <th scope="row" class="py-3 pr-3">Total</th>
+              <td class="py-3 pr-3 tabular-nums" data-b="invited">{replies.invited}</td>
+              <td class="py-3 pr-3"></td>
+              <td class="py-3 text-right font-display text-xl font-bold tabular-nums" data-b="likely-cell">≈ {replies.likely}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2 no-print">
+        <button type="button" id="b-deadline" class="btn btn-outline btn-sm">Deadline passed: count silence as no</button>
+        <button type="button" id="b-reset" class="btn btn-ghost btn-sm">Reset rates</button>
+      </div>
+
+      <div class="result mt-6 rounded-box bg-base-200/60 p-5" aria-live="polite">
+        <p class="text-lg leading-relaxed">
+          Forecast: <strong class="font-display text-3xl" data-b="likely">{replies.likely}</strong> guests,
+          likely range <strong data-b="low">{replies.low}</strong> to <strong data-b="high">{replies.high}</strong>.
+        </p>
+        <div class="range-track mt-3" aria-hidden="true">
+          <span class="range-band" data-b="band" style={`left:${bandB.left};width:${bandB.width}`}></span>
+          <span class="range-mark" data-b="mark" style={`left:${bandB.mark}`}></span>
+        </div>
+        <p class="mt-1.5 flex justify-between text-xs text-base-content/55">
+          <span>0</span><span><span data-b="invited2">{replies.invited}</span> invited</span>
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-base-content/75">
+          <span data-b="replied">{replies.replied}</span> of <span data-b="invited3">{replies.invited}</span> have answered.
+          Set chairs for the high number. Give the caterer your confirmed count after the deadline.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="mt-10 grid items-center gap-6 sm:grid-cols-[1fr_11rem]">
+    <ToolCTA
+      slug={SLUG}
+      placement="result"
+      heading="Track every reply as it comes in"
+      body="This forecast is only as good as your counts. In Event Stories you keep the guest list on your iPhone and mark each RSVP as it arrives, with dietary requirements and seating in the same place, so you always know who has answered and who still needs a nudge."
+      buttonText="Track RSVPs in Event Stories"
+    />
+    <img
+      src="/screenshots/guest-list.webp"
+      width="1206"
+      height="2622"
+      loading="lazy"
+      alt="Event Stories guest list on iPhone, showing guests with their RSVP status"
+      class="mx-auto w-40 rounded-[1.5rem] border border-base-300 shadow-sm sm:w-44"
+    />
+  </div>
+
+  <article class="prose prose-lg mt-14 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-h2:mt-12 prose-h2:text-3xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+    <h2>The rules of thumb, and where they come from</h2>
+    <p>
+      Nobody measures turnout at private parties. What exists are planning ranges that wedding
+      and party planners publish from experience, plus one real dataset on event check-ins. These
+      are the ranges the calculator starts from. They are rules of thumb, not data we collected.
+    </p>
+
+    <div class="not-prose overflow-x-auto">
+      <table class="w-full min-w-[34rem] text-left text-base">
+        <caption class="mb-2 text-left text-sm text-base-content/60">Share of invited people who come, before any replies</caption>
+        <thead>
+          <tr class="border-b-2 border-base-content/30 text-sm">
+            <th class="py-2 pr-4">Event</th>
+            <th class="py-2 pr-4">Come</th>
+            <th class="py-2">Basis</th>
+          </tr>
+        </thead>
+        <tbody class="[&_td]:py-2.5 [&_td]:pr-4 [&_td]:align-top [&_tr]:border-b [&_tr]:border-base-300">
+          <tr><td>Wedding, mostly local</td><td class="whitespace-nowrap">80–90%</td><td>Planners' rule of 10–20% declines (<a class="text-primary" href="#src-whiteclover">White Clover</a>); about 15% for local guests (<a class="text-primary" href="#src-tmw">Text My Wedding</a>)</td></tr>
+          <tr><td>Destination wedding</td><td class="whitespace-nowrap">60–75%</td><td>25–40% declines for a destination wedding (<a class="text-primary" href="#src-tmw">Text My Wedding</a>)</td></tr>
+          <tr><td>Birthday or house party</td><td class="whitespace-nowrap">50–75%</td><td>About 60% for a general list, 75–85% for close friends and family, 40–60% for a loose housewarming list (<a class="text-primary" href="#src-partychecklist">Party Checklist</a>)</td></tr>
+          <tr><td>Kids' birthday party</td><td class="whitespace-nowrap">60–75%</td><td>75% for real friends, 60% for a whole-class invite (<a class="text-primary" href="#src-spaceplay">Space Play Academy</a>)</td></tr>
+          <tr><td>Baby shower</td><td class="whitespace-nowrap">70–80%</td><td>75–80% as a planning estimate, lower with out-of-town guests (<a class="text-primary" href="#src-babyshowershow">BabyShowerShow</a>); we take 70% as the low end</td></tr>
+          <tr><td>Free work or community event</td><td class="whitespace-nowrap">53–72%</td><td>Check-in data: median free-event no-show about 28%, 37% for free events of 10–49 people, 47% for the worse quarter (<a class="text-primary" href="#src-pheedloop">PheedLoop</a>). Here the count is sign-ups.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Once replies arrive, each group behaves differently. A wedding yes is close to certain,
+      because people book travel and buy a gift. A party yes is softer. The one published
+      breakdown by reply, from a house-party guide, puts it at 70–85% of yeses, 25–40% of maybes
+      and 5–15% of non-repliers turning up (<a href="#src-eventic">Eventic</a>). For weddings,
+      showers and kids' parties no such breakdown is published, so the calculator's defaults
+      there are our own planning numbers, set to sit inside the invite ranges above:
+    </p>
+
+    <div class="not-prose overflow-x-auto">
+      <table class="w-full min-w-[34rem] text-left text-base">
+        <caption class="mb-2 text-left text-sm text-base-content/60">Default show-up rate per reply (likely value, low to high in brackets)</caption>
+        <thead>
+          <tr class="border-b-2 border-base-content/30 text-sm">
+            <th class="py-2 pr-4">Event</th>
+            <th class="py-2 pr-4">Yes</th>
+            <th class="py-2 pr-4">Maybe</th>
+            <th class="py-2">No reply</th>
+          </tr>
+        </thead>
+        <tbody class="[&_td]:py-2.5 [&_td]:pr-4 [&_tr]:border-b [&_tr]:border-base-300">
+          {EVENT_TYPES.map((t) => (
+            <tr>
+              <td>{t.label}</td>
+              {(["yes", "maybe", "noReply"] as const).map((b) => (
+                <td class="whitespace-nowrap tabular-nums">
+                  {pct(t.show[b].likely)} <span class="text-sm text-base-content/55">({pct(t.show[b].low)}–{pct(t.show[b].high)})</span>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-base text-base-content/70">
+      A "No" counts as 0% by default. The free-event yes rate is PheedLoop's check-in range; the
+      house-party rates are Eventic's. The rest are ours. Edit them in the calculator if you know
+      your crowd.
+    </p>
+
+    <h2>A worked example: 150 invited to a local wedding</h2>
+    <p>
+      Before the invitations go out, 150 people at 80–90% gives <strong>120 to 135 guests, about
+      128</strong>. If the venue seats 120, inviting 133 keeps you inside the room even on a high
+      turnout (133 × 90% = 119.7).
+    </p>
+    <p>Two weeks later, with the RSVP deadline a few days off, the list reads:</p>
+    <ul>
+      <li>112 yes × 95% = 106.4</li>
+      <li>4 maybe × 50% = 2</li>
+      <li>12 no reply yet × 25% = 3</li>
+      <li>22 no × 0% = 0</li>
+    </ul>
+    <p>
+      That adds up to 111.4, so plan on <strong>about 111 guests, between 103 and 117</strong>.
+      The low end uses the low rate for every group (90%, 30%, 10%), the high end the high rates
+      (98%, 60%, 40%). After the deadline and one follow-up, press "Deadline passed" and the 12
+      silent guests drop out of the forecast, which becomes about 108. The caterer still gets
+      your confirmed count: the 112 yeses, with the maybes counted as no unless they answer.
+    </p>
+    <p>
+      Why is that lower than the 128 forecast at the start? The 22 nos are right on the usual 15%
+      for a local list. The difference is that the reply forecast is stricter: it takes 5% off
+      the yeses for last-minute dropouts and counts only a quarter of the 12 silent guests. Early
+      in the reply window most silence means "not yet", so raise the no-reply rate then. Near the
+      deadline silence leans toward no.
+    </p>
+
+    <h2>How to make the forecast more accurate</h2>
+    <p>
+      The calculator turns counts into a range. The quickest way to narrow the range is to shrink
+      the uncertain groups: fewer maybes, fewer silent guests.
+    </p>
+    <ul>
+      <li>
+        <strong>Set a real deadline.</strong> For a local wedding that is 3 to 4 weeks before the
+        day, about a week before the caterer needs the final count; for a destination wedding, 6
+        weeks. The <a href="/blog/wedding-rsvp-deadline/">wedding RSVP deadline guide</a> walks
+        through picking the date.
+      </li>
+      <li>
+        <strong>Send one reminder a week before the deadline</strong>, only to people who haven't
+        answered, and one personal follow-up a day or two after it. The
+        <a href="/blog/rsvp-no-shows/">RSVP no-shows guide</a> has scripts for both. Every silent
+        guest who answers moves from a 25% guess to a near-certain yes or a firm no.
+      </li>
+      <li>
+        <strong>Turn maybes into answers.</strong> A maybe is a question you haven't asked yet.
+        Ask "can we count you in for dinner?" and you get a yes or a no.
+      </li>
+      <li>
+        <strong>Count plus-ones by name.</strong> "And guest" is a seat that might fill. Decide the
+        rule before the invitations go out, as the
+        <a href="/blog/how-to-cut-wedding-guest-list/">guide to cutting the guest list</a> sets out,
+        and enter each plus-one as a person in the counts above.
+      </li>
+      <li>
+        <strong>Count kids separately in your head.</strong> Children come with their parents, so
+        they follow the parents' answer. If kids eat a different meal or need a high chair, keep a
+        separate tally next to the forecast.
+      </li>
+      <li>
+        <strong>After the deadline, silence is a no</strong> for food and seating. Set the
+        no-reply rate to 0% and give the caterer your yes count. You can add a seat for a late yes;
+        you can't un-order food.
+      </li>
+    </ul>
+
+    <h2>Turn the headcount into food</h2>
+    <p>
+      Once you have a number, the <a href="/tools/party-food-calculator/">party food calculator</a>
+      turns it into amounts per dish, and the
+      <a href="/tools/catering-tray-calculator/">catering tray calculator</a> into half and full
+      trays. Hosting a shower or a birthday? See the
+      <a href="/baby-shower-planner-app/">baby shower planner</a> and the
+      <a href="/birthday-party-planner-app/">birthday party planner</a> pages. All our free tools
+      are on the <a href="/tools/">tools page</a>.
+    </p>
+
+    <h2 id="sources">Sources</h2>
+    <p class="text-base">All are planners' rules of thumb unless marked as data.</p>
+    <ul class="text-base">
+      <li id="src-whiteclover"><a href="https://whiteclover.io/post/what-percentage-of-wedding-guests-decline" rel="noopener">White Clover, "What percentage of wedding guests decline?"</a>: 10–20% declines as a rule of thumb, and the finding that no published study measures it.</li>
+      <li id="src-tmw"><a href="https://text-my-wedding.com/wedding-rsvps/attendance-rate" rel="noopener">Text My Wedding, "How many wedding guests decline"</a>: about 15% local, 20–25% out of town, 25–40% destination.</li>
+      <li id="src-knot"><a href="https://www.theknot.com/content/how-many-people-rsvp-no" rel="noopener">The Knot, "What percentage of wedding guests RSVP yes?"</a>: start from 20% declines and adjust for travel and season.</li>
+      <li id="src-partychecklist"><a href="https://www.partychecklist.app/how-do-you-estimate-how-many-people-will-come-to-a-party/" rel="noopener">Party Checklist, "How to estimate how many people will come to your party"</a>: the 60% rule for parties.</li>
+      <li id="src-spaceplay"><a href="https://spaceplayacademy.com/blog/kids-birthday-party-guide-ages-1-8" rel="noopener">Space Play Academy, kids' birthday party guide</a>: 60–75% of invited children.</li>
+      <li id="src-babyshowershow"><a href="https://www.babyshowershow.com/blog/baby-shower-guest-list" rel="noopener">BabyShowerShow, "Baby shower guest list"</a>: 75–80% of invitees attend.</li>
+      <li id="src-eventic"><a href="https://eventic.in/blog/halloween-party-rsvp/" rel="noopener">Eventic, "Halloween party RSVP"</a>: turnout by reply for house parties.</li>
+      <li id="src-pheedloop"><a href="https://web.pheedloop.com/blog/event-data-lab-report-5" rel="noopener">PheedLoop, Event Data Lab Report #05</a> (data): check-ins at 1,070+ live events; median no-show about 20% overall, 28% free, 17% paid.</li>
+    </ul>
+  </article>
+</ToolLayout>
+
+<style is:global>
+  .turnout-tool .range-track {
+    position: relative;
+    height: 0.75rem;
+    border-radius: 999px;
+    background: oklch(var(--b3));
+  }
+  .turnout-tool .range-band {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+    background: oklch(var(--p) / 0.35);
+    transition: left 200ms ease, width 200ms ease;
+  }
+  .turnout-tool .range-mark {
+    position: absolute;
+    top: -0.25rem;
+    width: 0.25rem;
+    height: 1.25rem;
+    margin-left: -0.125rem;
+    border-radius: 2px;
+    background: oklch(var(--p));
+    transition: left 200ms ease;
+  }
+  .turnout-tool input[type="number"] {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .turnout-tool .range-band,
+    .turnout-tool .range-mark {
+      transition: none;
+    }
+  }
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    #tool,
+    #tool * {
+      visibility: visible;
+    }
+    #tool {
+      position: absolute;
+      inset: 0 0 auto 0;
+      border: 0;
+    }
+    #tool .no-print {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  import {
+    eventType,
+    toCount,
+    forecastFromInvites,
+    invitesForCapacity,
+    defaultShowRates,
+    forecastFromReplies,
+    shiftRange,
+    pct,
+    oneDecimal,
+    BUCKETS,
+  } from "../../utils/tools/turnout.mjs";
+
+  const $ = <T extends Element = HTMLElement>(sel: string) => document.querySelector(sel) as T | null;
+  const setText = (sel: string, text: string | number) => {
+    document.querySelectorAll(sel).forEach((el) => (el.textContent = String(text)));
+  };
+  const typeSel = $<HTMLSelectElement>("#t-type");
+  const invitedIn = $<HTMLInputElement>("#a-invited");
+  const capacityIn = $<HTMLInputElement>("#a-capacity");
+  const countIns = BUCKETS.map((b) => $<HTMLInputElement>(`[data-count="${b}"]`));
+  const rateIns = BUCKETS.map((b) => $<HTMLInputElement>(`[data-rate="${b}"]`));
+
+  let rates = defaultShowRates(typeSel?.value ?? "");
+
+  const placeBand = (prefix: string, low: number, likely: number, high: number, max: number) => {
+    const m = Math.max(max, 1);
+    const p = (n: number) => `${Math.min(100, (n / m) * 100).toFixed(2)}%`;
+    const bandEl = $(`[data-${prefix}="band"]`);
+    const markEl = $(`[data-${prefix}="mark"]`);
+    if (bandEl) {
+      bandEl.style.left = p(low);
+      bandEl.style.width = `calc(${p(high)} - ${p(low)})`;
+    }
+    if (markEl) markEl.style.left = p(likely);
+  };
+
+  function renderRates() {
+    BUCKETS.forEach((b, i) => {
+      const input = rateIns[i];
+      if (input) input.value = String(Math.round(rates[b].likely * 100));
+    });
+  }
+
+  function renderA() {
+    const typeId = typeSel?.value ?? "";
+    const t = eventType(typeId);
+    const f = forecastFromInvites(typeId, invitedIn?.value);
+    setText('[data-a="likely"]', f.likely);
+    setText('[data-a="low"]', f.low);
+    setText('[data-a="high"]', f.high);
+    setText('[data-a="invited"]', f.invited);
+    setText('[data-a="rates"]', `${pct(t.invite.low)} to ${pct(t.invite.high)} come, ${pct(t.invite.likely)} most likely`);
+    placeBand("a", f.low, f.likely, f.high, f.invited);
+    const fit = invitesForCapacity(typeId, capacityIn?.value);
+    setText('[data-a="safe"]', fit.safe);
+    setText('[data-a="typical"]', fit.typical);
+  }
+
+  function renderB() {
+    const counts = Object.fromEntries(BUCKETS.map((b, i) => [b, toCount(countIns[i]?.value)]));
+    const f = forecastFromReplies(counts, rates);
+    f.lines.forEach((l) => {
+      setText(`[data-line-math="${l.bucket}"]`, `${l.count} × ${pct(l.rate)} = `);
+      setText(`[data-line="${l.bucket}"]`, oneDecimal(l.likely));
+    });
+    setText('[data-b="likely"]', f.likely);
+    setText('[data-b="likely-cell"]', `≈ ${f.likely}`);
+    setText('[data-b="low"]', f.low);
+    setText('[data-b="high"]', f.high);
+    setText('[data-b="invited"]', f.invited);
+    setText('[data-b="invited2"]', f.invited);
+    setText('[data-b="invited3"]', f.invited);
+    setText('[data-b="replied"]', f.replied);
+    placeBand("b", f.low, f.likely, f.high, f.invited);
+  }
+
+  typeSel?.addEventListener("change", () => {
+    rates = defaultShowRates(typeSel.value);
+    renderRates();
+    renderA();
+    renderB();
+  });
+  invitedIn?.addEventListener("input", renderA);
+  capacityIn?.addEventListener("input", renderA);
+  countIns.forEach((el) => el?.addEventListener("input", renderB));
+  rateIns.forEach((el, i) =>
+    el?.addEventListener("input", () => {
+      if (el.value === "") return;
+      const b = BUCKETS[i];
+      rates[b] = shiftRange(rates[b], Number(el.value) / 100);
+      renderB();
+    }),
+  );
+  $("#b-deadline")?.addEventListener("click", () => {
+    rates.noReply = shiftRange(rates.noReply, 0);
+    rates.noReply.high = 0;
+    renderRates();
+    renderB();
+  });
+  $("#b-reset")?.addEventListener("click", () => {
+    rates = defaultShowRates(typeSel?.value ?? "");
+    renderRates();
+    renderB();
+  });
+  const printBtn = $<HTMLButtonElement>("#t-print");
+  if (printBtn) {
+    printBtn.hidden = false;
+    printBtn.addEventListener("click", () => window.print());
+  }
+
+  // Inputs may be restored by the browser on back/forward; sync once.
+  renderRates();
+  renderA();
+  renderB();
+</script>

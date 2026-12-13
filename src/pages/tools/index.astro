@@ -1,0 +1,143 @@
+---
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import ToolCTA from "../../components/tools/ToolCTA.astro";
+
+// Hub for the free planning tools and the use-case pages. Its job is
+// internal linking: one crawlable page that links every tool, and every
+// tool links back here through the breadcrumb.
+
+const tools = [
+  {
+    href: "/tools/party-food-calculator/",
+    name: "Party Food Calculator",
+    answers: "How much food, drinks and ice do I need?",
+    body: "Enter adults, kids and the kind of party. Get pounds of mains and sides, appetizer pieces, drinks, ice and plates, with a 10% buffer you can see.",
+  },
+  {
+    href: "/tools/catering-tray-calculator/",
+    name: "Catering Tray Calculator",
+    answers: "How many half or full trays should I order?",
+    body: "Pick your dishes and guest count. Get the number of half and full steam-table trays per dish, for a buffet or a plated meal.",
+  },
+  {
+    href: "/tools/rsvp-turnout-calculator/",
+    name: "RSVP Turnout Calculator",
+    answers: "How many of my invited guests will actually come?",
+    body: "Forecast the headcount before you send invitations, then update it as yes, no, maybe and silent replies come in.",
+  },
+];
+
+const useCases = [
+  {
+    href: "/baby-shower-planner-app/",
+    name: "Planning a baby shower",
+    body: "Co-hosts, the guest list, the wish list and the shower timeline in one plan.",
+  },
+  {
+    href: "/birthday-party-planner-app/",
+    name: "Planning a birthday party",
+    body: "Kids' parties with allergies to track, surprise parties and milestone dinners.",
+  },
+];
+
+const guides = [
+  { href: "/blog/how-much-food-per-person-for-a-party/", name: "How much food per person for a party" },
+  { href: "/blog/rsvp-no-shows/", name: "RSVP no-shows: when and how to follow up" },
+  { href: "/blog/wedding-rsvp-deadline/", name: "When should a wedding RSVP deadline be?" },
+  { href: "/blog/ultimate-event-budget-guide/", name: "Event budget planning guide" },
+];
+
+const pageUrl = new URL("/tools/", Astro.site).href;
+const listNode = {
+  "@type": "ItemList",
+  "@id": `${pageUrl}#tools`,
+  name: "Free party planning tools",
+  itemListElement: tools.map((t, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: t.name,
+    url: new URL(t.href, Astro.site).href,
+  })),
+};
+---
+
+<ToolLayout
+  title="Free Party Planning Tools & Calculators — Event Stories"
+  description="Free party planning calculators: food per guest, catering trays and RSVP turnout. No sign-up, the math shown, results you can print."
+  crumbs={[{ name: "Tools", href: "/tools/" }]}
+  schemaNodes={[listNode]}
+>
+  <header class="mb-10 max-w-2xl">
+    <h1 class="mb-4 font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+      Free party planning tools
+    </h1>
+    <p class="text-lg leading-relaxed text-base-content/80" data-speakable>
+      Three calculators for the numbers every host has to guess: how much food to buy, how many
+      catering trays to order, and how many invited guests will turn up. They are free, need no
+      sign-up and show the rules of thumb behind every result.
+    </p>
+  </header>
+
+  <section aria-labelledby="calculators" class="mb-14">
+    <h2 id="calculators" class="sr-only">Calculators</h2>
+    <ul class="grid gap-4 md:grid-cols-3">
+      {
+        tools.map((t) => (
+          <li>
+            <a
+              href={t.href}
+              class="flex h-full flex-col gap-2 rounded-box border border-base-300 p-5 transition-colors hover:border-primary focus-visible:border-primary"
+            >
+              <span class="text-sm font-semibold text-primary">{t.answers}</span>
+              <span class="font-display text-xl font-bold">{t.name}</span>
+              <span class="leading-relaxed text-base-content/75">{t.body}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="use-cases" class="mb-14">
+    <h2 id="use-cases" class="mb-4 font-display text-2xl font-bold tracking-tight">
+      Planning a specific party?
+    </h2>
+    <ul class="grid gap-4 md:grid-cols-2">
+      {
+        useCases.map((u) => (
+          <li>
+            <a
+              href={u.href}
+              class="flex h-full flex-col gap-1 rounded-box bg-base-200/60 p-5 transition-colors hover:bg-base-200"
+            >
+              <span class="font-semibold">{u.name}</span>
+              <span class="text-base-content/75">{u.body}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="guides" class="mb-14">
+    <h2 id="guides" class="mb-4 font-display text-2xl font-bold tracking-tight">
+      The guides behind the numbers
+    </h2>
+    <ul class="list-disc space-y-2 pl-5">
+      {
+        guides.map((g) => (
+          <li>
+            <a href={g.href} class="text-primary hover:underline">{g.name}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <ToolCTA
+    slug="tools"
+    placement="end"
+    heading="When the numbers turn into a plan"
+    body="A calculator gives you one answer. Event Stories keeps the rest on your iPhone: the guest list and who replied, dietary needs, tasks, the day-of schedule and your notes for each vendor."
+  />
+</ToolLayout>

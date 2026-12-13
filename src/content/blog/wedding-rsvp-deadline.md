@@ -112,6 +112,8 @@ Give guests more than one way to respond. The reply card in the envelope is the 
 
 ## Plan the Reminder and the Follow-Up
 
+To see how many of the silent guests are likely to come anyway, put your counts into the [RSVP turnout calculator](/tools/rsvp-turnout-calculator/).
+
 Here's the part hosts skip, because nobody wants to be the one who chases. Then the deadline passes with 15 of your 60 guests still silent, and the catering count is a guess.
 
 The grace period does real work, and it has a limit. What feels pushy is a string of nudges across the whole reply window. What doesn't is one reminder timed a week before the deadline, plus one personal round after it. Plan both:

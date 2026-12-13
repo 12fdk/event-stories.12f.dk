@@ -130,6 +130,8 @@ There's nothing cruel about this. You're being honest with yourself about the un
 
 ## Final numbers — and how to lock them in
 
+Still waiting on a handful of replies? The [RSVP turnout calculator](/tools/rsvp-turnout-calculator/) forecasts the final headcount from your yes, no, maybe and no-reply counts, so you can give the caterer a number you trust.
+
 Your RSVP deadline has passed. You've sent your reminders. You've decided who's in and who's out. Now it's time to lock it all down.
 
 **Confirm with your caterer or venue.** Call or email them with your final count. Most venues want numbers 48 hours before the event; caterers often prefer a week. Check their specific policy — and keep it in writing so you have a paper trail.

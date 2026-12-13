@@ -206,6 +206,8 @@ The party ends, the gifts are home, the house is slightly messy. Two things matt
 
 ## What's Next
 
+If you want the whole shower plan in one app, with co-hosts, the wish list and the timeline, see [how Event Stories handles a baby shower](/baby-shower-planner-app/).
+
 Planning a baby shower doesn't have to be a full-time job. If you break it down into the right order — date and venue, guest list and budget, a checklist with real deadlines, a wish list for guests, and a simple day-of schedule — you'll find it's more manageable than you expected.
 
 The people who benefit most from this approach are those juggling baby showers alongside everything else: school pickups, work deadlines, family drama, the general chaos of being alive in 2026. When you put the guest list, RSVP tracking, a wish list, and a day-of timeline in one place instead of scattered across sticky notes, texts, and mental checklists, the whole thing suddenly feels like a party you can actually enjoy.

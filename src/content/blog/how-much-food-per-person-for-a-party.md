@@ -241,6 +241,8 @@ Use the 10 percent on the dishes that always go first, the skewers and the roast
 
 ## Turn the portions into a shopping list
 
+If your headcount isn't 12, 24 or 40, the [party food calculator](/tools/party-food-calculator/) runs these same rules for any number of adults and kids. Ordering from a caterer instead? The [catering tray calculator](/tools/catering-tray-calculator/) turns the portions into half and full trays.
+
 Write the list in the order of the store, with the quantity on the same line as the item.
 
 - Produce: greens, vegetables, fruit, lemons, herbs.

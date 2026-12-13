@@ -70,9 +70,23 @@ Event hosts typically juggle 3–6 separate tools — spreadsheets for guests, a
 
 - [Home](${SITE}/): App overview, features, how it works, FAQ
 - [Blog](${SITE}/blog/): Practical guides on planning, budgeting, and running great events
+- [Free planning tools](${SITE}/tools/): Calculators for party food, catering trays and RSVP turnout
 - [Privacy Policy](${SITE}/privacy-policy/): Data handling and privacy commitments
 - [Terms and Conditions](${SITE}/terms-and-conditions/): Usage terms
 - [Cookies Policy](${SITE}/cookies-policy/): Cookie usage (none for tracking)
+
+## Free planning tools
+
+Browser calculators, free and without sign-up. Each shows its rules of thumb and the math.
+
+- [Party Food Calculator](${SITE}/tools/party-food-calculator/): food, drinks, ice and supplies for any guest count and party style
+- [Catering Tray Calculator](${SITE}/tools/catering-tray-calculator/): how many half or full steam-table trays to order per dish
+- [RSVP Turnout Calculator](${SITE}/tools/rsvp-turnout-calculator/): how many invited guests will come, before and while replies arrive
+
+## Use cases
+
+- [Baby shower planner app](${SITE}/baby-shower-planner-app/): planning a baby shower with co-hosts, guest list, wish list and timeline
+- [Birthday party planner app](${SITE}/birthday-party-planner-app/): kids' parties, surprise parties and milestone birthday dinners
 
 ## Guides
 
@@ -87,7 +101,7 @@ ${posts
 
 ## Quick Answers
 
-- **Is it free?** Yes. Optional Premium Lifetime upgrade (one-time, no subscription).
+- **Is it free?** Yes for one event with up to 10 guests, including tasks, schedule, notes, documents, photos and wish lists. Pro adds unlimited events and guests, budgets, sharing, contact import and PDF/calendar export: 7-day free trial, then a one-time purchase, no subscription.
 - **Does it work offline?** Yes — fully offline, ideal for venue visits.
 - **Android version?** Not currently. iPhone-only (iOS 17.0+).
 - **Does it share data?** No. Data stays on device; optional iCloud sync uses your private iCloud account.

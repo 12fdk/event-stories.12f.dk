@@ -176,6 +176,8 @@ Three quiet money-savers, from parties I've actually hosted: home-made snacks be
 
 ## A calm place to keep it all
 
+The [birthday party planner page](/birthday-party-planner-app/) shows how a kids' party plan looks in Event Stories, allergies and parent RSVPs included.
+
 The guest list with the RSVPs, the task checklist with due dates and reminders, the run of the day, and the budget — [Event Stories](https://apps.apple.com/app/id6755695151?ct=blog-first-birthday-party-checklist&mt=8) keeps all of it in one place, on your phone, with iCloud sharing so your partner or a grandparent can jump in. That's the difference between reconstructing the plan from memory and glancing at it between the cake and the cleanup.
 
 Free on the App Store · No account required · Works offline.
