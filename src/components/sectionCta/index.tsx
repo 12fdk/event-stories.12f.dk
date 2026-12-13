@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useContext } from "react";
 import { ConfigContext } from "../../utils/configContext";
+import { useUi } from "../../i18n/useUi";
 
 interface Props {
   text?: string;
@@ -17,8 +18,10 @@ function AppleGlyph({ className }: { className?: string }) {
   );
 }
 
-function SectionCta({ text = "Ready to plan your event?", variant = "default", ctaId }: Props) {
+function SectionCta({ text: textProp, variant = "default", ctaId }: Props) {
   const { appStoreLink } = useContext(ConfigContext)!;
+  const ui = useUi();
+  const text = textProp ?? ui.appStore.ctaFallback;
 
   if (!appStoreLink) return null;
 
@@ -44,7 +47,7 @@ function SectionCta({ text = "Ready to plan your event?", variant = "default", c
             className="btn btn-primary gap-2"
           >
             <AppleGlyph className="h-5 w-5" />
-            Download free
+            {ui.appStore.downloadFree}
           </a>
         </motion.div>
       </div>
@@ -67,7 +70,7 @@ function SectionCta({ text = "Ready to plan your event?", variant = "default", c
         className="btn btn-primary btn-lg gap-2"
       >
         <AppleGlyph className="h-6 w-6" />
-        Download free on the App Store
+        {ui.appStore.downloadFreeLong}
       </a>
     </motion.div>
   );

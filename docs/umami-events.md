@@ -17,6 +17,7 @@ filter by path instead of looking for per-page event names.
 | `tool-action` | print, result tabs, add/remove dish, "deadline passed", reset rates | `tool`, `action` | `data-umami-event` attrs on the buttons |
 | `faq-open` | an FAQ `<details>` question is opened, once each | `page`, `q` (first 50 chars) | EngagementTracking |
 | `tool-link-click` | a link to `/tools/*` or a `*-planner-app/` page is clicked | `to`, `area` (`content`, `nav`, `footer`, `cta`), `from` | EngagementTracking |
+| `language-switch` | a link in the language switcher (navbar menu or footer) to another language of the page | `to` (`en`, `pt-br`, `fr`, `de`) | `src/components/languageSwitcher` |
 
 ### `appstore-click` placements
 
@@ -33,6 +34,15 @@ filter by path instead of looking for per-page event names.
 | `blog-end` | end-of-post App Store box (`page` = post slug) |
 | `seo-top`, `seo-result`, `seo-end` | tool and use-case pages (`page` = slug) |
 | `link` | any other App Store link without its own tag (safety net; also `area`, `from`) |
+
+### Translated pages
+
+`/pt-br/`, `/fr/`, `/de/` (and translated posts/tools under them) use the same
+events and placements as English. Filter by path for a language. Their App
+Store links go to the local storefront (`apps.apple.com/br/...`, `/fr/`,
+`/de/`) with the locale in the campaign token: `site-event-stories-<locale>`,
+`blog-<locale>-<slug>`, `seo-<locale>-<page>`. A translated post's `page`
+property is `<locale>/<slug>`.
 
 ## Useful reads
 

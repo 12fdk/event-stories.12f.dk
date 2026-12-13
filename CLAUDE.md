@@ -63,6 +63,53 @@ Stdlib `unittest` for `tools/` (no deps). Run before every PR, together with `pn
 Reddit (stdlib, slow by design: ~1 feed/minute, cached in `.cache/`). The weekly
 Hermes blog job runs it first; see `prompt.md` §2.
 
+## Languages (i18n)
+English lives at the root and its URLs never change. Brazilian Portuguese,
+French and German live under `/pt-br/`, `/fr/`, `/de/`. Everything is in
+`src/i18n/`:
+
+| File | What |
+|---|---|
+| `locales.mjs` | `LOCALES`, `LOCALE_META` (hreflang, og:locale, App Store storefront, date locale, label), `localeFromPath`, `localizePath`, `homePath`, `entryLocale` |
+| `translations.mjs` | which page exists in which language: `PAGE_TRANSLATIONS` (static pages) + blog groups from `translationOf`; `translationsFor`, `hreflangLinks` |
+| `index.ts` | for .astro files: `alternatesFor(keyOrPath)`, `hreflangFor(keyOrPath, site)`, re-exports `t`, `formatDate`, locales |
+| `ui.ts` | typed UI-string dictionary (nav, footer, App Store badges/CTAs, blog chrome, tool chrome, switcher, schema). `t(locale).blog.minRead(7)`. `en` = the exact English strings; every locale must fill every key |
+| `useUi.ts` | `useUi()` for React islands (locale from `ConfigContext`) |
+| `blog.ts` | `getPosts(locale)`, `postPath(post)`, `postSlug(post)`: **every** post listing goes through `getPosts` |
+| `home/<locale>.ts` | text of the localized home (`HomeCopy`); `localizedHomeConfig`, `localizedChrome` build the config |
+
+Rules:
+- The language comes from the URL. `Layout.astro` sets `<html lang>`,
+  `content-language`, `og:locale` (+ `og:locale:alternate`), the self
+  canonical, JSON-LD `inLanguage`, and `<link rel="alternate" hreflang>` for
+  every existing translation plus `x-default` → English. Untranslated pages get
+  no hreflang and no language switcher. The sitemap (`astro.config.mjs`) adds
+  the same alternates from the same index.
+- **Translated blog post:** `src/content/blog/<locale>/<slug>.md` (slug in the
+  target language). Frontmatter = the English schema plus
+  `translationOf: <english-slug>`. It is served at `/<locale>/blog/<slug>/` by
+  `src/pages/[locale]/blog/[...slug].astro`; `/<locale>/blog/` appears with the
+  first post. English routes, RSS and llms.txt use `getPosts("en")` and never
+  see it. Its App Store links go to the local storefront with
+  `ct=blog-<locale>-<slug>`; Umami `page` = `<locale>/<slug>`. Mid-article and
+  end CTA copy per locale: `src/utils/blogCta.mjs` (`TOPICS_BY_LOCALE`,
+  `CARD_CHROME`). `relatedSlugs` may name posts of the same language.
+- **Translated tool page:** a route file under `src/pages/<locale>/tools/<slug>.astro`
+  (slug in the target language) using `ToolLayout`. Add the pair to
+  `PAGE_TRANSLATIONS` in `translations.mjs`, e.g.
+  `"tools/party-food-calculator": { en: "/tools/party-food-calculator/", fr: "/fr/tools/<slug>/" }`.
+  Give `ToolCTA` a `slug` starting with the locale (`fr/tools/<slug>`) so the
+  token is `seo-fr-tools-<slug>`; storefront and chrome follow the URL.
+  A translated `/tools/` index goes in `PAGE_TRANSLATIONS.tools` (the navbar
+  then links it instead of the English one).
+- App Store links on translated pages always use `siteAppStoreUrl(locale)`,
+  `blogCampaignUrl("<locale>/<slug>")` or `seoCampaignUrl("<locale>/...")`
+  (`src/utils/appStoreCampaign.mjs`) and keep the Umami placements in
+  `docs/umami-events.md`.
+- Translations are written for the market (search terms people use), not word
+  for word. pt-BR uses "você", fr "vous", de "du" (like the App Store listing).
+- Tests: `src/i18n/i18n.test.mjs` (part of `make test`).
+
 ## Configuration
 Main configuration in `src/utils/config.ts` - customize:
 - App details

@@ -2,12 +2,14 @@ import clsx from "clsx";
 import { motion } from "framer-motion";
 import { useContext, useState } from "react";
 import { ConfigContext } from "../../../../utils/configContext";
+import { useUi } from "../../../../i18n/useUi";
 import SectionHeading from "../../../../components/sectionHeading";
 
 function Faq() {
   const {
     home: { faq },
   } = useContext(ConfigContext)!;
+  const ui = useUi();
   const [activeIndex, setActiveIndex] = useState<number>();
 
   if (!faq) return null;
@@ -19,9 +21,9 @@ function Faq() {
     >
       <div className="grid gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
         <SectionHeading
-          label="Before you RSVP"
+          label={ui.home.faqLabel}
           title={faq.title}
-          subtitle="Everything hosts ask before they start planning."
+          subtitle={ui.home.faqSubtitle}
         />
 
         <motion.div

@@ -4,10 +4,12 @@ import { withBase } from "../../utils/basePath";
 import IphoneFrame from "../../components/iphoneFrame";
 import { motion } from "framer-motion";
 import clsx from "clsx";
+import { useUi } from "../../i18n/useUi";
 
 function AppBanner() {
   const { googlePlayLink, appStoreLink, appBanner } =
     useContext(ConfigContext)!;
+  const ui = useUi();
 
   if (!appBanner) return null;
   return (
@@ -36,7 +38,7 @@ function AppBanner() {
           <div className="flex-1">
             <p className="tick-label flex items-center gap-2.5 text-neutral-content/60">
               <span aria-hidden="true" className="foil-tick" />
-              The last detail
+              {ui.home.bannerLabel}
             </p>
             <h2 className="mb-0 mt-4 font-display text-4xl font-semibold leading-[1.05] tracking-tightest md:text-5xl">
               {appBanner.title}
@@ -50,7 +52,7 @@ function AppBanner() {
                   <a data-umami-event="playstore-click" data-umami-event-placement="banner" href={googlePlayLink}>
                     <img
                       className="h-[52px]"
-                      alt="Download on Google Play"
+                      alt={ui.appStore.playBadgeAlt}
                       src={withBase("/stores/google-play.svg")}
                       width={156}
                       height={52}
@@ -63,7 +65,7 @@ function AppBanner() {
                   <a data-umami-event="appstore-click" data-umami-event-placement="banner" href={appStoreLink} target="_blank" rel="noopener noreferrer">
                     <img
                       className="h-[52px]"
-                      alt="Download on the App Store"
+                      alt={ui.appStore.badgeAlt}
                       src={withBase("/stores/app-store.svg")}
                       width={156}
                       height={52}

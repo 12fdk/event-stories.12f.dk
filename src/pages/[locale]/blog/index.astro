@@ -1,0 +1,18 @@
+---
+/** /<locale>/blog/: only for a locale with at least one published post. */
+import BlogIndexPage from "../../../components/blog/BlogIndexPage.astro";
+import { LOCALES, DEFAULT_LOCALE, type Locale } from "../../../i18n";
+import { getPosts } from "../../../i18n/blog";
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of LOCALES.filter((l) => l !== DEFAULT_LOCALE)) {
+    if ((await getPosts(locale)).length > 0) paths.push({ params: { locale } });
+  }
+  return paths;
+}
+
+const locale = Astro.params.locale as Locale;
+---
+
+<BlogIndexPage locale={locale} />

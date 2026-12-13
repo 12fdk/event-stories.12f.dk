@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useContext } from "react";
 import { ConfigContext } from "../../../../utils/configContext";
+import { useUi } from "../../../../i18n/useUi";
 import { withBase } from "../../../../utils/basePath";
 import SectionHeading from "../../../../components/sectionHeading";
 
@@ -8,6 +9,7 @@ function Gallery() {
   const {
     home: { gallery },
   } = useContext(ConfigContext)!;
+  const ui = useUi();
   if (!gallery) return null;
 
   return (
@@ -17,7 +19,7 @@ function Gallery() {
     >
       <div className="mx-auto max-w-screen-lg px-4 py-20 md:py-28">
         <SectionHeading
-          label="A closer look"
+          label={ui.home.galleryLabel}
           title={gallery.title}
           subtitle={gallery.subtitle}
         />

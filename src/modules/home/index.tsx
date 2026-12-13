@@ -15,6 +15,7 @@ import Testimonials from "./_components/testimonials";
 import WritingSection from "./_components/writing";
 import StickyDownload from "../../components/stickyDownload";
 import SectionCta from "../../components/sectionCta";
+import { t } from "../../i18n/ui";
 
 interface Props {
   config: TemplateConfig;
@@ -22,6 +23,7 @@ interface Props {
 }
 
 function Home({ config, posts = [] }: Props) {
+  const ui = t(config.locale);
   return (
     <ConfigContext.Provider value={config}>
       <MotionConfig reducedMotion="user">
@@ -29,10 +31,10 @@ function Home({ config, posts = [] }: Props) {
         <Header />
         <Features />
         <UseCases />
-        <SectionCta text="Ready to plan your perfect event?" variant="minimal" ctaId="home-cta-1-inline" />
+        <SectionCta text={ui.home.ctaReady} variant="minimal" ctaId="home-cta-1-inline" />
         <HowItWorks />
         <Gallery />
-        <SectionCta text="Join event planners organizing memorable celebrations" variant="minimal" ctaId="home-cta-2-inline" />
+        <SectionCta text={ui.home.ctaJoin} variant="minimal" ctaId="home-cta-2-inline" />
         <Testimonials />
         <WritingSection posts={posts} />
         <Faq />

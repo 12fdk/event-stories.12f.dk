@@ -4,6 +4,7 @@ import "swiper/css";
 import { motion } from "framer-motion";
 import { useContext } from "react";
 import { ConfigContext } from "../../../../utils/configContext";
+import { useUi } from "../../../../i18n/useUi";
 import { Autoplay } from "swiper/modules";
 import SectionHeading from "../../../../components/sectionHeading";
 
@@ -11,12 +12,13 @@ function Testimonials() {
   const {
     home: { testimonials },
   } = useContext(ConfigContext)!;
+  const ui = useUi();
   if (!testimonials) return null;
 
   return (
     <section className="mx-auto max-w-screen-lg px-4 py-20 md:py-28">
       <SectionHeading
-        label="The guest book"
+        label={ui.home.testimonialsLabel}
         title={testimonials.title}
         subtitle={testimonials.subtitle}
       />

@@ -1,0 +1,53 @@
+---
+/**
+ * Localized home pages: /pt-br/, /fr/, /de/. Same modules as the English
+ * home (src/modules/home), text from src/i18n/home/<locale>.ts, chrome from
+ * src/i18n/ui.ts, App Store links on the local storefront.
+ */
+import HomePage from "@modules/home"
+import Layout from "Layout.astro"
+import defaultTemplateConfig from "utils/config"
+import { fetchAppStoreData, fallbackAppStoreData, toAppStoreMetadata } from "utils/appStoreData"
+import { readingTime } from "utils/readingTime"
+import type { TemplateConfig } from "utils/configType"
+import { PAGE_TRANSLATIONS, alternatesFor, formatDate, type Locale } from "../../i18n"
+import { getPosts, postPath } from "../../i18n/blog"
+import { localizedHomeConfig } from "../../i18n/home"
+
+type HomeLocale = Exclude<Locale, "en">;
+
+export function getStaticPaths() {
+  return Object.keys(PAGE_TRANSLATIONS.home ?? {})
+    .filter((locale) => locale !== "en")
+    .map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as HomeLocale;
+const appStoreData = (await fetchAppStoreData()) ?? fallbackAppStoreData;
+
+// Teasers only for posts that exist in this language (none until #84).
+const posts = (await getPosts(locale)).slice(0, 3).map((post) => ({
+  slug: post.slug,
+  href: postPath(post),
+  title: post.data.title,
+  description: post.data.description,
+  date: formatDate(locale, post.data.publishDate, "short"),
+  minutes: readingTime(post.body).minutes,
+}));
+
+const base: TemplateConfig = {
+  ...defaultTemplateConfig,
+  logo: appStoreData.artworkUrl512.startsWith("http")
+    ? appStoreData.artworkUrl512
+    : defaultTemplateConfig.logo,
+  appStore: toAppStoreMetadata(appStoreData),
+};
+const config: TemplateConfig = {
+  ...localizedHomeConfig(locale, base),
+  alternates: alternatesFor("home"),
+};
+---
+
+<Layout {...config}>
+  <HomePage client:load config={config} posts={posts} />
+</Layout>

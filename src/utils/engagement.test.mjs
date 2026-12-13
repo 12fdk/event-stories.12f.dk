@@ -45,6 +45,9 @@ test("toolPath keeps only same-site tool and use-case pages", () => {
   assert.equal(toolPath("/tools/party-food-calculator", ORIGIN), "/tools/party-food-calculator/");
   assert.equal(toolPath("/baby-shower-planner-app/#faq", ORIGIN), "/baby-shower-planner-app/");
   assert.equal(toolPath("/blog/rsvp-no-shows/", ORIGIN), null);
+  assert.equal(toolPath("/fr/tools/calculateur-buffet", ORIGIN), "/fr/tools/calculateur-buffet/");
+  assert.equal(toolPath("/pt-br/tools/", ORIGIN), "/pt-br/tools/");
+  assert.equal(toolPath("/fr/blog/x/", ORIGIN), null);
   assert.equal(toolPath("https://example.com/tools/", ORIGIN), null);
   assert.equal(toolPath("javascript:alert(1)", ORIGIN), null);
 });

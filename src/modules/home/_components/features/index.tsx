@@ -1,12 +1,14 @@
 import { motion } from "framer-motion";
 import { useContext } from "react";
 import { ConfigContext } from "../../../../utils/configContext";
+import { useUi } from "../../../../i18n/useUi";
 import SectionHeading from "../../../../components/sectionHeading";
 
 function Features() {
   const {
     home: { features },
   } = useContext(ConfigContext)!;
+  const ui = useUi();
   if (!features) return null;
 
   return (
@@ -15,7 +17,7 @@ function Features() {
       className="mx-auto max-w-screen-lg px-4 py-20 md:py-28"
     >
       <SectionHeading
-        label="The suite"
+        label={ui.home.featuresLabel}
         title={features.title}
         subtitle={features.subtitle}
       />

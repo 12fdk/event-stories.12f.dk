@@ -1,5 +1,6 @@
 ---
-import { seoCampaignUrl } from "../../utils/appStoreCampaign.mjs";
+import { seoCampaignUrl, storefrontFor } from "../../utils/appStoreCampaign.mjs";
+import { localeFromPath, t } from "../../i18n";
 
 /**
  * App Store CTA for the tool and landing pages.
@@ -13,6 +14,11 @@ import { seoCampaignUrl } from "../../utils/appStoreCampaign.mjs";
  * The free-tier line is deliberate: free covers 1 event and up to 10 guests,
  * budgets and unlimited guests are Pro. Visitors of a 30-guest calculator
  * will meet that limit, so the CTA says it before they tap.
+ *
+ * On a translated page (/<locale>/...) the button and fine print come from
+ * src/i18n/ui.ts (`tool`), and the link goes to that locale's storefront.
+ * Give translated pages a slug with the locale first (`fr/outils/<slug>`), so
+ * the campaign token (`seo-fr-outils-...`) and Umami `page` stay distinct.
  */
 
 interface Props {
@@ -24,16 +30,19 @@ interface Props {
   compact?: boolean;
 }
 
+const locale = localeFromPath(Astro.url.pathname);
+const ui = t(locale);
+
 const {
   slug,
   placement,
   heading,
   body,
-  buttonText = "Get Event Stories free on the App Store",
+  buttonText = ui.tool.ctaButton,
   compact = false,
 } = Astro.props as Props;
 
-const href = seoCampaignUrl(slug);
+const href = seoCampaignUrl(slug, { storefront: storefrontFor(locale) });
 const ctaId = `seo-cta-${slug.replace(/\//g, "-")}`;
 ---
 
@@ -60,8 +69,6 @@ const ctaId = `seo-cta-${slug.replace(/\//g, "-")}`;
     {buttonText}
   </a>
   <p class="mt-3 text-sm text-base-content/60">
-    iPhone, iOS 17+. Free for one event with up to 10 guests. Pro adds unlimited
-    guests, budgets and sharing: try it free for 7 days, then keep it with a
-    one-time purchase. No subscription.
+    {ui.tool.ctaFinePrint}
   </p>
 </aside>

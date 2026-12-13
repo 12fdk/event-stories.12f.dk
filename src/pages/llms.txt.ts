@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { getCollection } from "astro:content";
+import { getPosts } from "../i18n/blog";
 import { LLMS_APP_STORE_URL } from "../utils/appStoreCampaign.mjs";
 
 // llms.txt is generated rather than committed as a static file. The previous
@@ -11,9 +11,8 @@ import { LLMS_APP_STORE_URL } from "../utils/appStoreCampaign.mjs";
 const SITE = "https://event-stories.12f.dk";
 
 export const GET: APIRoute = async () => {
-  const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
-  );
+  // English posts only; translations (src/content/blog/<locale>/) stay out.
+  const posts = await getPosts("en");
 
   const iso = (d: Date) => d.toISOString().slice(0, 10);
   // Newest post date, falling back to build date for an empty collection.

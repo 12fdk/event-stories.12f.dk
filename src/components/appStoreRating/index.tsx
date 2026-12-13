@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useContext } from "react";
 import { ConfigContext } from "../../utils/configContext";
+import { t } from "../../i18n/ui";
 
 interface Props {
   className?: string;
@@ -99,7 +100,7 @@ function AppStoreRating({ className = "", showReviewCount = true, size = "md" }:
       {/* Review count */}
       {showReviewCount && ratingCount > 0 && (
         <span className={`${styles.count} text-base-content/60`}>
-          ({ratingCount.toLocaleString()} {ratingCount === 1 ? "review" : "reviews"})
+          ({ratingCount.toLocaleString()} {t(config?.locale).appStore.reviews(ratingCount)})
         </span>
       )}
     </motion.div>
