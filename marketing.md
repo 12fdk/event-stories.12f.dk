@@ -229,7 +229,6 @@ patterns, not dates: never state a date or a statistic for them in a post.
 | Oct 19 | 2 | Carousel | Checklist / timeline | "Halloween party checklist: two weeks out to the doorbell." | — | — | published 2026-10-15 6ad00941d7b6ea002b02 (text-heavy, superseded) |
 | Oct 15 | 1 | Carousel | Co-planner sharing (wedding) | "120 guests. 14 vendors. 3 months." (photo-led rebuild) | 7 photos + 2 text | — | published 2026-10-15 6ad0c101c6029493303d, IG p/Deg7gp2Cdfd |
 | Nov 30 | 4 | Carousel | Checklist / timeline | "NYE party: 4 weeks, 2 weeks, 2 hours before midnight." | black and gold, sequins, macro shots | built 2026-11-26 6b0796b4e78a460f26eb |
-| Dec 21 | 1 | Reel | Guest list / RSVPs | "NYE in 10 days: 25 invited, 9 replied." | snowy street at night, lit windows from outside | built 2026-12-14 postiz:cmxmo12o70004uw990baxusnj |
 | Dec 21 | 2 | Carousel | Guest list (wedding) | "Engaged at Christmas? Before you book anything: decide the guest count." | two mugs and a guest list on paper, fireplace glow | built 2026-12-15 postiz:cmxo2y8fd000fuw991oumdxgq |
 | Dec 21 | 3 | Reel | Several events | "Christmas Eve, Boxing Day brunch, NYE — three parties, three plans." | three table settings in sequence, morning → noon → night light | built 2026-12-16 postiz:cmxpipcqz000suw99cahg52aq |
 | Dec 21 | 4 | Carousel | Schedule / timeline | "NYE: the last 24 hours, hour by hour." | clock faces and confetti, high contrast black/silver | queued |
