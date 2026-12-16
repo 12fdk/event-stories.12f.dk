@@ -54,7 +54,7 @@ faq:
 
 relatedSlugs:
   - "how-much-food-per-person-for-a-party"
-  - "dinner-party-timeline"
+  - "baby-shower-budget"
   - "first-birthday-party-checklist"
 ---
 

@@ -296,7 +296,17 @@ const templateConfig: TemplateConfig = {
       title: "Writing",
       subtitle:
         "Tips and guides for planning memorable events.",
-posts: [
+    posts: [
+        {
+          slug: "baby-shower-budget",
+          title: "How Much to Budget for a Baby Shower",
+          description:
+            "How much to budget for a baby shower? A line-by-line cost breakdown for a 20-guest home shower (US, 2026), with three budget tiers you can copy.",
+          date: "2026-12-16",
+          tags: ["baby shower", "baby shower budget", "party budget", "hosting"],
+          readingTime: 8,
+          author: "Robert Jensen",
+        },
         {
           slug: "wedding-rsvp-deadline",
           title: "When Should a Wedding RSVP Deadline Be?",

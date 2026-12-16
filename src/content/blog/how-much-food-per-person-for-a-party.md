@@ -53,7 +53,7 @@ faq:
 
 relatedSlugs:
   - "plan-a-birthday-dinner"
-  - "dinner-party-timeline"
+  - "baby-shower-budget"
   - "baby-shower-planning-guide"
   - "first-birthday-party-checklist"
 ---
