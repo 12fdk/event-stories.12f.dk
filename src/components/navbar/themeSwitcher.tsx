@@ -18,10 +18,13 @@ function ThemeSwitcher() {
         return darkTheme;
       }
     }
-    const theme = localStorage.getItem("theme") ?? getPreferredColorScheme();
+    const stored = localStorage.getItem("theme");
+    const theme =
+      stored === lightTheme || stored === darkTheme ? stored : getPreferredColorScheme();
     if (!theme) return;
+    document.documentElement.setAttribute("data-theme", theme);
     setMode(theme);
-  }, [darkTheme]);
+  }, [lightTheme, darkTheme]);
 
   const isDarkMode = mode === darkTheme;
 

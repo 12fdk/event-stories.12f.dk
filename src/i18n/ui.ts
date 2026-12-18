@@ -69,6 +69,8 @@ export interface UIStrings {
     demoPlay: string;
     demoPause: string;
     testimonialsLabel: string;
+    testimonialsPause: string;
+    testimonialsPlay: string;
     faqLabel: string;
     faqSubtitle: string;
     writingLabel: string;
@@ -173,6 +175,8 @@ const en: UIStrings = {
     demoPlay: "Play video",
     demoPause: "Pause video",
     testimonialsLabel: "The guest book",
+    testimonialsPause: "Pause testimonials",
+    testimonialsPlay: "Play testimonials",
     faqLabel: "Before you RSVP",
     faqSubtitle: "Everything hosts ask before they start planning.",
     writingLabel: "Writing",
@@ -279,6 +283,8 @@ const ptBr: UIStrings = {
     demoPlay: "Reproduzir vídeo",
     demoPause: "Pausar vídeo",
     testimonialsLabel: "Quem usa",
+    testimonialsPause: "Pausar depoimentos",
+    testimonialsPlay: "Reproduzir depoimentos",
     faqLabel: "Antes de começar",
     faqSubtitle: "O que todo anfitrião pergunta antes de começar a planejar.",
     writingLabel: "Blog",
@@ -385,6 +391,8 @@ const fr: UIStrings = {
     demoPlay: "Lire la vidéo",
     demoPause: "Mettre la vidéo en pause",
     testimonialsLabel: "Ils l'utilisent",
+    testimonialsPause: "Mettre les témoignages en pause",
+    testimonialsPlay: "Faire défiler les témoignages",
     faqLabel: "Avant de commencer",
     faqSubtitle: "Les questions que l'on se pose avant d'organiser une fête.",
     writingLabel: "Blog",
@@ -491,6 +499,8 @@ const de: UIStrings = {
     demoPlay: "Video abspielen",
     demoPause: "Video anhalten",
     testimonialsLabel: "Das Gästebuch",
+    testimonialsPause: "Stimmen anhalten",
+    testimonialsPlay: "Stimmen abspielen",
     faqLabel: "Vorab geklärt",
     faqSubtitle: "Was Gastgeber fragen, bevor sie mit der Planung loslegen.",
     writingLabel: "Blog",

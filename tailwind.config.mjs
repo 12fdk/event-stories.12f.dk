@@ -39,6 +39,9 @@ export default {
   },
   plugins: [require("daisyui"), require("@tailwindcss/typography")],
   daisyui: {
+    // Applied under prefers-color-scheme: dark; the inline script in
+    // Layout.astro and navbar/themeSwitcher.tsx use the same name.
+    darkTheme: "home-dark",
     themes: [
       // "Letterpress" — invitation stock and plum ink, raspberry rose for
       // actions, champagne foil reserved for the run-of-show programme.
