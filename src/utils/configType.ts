@@ -2,17 +2,6 @@ import type { AppStoreMetadata } from "./appStoreData";
 import type { Locale } from "../i18n/locales.mjs";
 import type { Alternate } from "../i18n/translations.mjs";
 
-export type BlogPost = {
-    slug: string;
-    title: string;
-    description: string;
-    date: string;
-    image?: string;
-    tags: string[];
-    readingTime: number;
-    author: string;
-};
-
 export type TemplateConfig = {
     appStore?: AppStoreMetadata;
     /** Page language (src/i18n). Omitted = English. */
@@ -199,13 +188,6 @@ plans?: {
                 rows: string[];
             }[] | undefined;
         };
-        writing?: {
-            id?: string | undefined;
-            title: string;
-            subtitle?: string | undefined;
-            posts: BlogPost[];
-            allPostsLink: string;
-        } | undefined;
     };
     blog: {
         seo: {

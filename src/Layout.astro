@@ -63,7 +63,7 @@ const hasRealRating =
   !!appStore && appStore.rating > 0 && appStore.ratingCount > 0;
 const appVersion = appStore?.version ?? "1.0";
 const appDescription = appStore?.description ?? seo.description;
-const datePublished = appStore?.lastUpdated?.slice(0, 10) ?? "2025-01-01";
+const datePublished = appStore?.lastUpdated?.slice(0, 10) || "2025-01-01";
 const iosRequirement = appStore?.minimumOsVersion ?? "17.0";
 
 const screenshotURLs = home?.header?.screenshots?.map(s =>

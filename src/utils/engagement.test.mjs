@@ -70,6 +70,9 @@ test("ctaPlacement reads the slot from the CTA id", () => {
   assert.equal(ctaPlacement("seo-cta-tools-top"), "top");
   assert.equal(ctaPlacement("blog-cta-end-rsvp-no-shows"), "end");
   assert.equal(ctaPlacement("blog-inline-cta-rsvp-no-shows"), "inline");
+  // A post slug ending in a slot name must not override the blog prefix.
+  assert.equal(ctaPlacement("blog-inline-cta-party-weekend-end"), "inline");
+  assert.equal(ctaPlacement("blog-cta-end-guest-list-top"), "end");
   assert.equal(ctaPlacement(undefined), "other");
 });
 

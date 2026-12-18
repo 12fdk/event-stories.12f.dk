@@ -29,9 +29,20 @@ const APP_ID = "6755695151";
 const COUNTRY = "dk";
 const API_URL = `https://itunes.apple.com/lookup?id=${APP_ID}&country=${COUNTRY}`;
 
-export async function fetchAppStoreData(): Promise<AppStoreData | null> {
+// Every page layout asks for this data, so one build would otherwise hit the
+// lookup API dozens of times (and get rate-limited into the fallback). The
+// first call's promise is shared by all later calls.
+let cached: Promise<AppStoreData | null> | undefined;
+
+export function fetchAppStoreData(): Promise<AppStoreData | null> {
+  cached ??= loadAppStoreData();
+  return cached;
+}
+
+async function loadAppStoreData(): Promise<AppStoreData | null> {
   try {
-    const response = await fetch(API_URL);
+    // A hung request must not stall the build: give up and use the fallback.
+    const response = await fetch(API_URL, { signal: AbortSignal.timeout(10_000) });
     if (!response.ok) {
       console.warn(`App Store API returned ${response.status}`);
       return null;
@@ -44,6 +55,7 @@ export async function fetchAppStoreData(): Promise<AppStoreData | null> {
       return null;
     }
 
+    console.info(`App Store lookup: ${API_URL} (version ${data.results[0].version})`);
     return data.results[0];
   } catch (error) {
     console.error("Failed to fetch App Store data:", error);
