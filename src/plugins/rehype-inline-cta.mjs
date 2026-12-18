@@ -1,4 +1,4 @@
-import { blogCampaignUrl } from "../utils/appStoreCampaign.mjs";
+import { APP_ID, blogCampaignUrl } from "../utils/appStoreCampaign.mjs";
 import { CARD_CHROME, planInlineCta, topicFor, topicsFor } from "../utils/blogCta.mjs";
 import { DEFAULT_LOCALE, isLocale } from "../i18n/locales.mjs";
 
@@ -26,11 +26,18 @@ const text = (node) =>
     ? node.value
     : (node.children ?? []).map(text).join("");
 
+/**
+ * True for a link to Event Stories on the App Store. Other App Store links
+ * (a competitor, a tool a post recommends) are left exactly as written.
+ */
+const isOurAppLink = (node) => {
+  const href = String(node.properties?.href ?? "");
+  return node.tagName === "a" && href.includes("apps.apple.com") && href.includes(`id${APP_ID}`);
+};
+
 const hasAppLink = (node) =>
   node.type === "element" &&
-  ((node.tagName === "a" &&
-    String(node.properties?.href ?? "").includes("apps.apple.com")) ||
-    (node.children ?? []).some(hasAppLink));
+  (isOurAppLink(node) || (node.children ?? []).some(hasAppLink));
 
 // A paragraph ending in a colon introduces a list; turning it into a card
 // would orphan the list, so it is skipped.
@@ -58,11 +65,7 @@ function track(slug, placement = "blog-inline") {
 /** Point every App Store link on this post at its `blog-<slug>` campaign. */
 function retagAppStoreLinks(node, slug) {
   if (!node || typeof node !== "object") return;
-  if (
-    node.type === "element" &&
-    node.tagName === "a" &&
-    String(node.properties?.href ?? "").includes("apps.apple.com")
-  ) {
+  if (node.type === "element" && isOurAppLink(node)) {
     node.properties.href = blogCampaignUrl(slug, {
       preservePtFrom: String(node.properties.href),
     });
@@ -78,10 +81,7 @@ function retagAppStoreLinks(node, slug) {
 /** Stamp the tracking attributes onto App Store links inside a paragraph. */
 function stampLinks(node, slug) {
   if (node.type !== "element") return;
-  if (
-    node.tagName === "a" &&
-    String(node.properties?.href ?? "").includes("apps.apple.com")
-  ) {
+  if (isOurAppLink(node)) {
     Object.assign(node.properties, track(slug));
   }
   (node.children ?? []).forEach((c) => stampLinks(c, slug));

@@ -105,9 +105,11 @@ export function isAppStoreUrl(href) {
 /** Placement suffix of a data-cta-id ("seo-cta-tools-x-result" → "result"). */
 export function ctaPlacement(ctaId) {
   const id = String(ctaId ?? "");
-  const m = id.match(/-(top|result|end|inline)$/);
-  if (m) return m[1];
+  // Blog ids end in the post slug, which may itself end in "-top" or "-end":
+  // their prefix names the slot, so it is checked first.
   if (id.startsWith("blog-cta-end")) return "end";
   if (id.startsWith("blog-inline-cta")) return "inline";
+  const m = id.match(/-(top|result|end|inline)$/);
+  if (m) return m[1];
   return "other";
 }
