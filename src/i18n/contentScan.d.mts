@@ -8,5 +8,7 @@ export interface BlogEntryRef {
   publishDate?: string | undefined;
   updatedDate?: string | undefined;
 }
-export function parseFrontmatter(raw: string): Omit<BlogEntryRef, "slug" | "locale">;
+export function parseFrontmatter(
+  raw: string,
+): Omit<BlogEntryRef, "slug" | "locale"> & { slug?: string | undefined };
 export function readBlogEntries(dir?: string): BlogEntryRef[];

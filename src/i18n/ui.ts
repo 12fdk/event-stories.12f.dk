@@ -115,6 +115,12 @@ export interface UIStrings {
     reset: string;
     result: string;
   };
+  /** <head> metadata (src/Layout.astro). The RSS feed itself is English only. */
+  head: {
+    rssTitle: string;
+    ogImageAlt: string;
+    twitterImageAlt: string;
+  };
   schema: {
     breadcrumbHome: string;
     howToName: string;
@@ -219,6 +225,12 @@ const en: UIStrings = {
     print: "Print",
     reset: "Reset",
     result: "Result",
+  },
+  head: {
+    rssTitle: "Event Stories Blog",
+    ogImageAlt:
+      "Event Stories - Party Planner app for iPhone showing guest lists, budget tracking, and event schedules",
+    twitterImageAlt: "Event Stories - Party Planner app for iPhone",
   },
   schema: {
     breadcrumbHome: "Home",
@@ -326,6 +338,12 @@ const ptBr: UIStrings = {
     reset: "Recomeçar",
     result: "Resultado",
   },
+  head: {
+    rssTitle: "Blog do Event Stories (em inglês)",
+    ogImageAlt:
+      "Event Stories - app para organizar festas no iPhone com lista de convidados, controle de orçamento e cronograma do evento",
+    twitterImageAlt: "Event Stories - app para organizar festas no iPhone",
+  },
   schema: {
     breadcrumbHome: "Início",
     howToName: "Como organizar sua festa com o Event Stories",
@@ -432,6 +450,12 @@ const fr: UIStrings = {
     reset: "Réinitialiser",
     result: "Résultat",
   },
+  head: {
+    rssTitle: "Blog Event Stories (en anglais)",
+    ogImageAlt:
+      "Event Stories - l'app iPhone pour organiser une fête : liste des invités, suivi du budget et programme de l'événement",
+    twitterImageAlt: "Event Stories - l'app iPhone pour organiser une fête",
+  },
   schema: {
     breadcrumbHome: "Accueil",
     howToName: "Comment organiser votre fête avec Event Stories",
@@ -537,6 +561,12 @@ const de: UIStrings = {
     print: "Drucken",
     reset: "Zurücksetzen",
     result: "Ergebnis",
+  },
+  head: {
+    rssTitle: "Event Stories Blog (auf Englisch)",
+    ogImageAlt:
+      "Event Stories - Partyplaner-App fürs iPhone mit Gästeliste, Budgetplanung und Ablaufplan",
+    twitterImageAlt: "Event Stories - Partyplaner-App fürs iPhone",
   },
   schema: {
     breadcrumbHome: "Start",
