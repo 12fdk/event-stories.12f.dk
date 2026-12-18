@@ -11,7 +11,6 @@ const {
   title,
   description,
   ogImage: providedOgImage,
-  canonicalPath,
   articleSchema,
   publishedTime,
   modifiedTime,
@@ -20,9 +19,8 @@ const {
   extraNodes,
 } = Astro.props;
 
-const canonicalURL = canonicalPath
-  ? new URL(canonicalPath, Astro.site)
-  : Astro.url;
+// Same URL as Layout's <link rel="canonical"> (always the page's own path).
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 // Language from the URL: /fr/blog/... renders French chrome (src/i18n/ui.ts).
 const locale = localeFromPath(Astro.url.pathname);

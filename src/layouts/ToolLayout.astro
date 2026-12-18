@@ -21,12 +21,14 @@ import { localizedChrome, localeIndexes } from "../i18n/home";
  * A translated tool page is a route under src/pages/<locale>/...: the layout
  * reads the locale from the URL, renders the chrome in that language
  * (src/i18n/ui.ts → `tool`), and lists hreflang alternates from
- * PAGE_TRANSLATIONS (src/i18n/translations.mjs).
+ * PAGE_TRANSLATIONS (src/i18n/translations.mjs). Crumbs may point at the
+ * English page (`/tools/`): they are localized or marked below.
  */
 
 interface Crumb {
   name: string;
   href: string;
+  hrefLang?: string;
 }
 
 interface Props {
@@ -39,10 +41,19 @@ interface Props {
   modifiedTime?: string;
 }
 
-const { title, description, crumbs, faq = [], schemaNodes = [], ogImage, modifiedTime } =
+const { title, description, crumbs: givenCrumbs, faq = [], schemaNodes = [], ogImage, modifiedTime } =
   Astro.props as Props;
 
 const locale = localeFromPath(Astro.url.pathname);
+
+// A crumb outside the page's language (e.g. /tools/ on /fr/tools/...) goes to
+// its translation when one exists (PAGE_TRANSLATIONS), else stays English and
+// is marked "(EN)" + hreflang=en, like the footer (localizedChrome).
+const crumbs: Crumb[] = givenCrumbs.map((c) => {
+  if (locale === "en" || localeFromPath(c.href) === locale) return c;
+  const local = alternatesFor(c.href).find((a) => a.locale === locale)?.path;
+  return local ? { ...c, href: local } : { ...c, name: `${c.name} (EN)`, hrefLang: "en" };
+});
 const ui = t(locale);
 const homeHref = homePath(locale);
 
@@ -104,7 +115,7 @@ const resolvedOg = ogImage
         crumbs.slice(0, -1).map((c) => (
           <>
             <span class="mx-1.5" aria-hidden="true">/</span>
-            <a href={c.href} class="hover:text-primary">{c.name}</a>
+            <a href={c.href} hreflang={c.hrefLang} class="hover:text-primary">{c.name}</a>
           </>
         ))
       }

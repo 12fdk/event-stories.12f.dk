@@ -184,6 +184,29 @@ test("readBlogEntries reads locale folders and frontmatter", () => {
   assert.equal(parseFrontmatter("---\ndraft: true\n---\n").draft, true);
 });
 
+test("readBlogEntries skips _ files and honours a frontmatter slug, like Astro", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "blog-"));
+  fs.writeFileSync(path.join(dir, "a.md"), "---\ntitle: A\n---\n");
+  fs.writeFileSync(path.join(dir, "_draft.md"), "---\ntitle: Draft\n---\n");
+  fs.writeFileSync(path.join(dir, "old-name.md"), "---\ntitle: X\nslug: new-name\nrelatedSlugs: [a]\n---\n");
+  fs.mkdirSync(path.join(dir, "fr"));
+  fs.writeFileSync(path.join(dir, "fr", "_brouillon.md"), "---\ntitle: B\n---\n");
+  fs.writeFileSync(path.join(dir, "fr", "nom.md"), "---\ntitle: C\nslug: \"fr/autre-nom\"\ntranslationOf: a\n---\n");
+  // A slug override without the locale folder makes the post English (Astro's rule).
+  fs.writeFileSync(path.join(dir, "fr", "sans.md"), "---\ntitle: D\nslug: sans-dossier\n---\n");
+  const entries = readBlogEntries(dir);
+  assert.deepEqual(
+    entries.map((e) => [e.slug, e.locale]).sort(),
+    [
+      ["a", "en"],
+      ["fr/autre-nom", "fr"],
+      ["new-name", "en"],
+      ["sans-dossier", "en"],
+    ],
+  );
+  assert.equal(buildTranslationIndex(entries).byKey["blog/a"].fr, "/fr/blog/autre-nom/");
+});
+
 test("the real blog folder builds a valid index", () => {
   const entries = readBlogEntries();
   assert.ok(entries.length > 0);
