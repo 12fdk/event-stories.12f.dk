@@ -8,7 +8,9 @@ from __future__ import annotations
 import importlib.util
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
 _SPEC = importlib.util.spec_from_file_location(
     "reddit_topics", Path(__file__).resolve().parent / "reddit-topics.py")
@@ -142,6 +144,46 @@ class Ranking(unittest.TestCase):
         entries = [(f"How do I plan the seating chart number {i}?", "x", i) for i in range(10)]
         ranked = rt.rank_themes(entries, {}, examples=2)
         self.assertEqual(len(ranked[0]["titles"]), 2)
+
+
+class ArcticBudget(unittest.TestCase):
+    """arctic_top must stay inside --max-seconds (issue #104)."""
+
+    def _clock(self, start: float = 1000.0):
+        clock = mock.Mock()
+        clock.now = start
+        clock.time.side_effect = lambda: clock.now
+        clock.sleep.side_effect = lambda s: setattr(clock, "now", clock.now + s)
+        return clock
+
+    def test_no_sleep_after_the_last_failed_attempt(self):
+        clock = self._clock()
+        failing = mock.Mock(side_effect=urllib.error.URLError("down"))
+        with mock.patch.object(rt, "time", clock), \
+                mock.patch.object(rt.urllib.request, "urlopen", failing):
+            self.assertIsNone(rt.arctic_top("weddingplanning", "month", False, deadline=1e9))
+        self.assertEqual(failing.call_count, rt.ARCTIC_ATTEMPTS)
+        # Backoff only *between* attempts: 10 s, 20 s, and nothing after the third.
+        self.assertEqual([c.args[0] for c in clock.sleep.call_args_list], [10, 20])
+
+    def test_timeout_is_capped_by_the_deadline(self):
+        clock = self._clock()
+        failing = mock.Mock(side_effect=urllib.error.URLError("down"))
+        with mock.patch.object(rt, "time", clock), \
+                mock.patch.object(rt.urllib.request, "urlopen", failing):
+            rt.arctic_top("weddingplanning", "month", False, deadline=clock.now + 25)
+        timeouts = [c.kwargs["timeout"] for c in failing.call_args_list]
+        self.assertEqual(timeouts[0], 25)            # not the full 90 s
+        self.assertTrue(all(t <= 25 for t in timeouts))
+        self.assertLessEqual(clock.now, 1000.0 + 25)  # sleeps never pass the deadline
+
+    def test_timeout_is_90s_when_the_deadline_is_far(self):
+        clock = self._clock()
+        failing = mock.Mock(side_effect=urllib.error.URLError("down"))
+        with mock.patch.object(rt, "time", clock), \
+                mock.patch.object(rt.urllib.request, "urlopen", failing):
+            rt.arctic_top("weddingplanning", "month", False, deadline=1e9)
+        self.assertEqual(failing.call_args_list[0].kwargs["timeout"], 90)
 
 
 if __name__ == "__main__":

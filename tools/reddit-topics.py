@@ -218,6 +218,7 @@ def save_cache(path: Path, body: str, verbose: bool) -> None:
 ARCTIC = "https://arctic-shift.photon-reddit.com/api/posts/search"
 ARCTIC_DAYS = {"day": 1, "week": 7, "month": 30, "year": 365}
 ARCTIC_PAGES = 8      # newest-first pages of up to ~1000 posts; a busy sub's month fits
+ARCTIC_ATTEMPTS = 3   # per page; the smaller retries help when a big page times out
 
 
 def arctic_top(sub: str, window: str, verbose: bool, deadline: float) -> str | None:
@@ -235,7 +236,7 @@ def arctic_top(sub: str, window: str, verbose: bool, deadline: float) -> str | N
     posts, before = {}, None
     for _ in range(ARCTIC_PAGES):
         data = None
-        for attempt in range(3):
+        for attempt in range(ARCTIC_ATTEMPTS):
             if time.time() > deadline:
                 return None
             # A big page can time out on a busy server ("slow down"): retry smaller.
@@ -246,15 +247,17 @@ def arctic_top(sub: str, window: str, verbose: bool, deadline: float) -> str | N
             url = ARCTIC + "?" + urllib.parse.urlencode(q)
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "spark-blog-topics/1.0"})
-                with urllib.request.urlopen(req, timeout=90) as r:
+                # Never wait past the deadline: a 90 s read near the end would overrun it.
+                timeout = min(90.0, max(1.0, deadline - time.time()))
+                with urllib.request.urlopen(req, timeout=timeout) as r:
                     data = json.loads(r.read()).get("data")
             except (urllib.error.URLError, ValueError, OSError) as e:
                 data = None
                 if verbose:
                     print(f"  r/{sub:<16} [{window}] {getattr(e, 'code', type(e).__name__)}, retrying",
                           file=sys.stderr)
-            if data is not None:
-                break
+            if data is not None or attempt == ARCTIC_ATTEMPTS - 1:
+                break  # no backoff after the last attempt: nothing follows it
             time.sleep(min(10 * (attempt + 1), max(0.0, deadline - time.time())))
         if data is None:
             break

@@ -223,9 +223,18 @@ def render_clip(n, shots):
         img = fr.convert("RGB")
         if fi == 0:
             first = img
-        proc.stdin.write(img.tobytes())
-    proc.stdin.close()
-    proc.wait()
+        try:
+            proc.stdin.write(img.tobytes())
+        except BrokenPipeError:
+            break  # ffmpeg died; its exit code below says so
+    try:
+        proc.stdin.close()
+    except BrokenPipeError:
+        pass
+    if proc.wait() != 0:
+        # A truncated mp4 must not ship (or get a poster): remove it and stop.
+        out.unlink(missing_ok=True)
+        raise SystemExit(f"{n}: ffmpeg exited with {proc.returncode}; {out.name} removed")
     first.save(OUT / f"poster-{n}.webp", "WEBP", quality=82, method=6)
     print(n, out, out.stat().st_size, "bytes", nframes, "frames")
 
