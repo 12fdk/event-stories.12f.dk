@@ -283,9 +283,10 @@ const jsonLd = {
     <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin />
 
-    <!-- Preload critical above-fold image (first screenshot) - responsive -->
-    <link rel="preload" href="/screenshots/projects-list-mobile.webp" as="image" type="image/webp" media="(max-width: 768px)" />
-    <link rel="preload" href="/screenshots/projects-list.webp" as="image" type="image/webp" media="(min-width: 769px)" />
+    <!-- Preload critical above-fold image (first hero screenshot). The hero frame is
+         ~270px wide at every breakpoint, wider than the 220px -mobile.webp, so every
+         device renders the full image: preload that one. -->
+    <link rel="preload" href="/screenshots/projects-list.webp" as="image" type="image/webp" />
 
     <!-- Preconnect to external resources -->
     <link rel="preconnect" href="https://umami.robert-jensen.dk" />
@@ -366,18 +367,25 @@ const jsonLd = {
     <!-- Consolidated Structured Data (@graph) -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <script is:inline define:vars={{ forceTheme }}>
+    <script is:inline define:vars={{ forceTheme, lightTheme: theme }}>
+      // Same names as navbar/themeSwitcher.tsx: "<theme>" and "<theme>-dark".
+      const darkTheme = lightTheme + "-dark";
       function getPreferredColorScheme() {
         if (!window.matchMedia) {
           return;
         }
         if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-          return "dark";
+          return darkTheme;
         }
       }
-      const theme = localStorage.getItem("theme") ?? getPreferredColorScheme();
-      if (theme === "dark" && !forceTheme)
-        document.documentElement.setAttribute("data-theme", theme);
+      let stored = null;
+      try {
+        stored = localStorage.getItem("theme");
+      } catch (e) {}
+      const preferred =
+        stored === lightTheme || stored === darkTheme ? stored : getPreferredColorScheme();
+      if (preferred && !forceTheme)
+        document.documentElement.setAttribute("data-theme", preferred);
     </script>
 
     <!-- Umami Analytics: production-hostname guard — local dev (localhost/127.0.0.1/preview

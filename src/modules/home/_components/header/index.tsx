@@ -90,6 +90,20 @@ function Header() {
     return () => clearInterval(timer);
   }, [shots.length]);
 
+  // Only the first screenshot is needed for first paint. The others sit in the
+  // viewport (opacity 0), so loading="lazy" would not defer them: add them
+  // after the page has loaded instead, well before the first rotation.
+  const [loadRest, setLoadRest] = useState(false);
+  useEffect(() => {
+    if (document.readyState === "complete") {
+      setLoadRest(true);
+      return;
+    }
+    const onLoad = () => setLoadRest(true);
+    window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
+  }, []);
+
   const words = header.headline.split(" ");
   const mark = header.headlineMark;
 
@@ -229,7 +243,7 @@ function Header() {
             <div className="iphone-device">
               <div className="iphone-dynamic-island" />
               <div className="iphone-screen">
-                {shots.map((src, shotIndex) => (
+                {shots.map((src, shotIndex) => (shotIndex === 0 || shotIndex === index || loadRest) && (
                   <img
                     key={src}
                     src={withBase(src)}
@@ -238,7 +252,6 @@ function Header() {
                     style={{ opacity: shotIndex === index ? 1 : 0 }}
                     width={288}
                     height={624}
-                    loading={shotIndex === 0 ? "eager" : "lazy"}
                     fetchPriority={shotIndex === 0 ? "high" : "auto"}
                   />
                 ))}

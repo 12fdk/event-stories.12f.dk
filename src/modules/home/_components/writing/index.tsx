@@ -21,7 +21,7 @@ function WritingSection({ posts }: Props) {
     >
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="tick-label m-0 flex items-center gap-3 text-base-content/50">
+          <p className="tick-label m-0 flex items-center gap-3 text-base-content/70">
             <span className="inline-block h-0.5 w-8 bg-primary" />
             {ui.home.writingLabel}
           </p>
@@ -55,7 +55,7 @@ function WritingSection({ posts }: Props) {
               href={post.href ?? `/blog/${post.slug}/`}
               className="group flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:gap-8"
             >
-              <span className="tick-label shrink-0 text-base-content/40 md:w-40">
+              <span className="tick-label shrink-0 text-base-content/70 md:w-40">
                 {post.date} · {ui.home.minutesShort(post.minutes)}
               </span>
               <span className="flex-1">
