@@ -120,3 +120,12 @@ test("quickFacts feeds the translated pages' copy", () => {
     for (const v of Object.values(q)) assert.notEqual(v, undefined);
   }
 });
+
+test("quickFacts in English feeds the English page's table", async () => {
+  const { cakeFor } = await import("./portions.mjs");
+  const q = quickFacts(50, "en");
+  assert.equal(q.bites, 500);
+  assert.equal(q.cake, cakeFor(50));
+  assert.equal(q.lettuce, 50); // cups of salad in English
+  for (const k of ["bites", "meat", "starch", "veg", "rolls", "alcohol", "wine", "ice"]) assert.equal(typeof q[k], "number", k);
+});

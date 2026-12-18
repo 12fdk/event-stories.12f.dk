@@ -87,20 +87,20 @@ const loc = locale === "en" ? undefined : locale;
       </div>
     </form>
 
-    <div id="print-area" class="rounded-box border border-base-300 bg-base-200/50 p-5 sm:p-6" aria-live="polite">
+    <div id="print-area" class="rounded-box border border-base-300 bg-base-200/50 p-5 sm:p-6">
       <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 class="font-display text-2xl font-bold tracking-tight">{T.form.resultTitle}</h2>
-          <p id="food-summary" class="text-sm text-base-content/70">{summaryLine(result, locale)}</p>
+          <p id="food-summary" class="text-sm text-base-content/70" aria-live="polite">{summaryLine(result, locale)}</p>
         </div>
         <button type="button" id="food-print" data-umami-event="tool-action" data-umami-event-tool="party-food-calculator" data-umami-event-action="print" data-umami-event-locale={loc} class="btn btn-ghost btn-sm no-print">{T.form.print}</button>
       </div>
-      <div role="tablist" class="tabs tabs-boxed no-print mb-5 inline-flex bg-base-300/50">
-        <button type="button" role="tab" class="tab tab-active" aria-selected="true" aria-controls="food-courses" data-tab="courses" data-umami-event="tool-action" data-umami-event-tool="party-food-calculator" data-umami-event-action="tab-courses" data-umami-event-locale={loc}>{T.form.tabCourses}</button>
-        <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="food-shopping" data-tab="shopping" data-umami-event="tool-action" data-umami-event-tool="party-food-calculator" data-umami-event-action="tab-shopping" data-umami-event-locale={loc}>{T.form.tabShopping}</button>
+      <div role="tablist" aria-label={T.form.resultTitle} class="tabs tabs-boxed no-print mb-5 inline-flex bg-base-300/50">
+        <button type="button" role="tab" id="food-tab-courses" class="tab tab-active" aria-selected="true" aria-controls="food-courses" tabindex="0" data-tab="courses" data-umami-event="tool-action" data-umami-event-tool="party-food-calculator" data-umami-event-action="tab-courses" data-umami-event-locale={loc}>{T.form.tabCourses}</button>
+        <button type="button" role="tab" id="food-tab-shopping" class="tab" aria-selected="false" aria-controls="food-shopping" tabindex="-1" data-tab="shopping" data-umami-event="tool-action" data-umami-event-tool="party-food-calculator" data-umami-event-action="tab-shopping" data-umami-event-locale={loc}>{T.form.tabShopping}</button>
       </div>
-      <div id="food-courses" role="tabpanel" set:html={renderCourses(result, locale)} />
-      <div id="food-shopping" role="tabpanel" hidden set:html={renderShopping(result, locale)} />
+      <div id="food-courses" role="tabpanel" aria-labelledby="food-tab-courses" tabindex="0" set:html={renderCourses(result, locale)} />
+      <div id="food-shopping" role="tabpanel" aria-labelledby="food-tab-shopping" tabindex="0" hidden set:html={renderShopping(result, locale)} />
       <p class="mt-6 border-t border-base-300 pt-4 text-sm leading-relaxed text-base-content/70">
         <slot />
       </p>
@@ -148,14 +148,17 @@ const loc = locale === "en" ? undefined : locale;
 
   function read() {
     const fd = new FormData(form!);
+    // FormData skips disabled controls, and the starters box is disabled
+    // while a grazing style is picked: read the checkboxes themselves.
+    const checked = (name: string) => form!.querySelector<HTMLInputElement>(`input[name="${name}"]`)?.checked ?? false;
     return {
       adults: fd.get("adults"),
       kids: fd.get("kids"),
       style: fd.get("style"),
       hours: fd.get("hours"),
       time: fd.get("time"),
-      alcohol: fd.get("alcohol") === "on",
-      starters: fd.get("starters") === "on",
+      alcohol: checked("alcohol"),
+      starters: checked("starters"),
     };
   }
 
@@ -176,18 +179,37 @@ const loc = locale === "en" ? undefined : locale;
   form?.addEventListener("change", update);
   form?.addEventListener("submit", (e) => e.preventDefault());
 
-  document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const which = tab.dataset.tab;
-      document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((t) => {
-        const on = t === tab;
-        t.classList.toggle("tab-active", on);
-        t.setAttribute("aria-selected", String(on));
-      });
-      if (courses) courses.hidden = which !== "courses";
-      if (shopping) shopping.hidden = which !== "shopping";
+  // Tabs: roving tabindex, arrow keys / Home / End move between them.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+  function selectTab(tab: HTMLButtonElement) {
+    const which = tab.dataset.tab;
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.classList.toggle("tab-active", on);
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    if (courses) courses.hidden = which !== "courses";
+    if (shopping) shopping.hidden = which !== "shopping";
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", (e) => {
+      const to =
+        e.key === "ArrowRight" ? (i + 1) % tabs.length
+        : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length
+        : e.key === "Home" ? 0
+        : e.key === "End" ? tabs.length - 1
+        : -1;
+      if (to < 0) return;
+      e.preventDefault();
+      tabs[to].focus();
+      tabs[to].click(); // a click, so the tab-action Umami event fires as before
     });
   });
 
   document.getElementById("food-print")?.addEventListener("click", () => window.print());
+
+  // Inputs may be restored by the browser on back/forward; sync once.
+  update();
 </script>

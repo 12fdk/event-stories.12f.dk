@@ -10,6 +10,7 @@ import {
   invitesForCapacity,
   defaultShowRates,
   forecastFromReplies,
+  bandPosition,
   pct,
   oneDecimal,
 } from "../../utils/tools/turnout.mjs";
@@ -27,13 +28,8 @@ const fit = invitesForCapacity(type.id, DEFAULTS.capacity);
 const rates = defaultShowRates(type.id);
 const replies = forecastFromReplies(DEFAULTS, rates);
 
-const band = (low: number, likely: number, high: number, max: number) => {
-  const m = Math.max(max, 1);
-  const p = (n: number) => `${Math.min(100, (n / m) * 100).toFixed(2)}%`;
-  return { left: p(low), width: `calc(${p(high)} - ${p(low)})`, mark: p(likely) };
-};
-const bandA = band(before.low, before.likely, before.high, before.invited);
-const bandB = band(replies.low, replies.likely, replies.high, replies.invited);
+const bandA = bandPosition(before.low, before.likely, before.high, before.invited);
+const bandB = bandPosition(replies.low, replies.likely, replies.high, replies.invited);
 
 const pageUrl = new URL("/tools/rsvp-turnout-calculator/", Astro.site).href;
 const schemaNodes = [
@@ -496,7 +492,9 @@ const faq = [
     invitesForCapacity,
     defaultShowRates,
     forecastFromReplies,
-    shiftRange,
+    setShowRate,
+    deadlinePassed,
+    bandPosition,
     pct,
     oneDecimal,
     BUCKETS,
@@ -515,15 +513,14 @@ const faq = [
   let rates = defaultShowRates(typeSel?.value ?? "");
 
   const placeBand = (prefix: string, low: number, likely: number, high: number, max: number) => {
-    const m = Math.max(max, 1);
-    const p = (n: number) => `${Math.min(100, (n / m) * 100).toFixed(2)}%`;
+    const pos = bandPosition(low, likely, high, max);
     const bandEl = $(`[data-${prefix}="band"]`);
     const markEl = $(`[data-${prefix}="mark"]`);
     if (bandEl) {
-      bandEl.style.left = p(low);
-      bandEl.style.width = `calc(${p(high)} - ${p(low)})`;
+      bandEl.style.left = pos.left;
+      bandEl.style.width = pos.width;
     }
-    if (markEl) markEl.style.left = p(likely);
+    if (markEl) markEl.style.left = pos.mark;
   };
 
   function renderRates() {
@@ -578,14 +575,12 @@ const faq = [
   rateIns.forEach((el, i) =>
     el?.addEventListener("input", () => {
       if (el.value === "") return;
-      const b = BUCKETS[i];
-      rates[b] = shiftRange(rates[b], Number(el.value) / 100);
+      rates = setShowRate(rates, typeSel?.value ?? "", BUCKETS[i], el.value);
       renderB();
     }),
   );
   $("#b-deadline")?.addEventListener("click", () => {
-    rates.noReply = shiftRange(rates.noReply, 0);
-    rates.noReply.high = 0;
+    rates = deadlinePassed(rates);
     renderRates();
     renderB();
   });

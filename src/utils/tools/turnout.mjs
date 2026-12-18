@@ -167,6 +167,40 @@ export function defaultShowRates(typeId) {
 }
 
 /**
+ * The visitor typed a show-up percentage for one bucket. Returns new rates
+ * with that bucket's range moved to it. The shift always starts from the
+ * type's default range, never from the last shifted one: typing "4" then
+ * "40" must give the same range as typing "40". An empty field keeps the
+ * rates as they are.
+ * @param {Record<string, Range>} rates
+ * @param {string} typeId
+ * @param {string} bucket
+ * @param {string|number} percent
+ * @returns {Record<string, Range>}
+ */
+export function setShowRate(rates, typeId, bucket, percent) {
+  if (percent === "" || percent == null) return rates;
+  const base = eventType(typeId).show[bucket];
+  if (!base) return rates;
+  return { ...rates, [bucket]: shiftRange(base, Number(percent) / 100) };
+}
+
+/** "Deadline passed": nobody who has not replied comes. */
+export function deadlinePassed(rates) {
+  return { ...rates, noReply: { low: 0, likely: 0, high: 0 } };
+}
+
+/**
+ * Where the range band and the likely mark sit on a 0..max track, as CSS
+ * percentages. Shared by the server render and the client script.
+ */
+export function bandPosition(low, likely, high, max) {
+  const m = Math.max(max, 1);
+  const p = (n) => `${Math.min(100, (n / m) * 100).toFixed(2)}%`;
+  return { left: p(low), width: `calc(${p(high)} - ${p(low)})`, mark: p(likely) };
+}
+
+/**
  * Mode B: forecast the headcount from the replies so far.
  * @param {{yes?: number, maybe?: number, noReply?: number, no?: number}} counts people, not envelopes
  * @param {Record<string, Range>} rates show-up rate per bucket
