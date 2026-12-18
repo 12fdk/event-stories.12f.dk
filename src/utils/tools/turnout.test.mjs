@@ -9,6 +9,9 @@ import {
   invitesForCapacity,
   shiftRange,
   defaultShowRates,
+  setShowRate,
+  deadlinePassed,
+  bandPosition,
   forecastFromReplies,
   pct,
   oneDecimal,
@@ -124,4 +127,41 @@ test("pct and oneDecimal", () => {
   assert.equal(pct(2), "100%");
   assert.equal(oneDecimal(3), "3");
   assert.equal(oneDecimal(7.45), "7.5");
+});
+
+const round = (r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Math.round(v * 100)]));
+
+test("typing '4' then '40' gives the range of '40' (issue #97)", () => {
+  // Each keystroke fires an input event: first the field holds "4", then "40".
+  let rates = defaultShowRates("wedding-local"); // maybe: 30 / 50 / 60
+  rates = setShowRate(rates, "wedding-local", "maybe", "4");
+  rates = setShowRate(rates, "wedding-local", "maybe", "40");
+  assert.deepEqual(round(rates.maybe), { low: 20, likely: 40, high: 50 });
+  // Same as typing "40" straight away.
+  assert.deepEqual(rates.maybe, setShowRate(defaultShowRates("wedding-local"), "wedding-local", "maybe", "40").maybe);
+  // The old code shifted the already-shifted range: 36-50 %.
+  const old = shiftRange(shiftRange(defaultShowRates("wedding-local").maybe, 0.04), 0.4);
+  assert.equal(Math.round(old.low * 100), 36);
+});
+
+test("a rate typed after 'Deadline passed' gets its default spread back", () => {
+  let rates = deadlinePassed(defaultShowRates("wedding-local"));
+  assert.deepEqual(rates.noReply, { low: 0, likely: 0, high: 0 });
+  rates = setShowRate(rates, "wedding-local", "noReply", "25"); // default 10 / 25 / 40
+  assert.deepEqual(round(rates.noReply), { low: 10, likely: 25, high: 40 });
+});
+
+test("setShowRate: empty field keeps the rates, input is not mutated", () => {
+  const rates = defaultShowRates("party");
+  assert.equal(setShowRate(rates, "party", "yes", ""), rates);
+  const next = setShowRate(rates, "party", "yes", "50");
+  assert.equal(rates.yes.likely, 0.8);
+  assert.equal(next.yes.likely, 0.5);
+  assert.equal(next.maybe, rates.maybe);
+});
+
+test("bandPosition places the band on the track", () => {
+  assert.deepEqual(bandPosition(25, 50, 75, 100), { left: "25.00%", width: "calc(75.00% - 25.00%)", mark: "50.00%" });
+  assert.deepEqual(bandPosition(0, 0, 0, 0), { left: "0.00%", width: "calc(0.00% - 0.00%)", mark: "0.00%" });
+  assert.equal(bandPosition(0, 5, 200, 100).width, "calc(100.00% - 0.00%)");
 });

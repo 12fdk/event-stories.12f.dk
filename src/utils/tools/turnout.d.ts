@@ -27,6 +27,19 @@ export function invitesForCapacity(
 ): { capacity: number; safe: number; typical: number };
 export function shiftRange(range: Range, likely: number): Range;
 export function defaultShowRates(typeId: string): Record<Bucket, Range>;
+export function setShowRate(
+  rates: Record<Bucket, Range>,
+  typeId: string,
+  bucket: Bucket,
+  percent: string | number,
+): Record<Bucket, Range>;
+export function deadlinePassed(rates: Record<Bucket, Range>): Record<Bucket, Range>;
+export function bandPosition(
+  low: number,
+  likely: number,
+  high: number,
+  max: number,
+): { left: string; width: string; mark: string };
 export interface ReplyLine {
   bucket: Bucket;
   label: string;

@@ -4,17 +4,15 @@ import ToolCTA from "../../components/tools/ToolCTA.astro";
 import {
   calculateFood,
   fmt,
-  cakeFor,
+  RULES,
 } from "../../utils/tools/portions.mjs";
+import { itemOf, quickFacts } from "../../utils/tools/portionsLocale.mjs";
 import FoodCalculator from "../../components/tools/food/FoodCalculator.astro";
 
 const SLUG = "tools/party-food-calculator";
 const path = "/tools/party-food-calculator/";
 const pageUrl = new URL(path, Astro.site).href;
 const modifiedTime = "2026-12-13T00:00:00.000Z";
-
-const val = (r: ReturnType<typeof calculateFood>, id: string) =>
-  r.groups.flatMap((g) => g.items).find((i) => i.id === id);
 
 // Lede numbers come from the engine, so the copy can't drift from the tool.
 const graze = (n: number) => calculateFood({ adults: n, style: "heavy", hours: 3, alcohol: true });
@@ -24,36 +22,20 @@ const b20 = buffet(20);
 const b50 = buffet(50);
 
 // Quick answers: adults only, 3 hours, drinks with alcohol.
+// In English quickFacts' "lettuce" is the salad in cups; the table shows bags.
 const quick = [20, 30, 50, 100].map((n) => {
-  const g = graze(n);
-  const b = buffet(n);
-  const total = (r: typeof b, id: string) => {
-    const it = val(r, id);
-    return it ? it.qty + (it.extra || 0) : 0;
-  };
-  return {
-    n,
-    bites: val(g, "bites")!.qty,
-    meat: total(b, "protein"),
-    starch: total(b, "starch"),
-    veg: val(b, "veg")!.qty,
-    saladBags: Math.ceil(val(b, "salad")!.qty / 6),
-    rolls: val(b, "rolls")!.qty,
-    cake: cakeFor(n),
-    alcohol: val(b, "alcohol")!.qty,
-    wine: val(b, "wine")!.qty,
-    ice: val(b, "ice")!.qty,
-  };
+  const q = quickFacts(n, "en");
+  return { ...q, saladBags: Math.ceil(q.lettuce / RULES.cupsPerSaladBag) };
 });
 
 // Worked example: a 4-hour backyard birthday, buffet, 26 adults + 4 kids.
 const ex = calculateFood({ adults: 26, kids: 4, style: "buffet", hours: 4, time: "meal", alcohol: true, starters: true });
-const exv = (id: string) => val(ex, id)!;
+const exv = (id: string) => itemOf(ex, id)!;
 
 const faq = [
   {
     question: "How much food do I need for 50 people?",
-    answer: `For a buffet dinner for 50 adults, buy about ${fmt(val(b50, "protein")!.qty)} pounds of raw boneless meat or poultry (8 ounces each), plus ${fmt(val(b50, "protein")!.extra)} pounds as the buffet's 10 percent extra. Add ${fmt(val(b50, "starch")!.qty)} cups of cooked starch, ${fmt(val(b50, "veg")!.qty)} cups of vegetables, ${fmt(val(b50, "salad")!.qty)} cups of salad, 50 rolls and dessert for 50. If appetizers are the whole meal, plan 500 bite-size pieces.`,
+    answer: `For a buffet dinner for 50 adults, buy about ${fmt(itemOf(b50, "protein")!.qty)} pounds of raw boneless meat or poultry (8 ounces each), plus ${fmt(itemOf(b50, "protein")!.extra)} pounds as the buffet's 10 percent extra. Add ${fmt(itemOf(b50, "starch")!.qty)} cups of cooked starch, ${fmt(itemOf(b50, "veg")!.qty)} cups of vegetables, ${fmt(itemOf(b50, "salad")!.qty)} cups of salad, 50 rolls and dessert for 50. If appetizers are the whole meal, plan 500 bite-size pieces.`,
   },
   {
     question: "How many appetizers per person?",
@@ -62,7 +44,7 @@ const faq = [
   },
   {
     question: "How much food do I need for a party of 20?",
-    answer: `For 20 adults grazing, buy about 200 bites, 2.5 pounds of cheese and 4 pounds of vegetables. For a buffet dinner for 20, buy ${fmt(val(b20, "protein")!.qty)} pounds of raw boneless meat plus ${fmt(val(b20, "protein")!.extra)} pound extra, ${fmt(val(b20, "starch")!.qty)} cups of cooked starch, 20 rolls, salad and a quarter-sheet cake. Count yourself in the 20.`,
+    answer: `For 20 adults grazing, buy about 200 bites, 2.5 pounds of cheese and 4 pounds of vegetables. For a buffet dinner for 20, buy ${fmt(itemOf(b20, "protein")!.qty)} pounds of raw boneless meat plus ${fmt(itemOf(b20, "protein")!.extra)} pound extra, ${fmt(itemOf(b20, "starch")!.qty)} cups of cooked starch, 20 rolls, salad and a quarter-sheet cake. Count yourself in the 20.`,
   },
   {
     question: "How much should I budget for food for a party of 20?",
@@ -118,9 +100,9 @@ const webApp = {
       Party food calculator
     </h1>
     <p class="mt-4 max-w-2xl text-lg leading-relaxed text-base-content/85 md:text-xl" data-speakable>
-      For 20 adults, plan about {fmt(val(graze(20), "bites")!.qty)} bite-size appetizers if they are the
-      meal, or {fmt(val(b20, "protein")!.qty)} pounds of raw meat plus sides for a buffet dinner. For 50
-      guests, it is {fmt(val(graze(50), "bites")!.qty)} bites or {fmt(val(b50, "protein")!.qty)} pounds.
+      For 20 adults, plan about {fmt(itemOf(graze(20), "bites")!.qty)} bite-size appetizers if they are the
+      meal, or {fmt(itemOf(b20, "protein")!.qty)} pounds of raw meat plus sides for a buffet dinner. For 50
+      guests, it is {fmt(itemOf(graze(50), "bites")!.qty)} bites or {fmt(itemOf(b50, "protein")!.qty)} pounds.
       Enter your own headcount below for every dish, drink and bag of ice.
     </p>
   </header>

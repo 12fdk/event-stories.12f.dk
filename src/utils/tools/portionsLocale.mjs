@@ -20,7 +20,7 @@
  * Pure functions, no DOM: the page renders the default result with it and
  * the browser runs the same code, like portions.mjs.
  */
-import { calculateFood, fmt as fmtEn, shoppingList as shoppingListEn, STYLES, TIMES } from "./portions.mjs";
+import { calculateFood, cakeFor, fmt as fmtEn, shoppingList as shoppingListEn, RULES, STYLES, TIMES } from "./portions.mjs";
 
 export const FOOD_LOCALES = ["en", "pt-br", "fr", "de"];
 
@@ -66,6 +66,7 @@ export function fmtFor(n, locale = "en") {
 const en = {
   styles: STYLES,
   times: TIMES,
+  cake: cakeFor,
   styleHelp: {
     appetizers: "Finger food, no meal",
     heavy: "Enough bites to be dinner",
@@ -517,9 +518,9 @@ function measure(id, it, base) {
     case "coffee":
       return { qty: Math.ceil(input.adults / METRIC.adultsPerCoffeeLitre), extra: 0 };
     case "bites":
-      return { perAdult: (mode === "grazing" ? 10 : 6) + 2 * extraHours };
+      return { perAdult: (mode === "grazing" ? RULES.bitesMeal : RULES.bitesAfternoon) + 2 * extraHours };
     case "alcohol":
-      return { perAdult: 2 + extraHours };
+      return { perAdult: RULES.alcoholicDrinksUpTo3h + extraHours };
     case "na":
       return { perAdult: input.alcohol ? 1 + extraHours : 2 + extraHours };
     default:

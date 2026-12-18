@@ -177,9 +177,9 @@ const faq = [
       </fieldset>
     </form>
 
-    <div id="tl-print" class="mt-8 border-t border-base-300 pt-6" aria-live="polite">
+    <div id="tl-print" class="mt-8 border-t border-base-300 pt-6">
       <div class="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 class="font-display text-2xl font-bold tracking-tight">
+        <h2 class="font-display text-2xl font-bold tracking-tight" aria-live="polite">
           <span data-tl="label">{tl.label}</span>,
           <span data-tl="range" class="whitespace-nowrap">{formatTime(tl.start)} – {formatTime(tl.end)}</span>
         </h2>
