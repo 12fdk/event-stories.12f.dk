@@ -229,7 +229,7 @@ patterns, not dates: never state a date or a statistic for them in a post.
 | Oct 19 | 2 | Carousel | Checklist / timeline | "Halloween party checklist: two weeks out to the doorbell." | — | — | published 2026-10-15 6ad00941d7b6ea002b02 (text-heavy, superseded) |
 | Oct 15 | 1 | Carousel | Co-planner sharing (wedding) | "120 guests. 14 vendors. 3 months." (photo-led rebuild) | 7 photos + 2 text | — | published 2026-10-15 6ad0c101c6029493303d, IG p/Deg7gp2Cdfd |
 | Nov 30 | 4 | Carousel | Checklist / timeline | "NYE party: 4 weeks, 2 weeks, 2 hours before midnight." | black and gold, sequins, macro shots | built 2026-11-26 6b0796b4e78a460f26eb |
-| Dec 28 | 1 | Reel | Offline planning | "NYE rooftop party, network jammed at midnight — your guest list still opens." | rooftop in the cold, fireworks bokeh, phone in pocket | queued |
+| Dec 28 | 1 | Reel | Offline planning | "NYE rooftop party, network jammed at midnight — your guest list still opens." | rooftop in the cold, fireworks bokeh, phone in pocket | built 2026-12-21 postiz:cmxwo6qvw0009uw8t8uipp1ex |
 | Dec 28 | 2 | Carousel | Several events | "2027: a 40th, a wedding, a baby shower. Where do the plans live?" | fresh paper calendar, pens, crisp January white | queued |
 | Dec 28 | 3 | Reel | Budget tracking (NYE) | "NYE dinner for 12: the cost per guest, before the deposits go out." | winter kitchen table at dusk, open budget notebook and pen, one warm lamp pool, cold blue window | queued |
 | Dec 28 | 4 | Carousel | Checklist / timeline | "New Year's Day brunch for 10, the morning after your NYE party." | pancakes and juice, low sun, sleepy pastels | queued |
