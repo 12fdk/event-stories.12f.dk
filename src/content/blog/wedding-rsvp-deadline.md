@@ -44,6 +44,7 @@ relatedSlugs:
   - "rsvp-no-shows"
   - "save-the-date-vs-wedding-invitation"
   - "wedding-planning-checklist"
+  - "assigned-seating-at-your-wedding"
 ---
 
 You have the invitation suite printed and the envelopes filled. Now comes the one line that gives hosts a small, familiar panic: "Please reply by...". What date goes in the blank? Get it wrong and you end up either chasing stragglers while the caterer waits, or locking numbers you have to change again.

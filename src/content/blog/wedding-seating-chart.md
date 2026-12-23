@@ -58,6 +58,7 @@ relatedSlugs:
   - "dinner-party-timeline"
   - "baby-shower-planning-guide"
   - "wedding-reception-program"
+  - "assigned-seating-at-your-wedding"
 ---
 
 ## The one task everyone dreads

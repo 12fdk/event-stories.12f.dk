@@ -150,7 +150,7 @@ actually google.
 9. **Baby shower budget** — how much to actually spend · *"how much to budget for a baby shower"* · (budget + guest list) *(used: 2026-12-16, baby-shower-budget)*
 10. **Host a baby shower** — step-by-step for first-timers · *"how to host a baby shower checklist"* · (checklist + guest list + registry) *(used: 2026-08-05, baby-shower-planning-guide)*
 11. **Dinner party timeline** — cook everything and still sit down · *"dinner party timeline"* · (schedule / run of show) *(used: 2026-07-29, dinner-party-timeline)*
-12. **Assigned vs open seating** — how to decide + build the chart · *"do I need assigned seating at my wedding"* · (seating planner)
+12. **Assigned vs open seating** — how to decide + build the chart · *"do I need assigned seating at my wedding"* · (seating planner) *(used: 2026-12-23, assigned-seating-at-your-wedding)*
 13. **First birthday checklist** — that works around nap time · *"first birthday party planning checklist"* · (checklist + timeline) *(used: 2026-10-21, first-birthday-party-checklist)*
 14. **Surprise party** — plan it without getting caught · *"how to plan a surprise 40th birthday party"* · (shared iCloud checklist + guest list) *(used: 2026-10-28, surprise-30th-birthday-party)*
 15. **Spreadsheet vs app** — why your Google Sheet keeps falling apart · *"wedding planning spreadsheet"* · (PDF export + iCloud sharing) *(used: 2026-12-02, wedding-planning-spreadsheet)*
