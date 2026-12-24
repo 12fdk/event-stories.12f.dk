@@ -162,6 +162,8 @@ The awkward parts of a first birthday are the invitations, so here's wording you
 
 > You don't need to bring a gift — we'd just love to see you. If you'd like to bring something, a children's book for the twins would be lovely.
 
+If a grandparent offers a tablet or an app instead, there's no hurry at this age. The American Academy of Pediatrics has long advised against screens other than video calls before 18 months. Our guide to [what the screen time advice says for toddlers](https://sonicsnap.12f.dk/screen-time-for-toddlers/) covers it in plain words. It sits on the site for SonicSnap, our own iPhone and iPad app for ages 1 to 2, so weigh it with that in mind.
+
 **The sibling reply.** When a parent asks to bring the baby sibling, a warm no that keeps the door open.
 
 > We're keeping the number of kids small this year so the day stays calm, so we're only inviting the regulars for now. The twins would love to play with their sibling at the next one.
