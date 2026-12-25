@@ -230,7 +230,7 @@ patterns, not dates: never state a date or a statistic for them in a post.
 | Oct 15 | 1 | Carousel | Co-planner sharing (wedding) | "120 guests. 14 vendors. 3 months." (photo-led rebuild) | 7 photos + 2 text | — | published 2026-10-15 6ad0c101c6029493303d, IG p/Deg7gp2Cdfd |
 | Nov 30 | 4 | Carousel | Checklist / timeline | "NYE party: 4 weeks, 2 weeks, 2 hours before midnight." | black and gold, sequins, macro shots | built 2026-11-26 6b0796b4e78a460f26eb |
 | Dec 28 | 4 | Carousel | Checklist / timeline | "New Year's Day brunch for 10, the morning after your NYE party." | pancakes and juice, low sun, sleepy pastels | built 2026-12-24 postiz:cmy0xq2ez0000uwafowim9031 |
-| Dec 28 | 5 | Reel | Seating planner | "NYE dinner for 12 before the countdown: who sits next to whom?" | loft with a long trestle table, candles in bottles, city lights through industrial windows, blue hour | queued |
+| Dec 28 | 5 | Reel | Seating planner | "NYE dinner for 12 before the countdown: who sits next to whom?" | loft with a long trestle table, candles in bottles, city lights through industrial windows, blue hour | built 2026-12-25 postiz:cmy2dbn8w0009uwafncpv3si2 |
 | Jan 4 | 1 | Reel | Co-planner sharing | "Just engaged: two phones, two notes apps, one wedding." | apartment kitchen table at night, warm lamp pool | queued |
 | Jan 4 | 2 | Carousel | Checklist (wedding) | "Wedding in 12 months: the month-by-month checklist." | planner flat-lay, dried flowers, linen, overhead daylight | queued |
 | Jan 4 | 3 | Reel | Vendors (compare quotes) | "Photographer, florist, band: whose quote was cheaper again?" | three vendor studios in quick cuts, each its own palette | queued |
