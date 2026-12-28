@@ -229,7 +229,7 @@ patterns, not dates: never state a date or a statistic for them in a post.
 | Oct 19 | 2 | Carousel | Checklist / timeline | "Halloween party checklist: two weeks out to the doorbell." | — | — | published 2026-10-15 6ad00941d7b6ea002b02 (text-heavy, superseded) |
 | Oct 15 | 1 | Carousel | Co-planner sharing (wedding) | "120 guests. 14 vendors. 3 months." (photo-led rebuild) | 7 photos + 2 text | — | published 2026-10-15 6ad0c101c6029493303d, IG p/Deg7gp2Cdfd |
 | Nov 30 | 4 | Carousel | Checklist / timeline | "NYE party: 4 weeks, 2 weeks, 2 hours before midnight." | black and gold, sequins, macro shots | built 2026-11-26 6b0796b4e78a460f26eb |
-| Jan 4 | 1 | Reel | Co-planner sharing | "Just engaged: two phones, two notes apps, one wedding." | apartment kitchen table at night, warm lamp pool | queued |
+| Jan 4 | 1 | Reel | Co-planner sharing | "Just engaged: two phones, two notes apps, one wedding." | apartment kitchen table at night, warm lamp pool | built 2026-12-28 postiz:cmy6nuq90000puwafbkahtatt |
 | Jan 4 | 2 | Carousel | Checklist (wedding) | "Wedding in 12 months: the month-by-month checklist." | planner flat-lay, dried flowers, linen, overhead daylight | queued |
 | Jan 4 | 3 | Reel | Vendors (compare quotes) | "Photographer, florist, band: whose quote was cheaper again?" | three vendor studios in quick cuts, each its own palette | queued |
 | Jan 4 | 4 | Carousel | Guest list (wedding) | "Wedding guest list at 180, venue holds 120: how to cut it." | empty reception hall with stacked chairs, cool morning | queued |
