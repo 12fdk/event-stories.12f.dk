@@ -231,7 +231,7 @@ patterns, not dates: never state a date or a statistic for them in a post.
 | Nov 30 | 4 | Carousel | Checklist / timeline | "NYE party: 4 weeks, 2 weeks, 2 hours before midnight." | black and gold, sequins, macro shots | built 2026-11-26 6b0796b4e78a460f26eb |
 | Jan 4 | 1 | Reel | Co-planner sharing | "Just engaged: two phones, two notes apps, one wedding." | apartment kitchen table at night, warm lamp pool | built 2026-12-28 postiz:cmy6nuq90000puwafbkahtatt |
 | Jan 4 | 2 | Carousel | Checklist (wedding) | "Wedding in 12 months: the month-by-month checklist." | planner flat-lay, dried flowers, linen, overhead daylight | built 2026-12-29 postiz:cmy82nv44000yuwaf35itq5lj |
-| Jan 4 | 3 | Reel | Vendors (compare quotes) | "Photographer, florist, band: whose quote was cheaper again?" | three vendor studios in quick cuts, each its own palette | queued |
+| Jan 4 | 3 | Reel | Vendors (compare quotes) | "Photographer, florist, band: whose quote was cheaper again?" | three vendor studios in quick cuts, each its own palette | built 2026-12-30 postiz:cmy9jfcef0018uwafklt7a7ni |
 | Jan 4 | 4 | Carousel | Guest list (wedding) | "Wedding guest list at 180, venue holds 120: how to cut it." | empty reception hall with stacked chairs, cool morning | queued |
 | Jan 4 | 5 | Reel | Guest list (dietary) | "Kid's 5th birthday: 15 classmates, 3 allergies." | play café, bright primaries, low child-height angles | queued |
 | Jan 11 | 1 | Reel | Schedule / timeline | "Burns Night supper for 10: haggis, whisky, and the order of the toasts." | tartan and candlelight, dark wood, low-key | queued |
