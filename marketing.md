@@ -230,7 +230,6 @@ patterns, not dates: never state a date or a statistic for them in a post.
 | Oct 15 | 1 | Carousel | Co-planner sharing (wedding) | "120 guests. 14 vendors. 3 months." (photo-led rebuild) | 7 photos + 2 text | — | published 2026-10-15 6ad0c101c6029493303d, IG p/Deg7gp2Cdfd |
 | Nov 30 | 4 | Carousel | Checklist / timeline | "NYE party: 4 weeks, 2 weeks, 2 hours before midnight." | black and gold, sequins, macro shots | built 2026-11-26 6b0796b4e78a460f26eb |
 | Jan 4 | 1 | Reel | Co-planner sharing | "Just engaged: two phones, two notes apps, one wedding." | apartment kitchen table at night, warm lamp pool | built 2026-12-28 postiz:cmy6nuq90000puwafbkahtatt |
-| Jan 4 | 4 | Carousel | Guest list (wedding) | "Wedding guest list at 180, venue holds 120: how to cut it." | empty reception hall with stacked chairs, cool morning | built 2026-12-31 postiz:cmyaxgnqo0002uwesknpyirip |
 | Jan 4 | 5 | Reel | Guest list (dietary) | "Kid's 5th birthday: 15 classmates, 3 allergies." | play café, bright primaries, low child-height angles | built 2027-01-01 postiz:cmycd58m5000duwesg2artwhg |
 | Jan 11 | 1 | Reel | Schedule / timeline | "Burns Night supper for 10: haggis, whisky, and the order of the toasts." | tartan and candlelight, dark wood, low-key | queued |
 | Jan 11 | 2 | Carousel | Wish list / registry | "Baby shower in March: the gift list, 8 weeks out." | nursery corner, soft knits, pale yellow daylight | queued |
